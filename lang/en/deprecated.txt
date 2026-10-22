@@ -1,0 +1,2 @@
+warningdisablemarketplace:yes,contentmarketplace_goone2
+account,contentmarketplace_goone2
