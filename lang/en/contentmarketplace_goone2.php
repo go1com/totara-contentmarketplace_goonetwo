@@ -74,6 +74,8 @@ $string['content_sync_settings_description'] = 'Content from Go1 can be synced t
 $string['content_synced_success_courses'] = 'Custom library synced successfully. Courses created: {$a}.';
 $string['content_synced_success_nocourses'] = 'Custom library synced successfully. No courses created.';
 $string['continue'] = 'Continue';
+$string['coregoonedisable'] = 'Disable the core Go1 content marketplace';
+$string['coregoonedisabled'] = 'The core Go1 content marketplace is disabled.';
 $string['course_category'] = 'Course category';
 $string['course_category_help'] = 'New courses will be created in the selected course category.';
 $string['course_category_notselected'] = 'Select category for new courses';
@@ -228,6 +230,7 @@ $string['syncing'] = 'Syncing...';
 $string['unknownlanguage'] = 'Unknown';
 $string['userdataitemuser_map'] = 'Go1 user account mapping';
 $string['warning:allowaccountssameemail'] = 'Webhook cannot update completions if multiple user accounts share the same email address. Uncheck {$a} to use the webhook.';
+$string['warning:coregooneenabled'] = 'The core Go1 content marketplace is enabled. This plugin replaces it. Disable the core plugin. {$a}';
 $string['warningdisablemarketplace:body:html'] = '<p>You are about to disable the Go1 content marketplace. If you proceed, items from the marketplace will no longer be available to course creators for inclusion in newly created courses.</p>
 <p>Users who have previously already started Go1 activities will continue to have access to that content, but they will not be able to start new Go1 activities.</p>
 <p>Are you sure you wish to proceed?</p>';
