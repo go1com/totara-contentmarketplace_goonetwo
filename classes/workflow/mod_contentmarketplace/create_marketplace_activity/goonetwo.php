@@ -15,13 +15,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2\workflow\mod_contentmarketplace\create_marketplace_activity;
+namespace contentmarketplace_goonetwo\workflow\mod_contentmarketplace\create_marketplace_activity;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -29,22 +29,22 @@ use core\orm\query\builder;
 use moodle_url;
 use totara_contentmarketplace\explorer;
 use totara_contentmarketplace\workflow\marketplace_workflow;
-use contentmarketplace_goone2\config_db_storage as config;
+use contentmarketplace_goonetwo\config_db_storage as config;
 
-class goone2 extends marketplace_workflow {
+class goonetwo extends marketplace_workflow {
 
     /**
      * @inheritDoc
      */
     public function get_name(): string {
-        return get_string('workflow:name', 'contentmarketplace_goone2');
+        return get_string('workflow:name', 'contentmarketplace_goonetwo');
     }
 
     /**
      * @inheritDoc
      */
     public function get_description(): string {
-        return get_string('workflow:description', 'contentmarketplace_goone2');
+        return get_string('workflow:description', 'contentmarketplace_goonetwo');
     }
 
     /**

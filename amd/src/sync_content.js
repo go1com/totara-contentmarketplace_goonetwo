@@ -14,7 +14,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -23,7 +23,7 @@
 /**
  * Trigger a Go1 custom collection sync from the curate page.
  *
- * @module contentmarketplace_goone2/sync_content
+ * @module contentmarketplace_goonetwo/sync_content
  */
 define(['jquery', 'core/str', 'core/config'], function ($, Str, mdlcfg) {
 
@@ -39,11 +39,11 @@ define(['jquery', 'core/str', 'core/config'], function ($, Str, mdlcfg) {
             Str.get_strings([
                 {
                     key: 'synccontent',
-                    component: 'contentmarketplace_goone2'
+                    component: 'contentmarketplace_goonetwo'
                 },
                 {
                     key: 'syncing',
-                    component: 'contentmarketplace_goone2'
+                    component: 'contentmarketplace_goonetwo'
                 },
                 {
                     key: 'unknownerror',
@@ -81,7 +81,7 @@ define(['jquery', 'core/str', 'core/config'], function ($, Str, mdlcfg) {
                 $('#go1syncresult .alert').hide();
                 $('#go1syncresult .alert-message').text('');
                 $.post({
-                    url: mdlcfg.wwwroot + "/totara/contentmarketplace/contentmarketplaces/goone2/ajax/sync_content.php",
+                    url: mdlcfg.wwwroot + "/totara/contentmarketplace/contentmarketplaces/goonetwo/ajax/sync_content.php",
                     data: {
                         sesskey: mdlcfg.sesskey,
                     }

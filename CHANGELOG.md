@@ -1,6 +1,8 @@
-# Go1 content marketplace plugin (contentmarketplace_goone2) changelog
+# Go1 content marketplace plugin (contentmarketplace_goonetwo) changelog
 
-`contentmarketplace_goone2` is the uplifted core plugin `contentmarketplace_goone` with a new name. The changes below are relative to the core plugin in Totara 20.0.0. The text uses the new names (`contentmarketplace_goone2`, `marketplace_goone2_*`, `contentmarketplace/goone2:curatecontent`). The plugin has no upgrade steps. Where the text mentions an upgrade step, a new install gets the same result.
+`contentmarketplace_goonetwo` is the uplifted core plugin `contentmarketplace_goone` with a new name. The changes below are relative to the core plugin in Totara 20.0.0. The text uses the new names (`contentmarketplace_goonetwo`, `marketplace_goonetwo_*`, `contentmarketplace/goonetwo:curatecontent`). The plugin has no upgrade steps. Where the text mentions an upgrade step, a new install gets the same result.
+
+The technical name has no digits. Some core content marketplace pages clean the plugin name with `PARAM_ALPHA` or `PARAM_ALPHAEXT`, which remove digits. Thus the earlier name `goone2` became `goone`, the name of the core plugin. Release 2.0.0-rc.2 and earlier used the name `goone2`. There is no upgrade path from `goone2` to `goonetwo`.
 
 # Version 2.0.0
 
@@ -91,16 +93,16 @@ Compatible Totara versions: Totara 20.0 and later.
 
 ## New capability
 
-- `contentmarketplace/goone2:curatecontent` (system context, write). The Manager archetype has this capability. A user must have this capability for these items:
+- `contentmarketplace/goonetwo:curatecontent` (system context, write). The Manager archetype has this capability. A user must have this capability for these items:
   - The curation page.
   - The "Manage available content" button (manual course creation).
 
 ## Database
 
 - New tables:
-  - `marketplace_goone2_user_map`: the Totara user and the related Go1 user. One row for each Totara user.
-  - `marketplace_goone2_webhook_logs`.
-- `marketplace_goone2_learning_object`: new columns `retired_time`, `retired_actioned`, `removed_time` and `removed_actioned`.
+  - `marketplace_goonetwo_user_map`: the Totara user and the related Go1 user. One row for each Totara user.
+  - `marketplace_goonetwo_webhook_logs`.
+- `marketplace_goonetwo_learning_object`: new columns `retired_time`, `retired_actioned`, `removed_time` and `removed_actioned`.
 
 ## New config keys
 

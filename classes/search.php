@@ -18,14 +18,14 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 use totara_contentmarketplace\local;
 use totara_contentmarketplace\local\contentmarketplace\search_results;
-use contentmarketplace_goone2\api;
+use contentmarketplace_goonetwo\api;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -156,7 +156,7 @@ final class search extends \totara_contentmarketplace\local\contentmarketplace\s
             $hits[] = array(
                 "id" => $hit->lo_id,
                 "title" => $hit->core->title,
-                "selectlabel" => get_string('selectcontent', 'contentmarketplace_goone2', $hit->core->title),
+                "selectlabel" => get_string('selectcontent', 'contentmarketplace_goonetwo', $hit->core->title),
                 "image" => $hit->core->image->value ?? '',
                 "provider" => array(
                     "name" => $hit->provider->name ?? '',
@@ -239,7 +239,7 @@ final class search extends \totara_contentmarketplace\local\contentmarketplace\s
         } else if (has_capability('totara/contentmarketplace:add', $context)) {
             // Creators may only query the collections allowed by the content access settings,
             // so both the requested selection and the default are clamped to that list.
-            $contentsettingscreators = (string) get_config('contentmarketplace_goone2', 'content_settings_creators');
+            $contentsettingscreators = (string) get_config('contentmarketplace_goonetwo', 'content_settings_creators');
             $allowed = array_filter(explode(',', $contentsettingscreators));
             if (!isset($selection) || !in_array($selection, $allowed)) {
                 if (in_array('custom', $allowed)) {
@@ -315,10 +315,10 @@ final class search extends \totara_contentmarketplace\local\contentmarketplace\s
      */
     public static function price($course) {
         if (isset($course->subscription->licenses) and !is_null($course->subscription->licenses) and ($course->subscription->licenses === -1 or $course->subscription->licenses > 0)) {
-            return get_string('price:included', 'contentmarketplace_goone2');
+            return get_string('price:included', 'contentmarketplace_goonetwo');
         }
         if ($course->pricing->price === 0) {
-            return get_string('price:free', 'contentmarketplace_goone2');
+            return get_string('price:free', 'contentmarketplace_goonetwo');
         }
         if (empty($course->pricing->price) || empty($course->pricing->currency)) {
             return '';
@@ -328,7 +328,7 @@ final class search extends \totara_contentmarketplace\local\contentmarketplace\s
             $a = new \stdClass();
             $a->baseprice = $price;
             $a->tax = $course->pricing->tax;
-            return get_string('pricewithtax', 'contentmarketplace_goone2', $a);
+            return get_string('pricewithtax', 'contentmarketplace_goonetwo', $a);
         } else {
             return $price;
         }
@@ -342,7 +342,7 @@ final class search extends \totara_contentmarketplace\local\contentmarketplace\s
         if (empty($course->relevance) || empty($course->relevance->duration)) {
             return '';
         }
-        return get_string('duration', 'contentmarketplace_goone2', $course->relevance->duration);
+        return get_string('duration', 'contentmarketplace_goonetwo', $course->relevance->duration);
     }
 
     /**
@@ -396,7 +396,7 @@ final class search extends \totara_contentmarketplace\local\contentmarketplace\s
         $free = [
             "htmlid" => 'tcm-filter-availability-' . $filterid++,
             "value" => "free",
-            "label" => get_string("availability-filter:free", "contentmarketplace_goone2"),
+            "label" => get_string("availability-filter:free", "contentmarketplace_goonetwo"),
             "count" => "",
             "checked" => $selection === "free",
         ];
@@ -404,7 +404,7 @@ final class search extends \totara_contentmarketplace\local\contentmarketplace\s
         $subscribe = [
             "htmlid" => 'tcm-filter-availability-' . $filterid++,
             "value" => "subscribe",
-            "label" => get_string("availability-filter:subscribe", "contentmarketplace_goone2"),
+            "label" => get_string("availability-filter:subscribe", "contentmarketplace_goonetwo"),
             "count" => "",
             "checked" => $selection === "subscribe",
         ];
@@ -412,12 +412,12 @@ final class search extends \totara_contentmarketplace\local\contentmarketplace\s
         $custom = [
             "htmlid" => 'tcm-filter-availability-' . $filterid++,
             "value" => "custom",
-            "label" => get_string("availability-filter:custom", "contentmarketplace_goone2"),
+            "label" => get_string("availability-filter:custom", "contentmarketplace_goonetwo"),
             "count" => "",
             "checked" => $selection === "custom",
         ];
 
-        $content_settings = get_config('contentmarketplace_goone2', 'content_settings_creators');
+        $content_settings = get_config('contentmarketplace_goonetwo', 'content_settings_creators');
         if (has_capability('totara/contentmarketplace:config', $context)) {
             $options = [$free, $subscribe, $custom];
         } else if (has_capability('totara/contentmarketplace:add', $context)) {

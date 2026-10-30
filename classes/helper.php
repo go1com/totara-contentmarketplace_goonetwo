@@ -16,13 +16,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -30,8 +30,8 @@ use totara_contentmarketplace\model\course_module_source;
 use core_container\module\module;
 use core_container\factory;
 use container_course\module\course_module;
-use contentmarketplace_goone2\model\learning_object;
-use contentmarketplace_goone2\api;
+use contentmarketplace_goonetwo\model\learning_object;
+use contentmarketplace_goonetwo\api;
 use core\orm\query\builder;
 
 class helper {
@@ -55,7 +55,7 @@ class helper {
      * @return bool
      */
     public static function is_manual_course_creation_enabled(): bool {
-        $value = get_config('contentmarketplace_goone2', 'create_course_manual');
+        $value = get_config('contentmarketplace_goonetwo', 'create_course_manual');
         return (int) $value === self::CREATE_COURSE_MANUAL_ENABLED;
     }
 
@@ -76,7 +76,7 @@ class helper {
             get_string('allowaccountssameemail', 'core_auth')
         );
         return $OUTPUT->notification(
-            get_string('warning:allowaccountssameemail', 'contentmarketplace_goone2', $link),
+            get_string('warning:allowaccountssameemail', 'contentmarketplace_goonetwo', $link),
             \core\output\notification::NOTIFY_WARNING
         );
     }
@@ -107,11 +107,11 @@ class helper {
         }
 
         $link = \html_writer::link(
-            new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/config.php', ['tab' => 'migration']),
-            get_string($link_text, 'contentmarketplace_goone2')
+            new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'migration']),
+            get_string($link_text, 'contentmarketplace_goonetwo')
         );
         return $OUTPUT->notification(
-            get_string($warning, 'contentmarketplace_goone2', $link),
+            get_string($warning, 'contentmarketplace_goonetwo', $link),
             \core\output\notification::NOTIFY_WARNING
         );
     }
@@ -280,7 +280,7 @@ class helper {
         $now = time();
 
         /** @var totara_contentmarketplace\plugininfo\contentmarketplace $plugin */
-        $plugin = \core_plugin_manager::instance()->get_plugin_info("contentmarketplace_goone2");
+        $plugin = \core_plugin_manager::instance()->get_plugin_info("contentmarketplace_goonetwo");
         $marketplace = $plugin->contentmarketplace();
 
         // Prepare file record.
@@ -426,7 +426,7 @@ class helper {
         }
 
         // Get LO record from DB.
-        $lo = $db->get_record('marketplace_goone2_learning_object', ['external_id' => $hit->lo_id]);
+        $lo = $db->get_record('marketplace_goonetwo_learning_object', ['external_id' => $hit->lo_id]);
         if (!$lo) {
             // LO is not in use.
             return true;
@@ -445,12 +445,12 @@ class helper {
         // Find courses that use the supplied LO.
         $sql = "SELECT tccms.id as tccms_id, c.id as course_id, mglo.id as mglo_id
             FROM {totara_contentmarketplace_course_module_source} tccms
-            INNER JOIN {marketplace_goone2_learning_object} mglo ON tccms.learning_object_id = mglo.id
+            INNER JOIN {marketplace_goonetwo_learning_object} mglo ON tccms.learning_object_id = mglo.id
             INNER JOIN {course_modules} cm ON tccms.cm_id = cm.id
             INNER JOIN {course} c ON cm.course = c.id
             WHERE 1=1
                 AND mglo.external_id = :loid
-                AND tccms.marketplace_component = 'contentmarketplace_goone2'
+                AND tccms.marketplace_component = 'contentmarketplace_goonetwo'
             ";
         $params = [
             'loid' => $hit->lo_id,
@@ -531,7 +531,7 @@ class helper {
         $r->retired_actioned = implode(',', $new_retired_actioned);
         $r->removed_time = $new_removed_time;
         $r->removed_actioned = implode(',', $new_removed_actioned);
-        $db->update_record('marketplace_goone2_learning_object', $r);
+        $db->update_record('marketplace_goonetwo_learning_object', $r);
 
         return true;
     }
@@ -579,7 +579,7 @@ class helper {
 
             // Add notification to course description.
             case 'description':
-                $message = get_string('retired_content_template_coursesummary', 'contentmarketplace_goone2', $removed_date_str);
+                $message = get_string('retired_content_template_coursesummary', 'contentmarketplace_goonetwo', $removed_date_str);
                 $new_course = new \stdClass;
                 $new_course->id = $course->id;
                 $new_course->summary = $message . $course->summary;
@@ -755,8 +755,8 @@ class helper {
         $fontSize = $width * $fontsize_ratio;
         $padding = $fontSize / 3;
 
-        $text1 = get_string('retired_content_template_courseimage1', 'contentmarketplace_goone2', $removed_date_str);
-        $text2 = get_string('retired_content_template_courseimage2', 'contentmarketplace_goone2', $removed_date_str);
+        $text1 = get_string('retired_content_template_courseimage1', 'contentmarketplace_goonetwo', $removed_date_str);
+        $text2 = get_string('retired_content_template_courseimage2', 'contentmarketplace_goonetwo', $removed_date_str);
 
         // Get text dimensions
         $bbox1 = imagettfbbox($fontSize, 0, $font, $text1);
@@ -957,12 +957,12 @@ class helper {
         // Ensure that SCORM/course with this learning object has not been created yet in the sync category.
         $sql = "SELECT c.id
             FROM {totara_contentmarketplace_course_module_source} tccms
-            INNER JOIN {marketplace_goone2_learning_object} mglo ON tccms.learning_object_id = mglo.id
+            INNER JOIN {marketplace_goonetwo_learning_object} mglo ON tccms.learning_object_id = mglo.id
             INNER JOIN {course_modules} cm ON tccms.cm_id = cm.id
             INNER JOIN {course} c ON cm.course = c.id
             WHERE 1=1
                 AND mglo.external_id = :loid
-                AND tccms.marketplace_component = 'contentmarketplace_goone2'
+                AND tccms.marketplace_component = 'contentmarketplace_goonetwo'
                 AND c.category = :category
             ";
         $params = [
@@ -1135,7 +1135,7 @@ class helper {
         $param_learning_outcomes = self::generate_learning_outcomes($hit);
         $param_skills_covered = self::generate_skills_covered($hit);
         $param_topics = self::generate_topics($hit);
-        $lo_header_overview = get_string('lo_header_overview', 'contentmarketplace_goone2');
+        $lo_header_overview = get_string('lo_header_overview', 'contentmarketplace_goonetwo');
 
         $html = "
             <p>
@@ -1165,7 +1165,7 @@ class helper {
             return '';
         }
         $list = '';
-        $list .= '<h3>' . get_string('lo_header_learningoutcomes', 'contentmarketplace_goone2') . '</h3>';
+        $list .= '<h3>' . get_string('lo_header_learningoutcomes', 'contentmarketplace_goonetwo') . '</h3>';
         $list .= '<ul>';
         foreach ($hit->relevance->learning_outcomes as $outcome) {
             $outcome = clean_param($outcome, PARAM_TEXT);
@@ -1251,7 +1251,7 @@ class helper {
         }
         $items = $hit->topics->items;
         $list = '';
-        $list .= '<h3>' . get_string('lo_header_topics', 'contentmarketplace_goone2') . '</h3>';
+        $list .= '<h3>' . get_string('lo_header_topics', 'contentmarketplace_goonetwo') . '</h3>';
         $list .= '<ul>';
         foreach ($items as $item) {
             $list .= "<li>" . s($item->name) . "</li>";
@@ -1275,7 +1275,7 @@ class helper {
         }
         $items = self::sort_skills($hit->skills->items);
         $list = '';
-        $list .= '<h3>' . get_string('lo_header_skills_covered', 'contentmarketplace_goone2') . '</h3>';
+        $list .= '<h3>' . get_string('lo_header_skills_covered', 'contentmarketplace_goonetwo') . '</h3>';
         $list .= '<ul>';
         foreach ($items as $item) {
             $list .= "<li>" . s($item->name) . "</li>";
@@ -1297,18 +1297,18 @@ class helper {
         if ($mins == 0) {
             return '';
         } elseif ($mins < 60) {
-            return get_string('lo_mins', 'contentmarketplace_goone2', $mins);
+            return get_string('lo_mins', 'contentmarketplace_goonetwo', $mins);
         } elseif ($mins == 60) {
-            return get_string('lo_hr', 'contentmarketplace_goone2');
+            return get_string('lo_hr', 'contentmarketplace_goonetwo');
         } elseif ($mins < 120) {
-            return get_string('lo_hrmins', 'contentmarketplace_goone2', $mins - 60);
+            return get_string('lo_hrmins', 'contentmarketplace_goonetwo', $mins - 60);
         } elseif (($mins % 60) == 0) {
-            return get_string('lo_hrs', 'contentmarketplace_goone2', $mins / 60);
+            return get_string('lo_hrs', 'contentmarketplace_goonetwo', $mins / 60);
         } else {
             $a = new \stdClass();
             $a->hrs = (int)floor($mins / 60);
             $a->mins = $mins % 60;
-            return get_string('lo_hrsmins', 'contentmarketplace_goone2', $a);
+            return get_string('lo_hrsmins', 'contentmarketplace_goonetwo', $a);
         }
     }
 

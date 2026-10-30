@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Sergey Vidusov <sergey.vidusov@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\form;
+namespace contentmarketplace_goonetwo\form;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -30,7 +30,7 @@ final class setup_wizard_stage extends \totara_form\form\group\wizard_stage {
     public function export_for_template(\renderer_base $output) {
         $result = parent::export_for_template($output);
         // We very intentionally override form_item_template here.
-        $result['form_item_template'] = 'contentmarketplace_goone2/setup_wizard_stage';
+        $result['form_item_template'] = 'contentmarketplace_goonetwo/setup_wizard_stage';
         return $result;
     }
 }

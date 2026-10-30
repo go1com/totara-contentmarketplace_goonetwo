@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="totara/contentmarketplace/contentmarketplaces/goone2/db" VERSION="20260827" COMMENT="XMLDB file for Go1 integration"
+<XMLDB PATH="totara/contentmarketplace/contentmarketplaces/goonetwo/db" VERSION="20260827" COMMENT="XMLDB file for Go1 integration"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../../../lib/xmldb/xmldb.xsd"
 >
   <TABLES>
-    <TABLE NAME="marketplace_goone2_learning_object" COMMENT="Stores the learning assets from Go1 locally">
+    <TABLE NAME="marketplace_goonetwo_learning_object" COMMENT="Stores the learning assets from Go1 locally">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="external_id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The learning object ID of the Go1 course"/>
@@ -21,7 +21,7 @@
       </INDEXES>
     </TABLE>
 
-    <TABLE NAME="marketplace_goone2_user_map" COMMENT="Maps Totara userid to Go1 user id">
+    <TABLE NAME="marketplace_goonetwo_user_map" COMMENT="Maps Totara userid to Go1 user id">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="LMS userid"/>
@@ -33,7 +33,7 @@
       </KEYS>
     </TABLE>
 
-    <TABLE NAME="marketplace_goone2_webhook_logs" COMMENT="Webhook Logs">
+    <TABLE NAME="marketplace_goonetwo_webhook_logs" COMMENT="Webhook Logs">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="message" TYPE="text" NOTNULL="true" SEQUENCE="false"/>

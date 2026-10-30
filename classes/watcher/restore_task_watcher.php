@@ -18,16 +18,16 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Nathan Lewis <mark.metcalfe@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\watcher;
+namespace contentmarketplace_goonetwo\watcher;
 
 defined('MOODLE_INTERNAL') || die();
 
 use container_course\module\course_module;
-use contentmarketplace_goone2\migration;
-use contentmarketplace_goone2\model\learning_object;
+use contentmarketplace_goonetwo\migration;
+use contentmarketplace_goonetwo\model\learning_object;
 use core\orm\query\builder;
 use restore_activity_task;
 use totara_contentmarketplace\model\course_module_source;
@@ -48,7 +48,7 @@ class restore_task_watcher {
             return;
         }
 
-        $source_prefix = 'content-marketplace://goone2/';
+        $source_prefix = 'content-marketplace://goonetwo/';
 
         $go1_scorm_package_file = builder::table('files')
             ->select('source')

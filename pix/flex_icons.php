@@ -18,13 +18,13 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
 /* Developer documentation is in /pix/flex_icons.php file. */
 
 $icons = array(
-    'contentmarketplace_goone2|online' =>
+    'contentmarketplace_goonetwo|online' =>
         array(
             'data' =>
                 array(

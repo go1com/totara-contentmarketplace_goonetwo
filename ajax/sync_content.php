@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -28,7 +28,7 @@ $context = context_system::instance();
 $PAGE->set_context($context);
 
 require_login();
-require_capability('contentmarketplace/goone2:curatecontent', $context);
+require_capability('contentmarketplace/goonetwo:curatecontent', $context);
 
 $data = new stdClass();
 
@@ -40,23 +40,23 @@ if (!confirm_sesskey()) {
 }
 
 // The button syncs new content, so course creation must be on and configured.
-if (!\contentmarketplace_goone2\helper::is_create_courses_on_and_configured()) {
+if (!\contentmarketplace_goonetwo\helper::is_create_courses_on_and_configured()) {
     $data->result = false;
-    $data->message = get_string('error:sync_not_configured', 'contentmarketplace_goone2');
+    $data->message = get_string('error:sync_not_configured', 'contentmarketplace_goonetwo');
     echo json_encode($data);
     exit;
 }
 
 // The button syncs only the custom collection, so it must be selected for sync.
-$sync_collections = explode(',', (string) get_config('contentmarketplace_goone2', 'sync_collections'));
+$sync_collections = explode(',', (string) get_config('contentmarketplace_goonetwo', 'sync_collections'));
 if (!in_array('custom', $sync_collections, true)) {
     $data->result = false;
-    $data->message = get_string('error:sync_custom_not_selected', 'contentmarketplace_goone2');
+    $data->message = get_string('error:sync_custom_not_selected', 'contentmarketplace_goonetwo');
     echo json_encode($data);
     exit;
 }
 
-$sync = new \contentmarketplace_goone2\sync_action\sync_learning_objects();
+$sync = new \contentmarketplace_goonetwo\sync_action\sync_learning_objects();
 
 // On AJAX call, sync only changes in custom collection (library).
 // There may be thousands of unsynced LOs in other collections, let scheduled task deal with those.
@@ -67,17 +67,17 @@ try {
     $data->result = true;
     $created = $sync->get_created_courses_total();
     if ($created > 0) {
-        $data->message = get_string('content_synced_success_courses', 'contentmarketplace_goone2', $created);
+        $data->message = get_string('content_synced_success_courses', 'contentmarketplace_goonetwo', $created);
     } else {
-        $data->message = get_string('content_synced_success_nocourses', 'contentmarketplace_goone2');
+        $data->message = get_string('content_synced_success_nocourses', 'contentmarketplace_goonetwo');
     }
 } catch (Throwable $e) {
     $data->result = false;
     $is_sync_in_progress = $e instanceof moodle_exception && $e->errorcode === 'error:sync_in_progress';
-    if ($is_sync_in_progress || get_config('contentmarketplace_goone2', 'debug_requests')) {
+    if ($is_sync_in_progress || get_config('contentmarketplace_goonetwo', 'debug_requests')) {
         $data->message = $e->getMessage();
     } else {
-        $data->message = get_string('error:sync_failed_general', 'contentmarketplace_goone2');
+        $data->message = get_string('error:sync_failed_general', 'contentmarketplace_goonetwo');
     }
 }
 

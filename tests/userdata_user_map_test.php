@@ -15,14 +15,14 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\entity\user_map as user_map_entity;
-use contentmarketplace_goone2\userdata\user_map;
+use contentmarketplace_goonetwo\entity\user_map as user_map_entity;
+use contentmarketplace_goonetwo\userdata\user_map;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -39,7 +39,7 @@ defined('MOODLE_INTERNAL') || die();
 #[CoversClass(user_map::class)]
 #[Group('totara_contentmarketplace')]
 #[Group('totara_userdata')]
-class contentmarketplace_goone2_userdata_user_map_test extends testcase {
+class contentmarketplace_goonetwo_userdata_user_map_test extends testcase {
 
     /**
      * @param stdClass $user

@@ -15,15 +15,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2\form;
+namespace contentmarketplace_goonetwo\form;
 
-use \contentmarketplace_goone2\contentmarketplace;
+use \contentmarketplace_goonetwo\contentmarketplace;
 
 use totara_form\form\element\static_html;
 use totara_form\form\element\checkboxes;
@@ -33,7 +33,7 @@ defined('MOODLE_INTERNAL') || die();
 class content_access_settings_form extends \totara_form\form {
 
     public function get_action_url() {
-        return new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/config.php', array(
+        return new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', array(
             'tab' => 'content_access',
         ));
     }
@@ -43,15 +43,15 @@ class content_access_settings_form extends \totara_form\form {
         $this->model->add(new static_html(
             'content_access_header',
             '',
-            \html_writer::tag('h3', get_string('content_access_settings', 'contentmarketplace_goone2')) .
-            \html_writer::tag('p', get_string('content_access_settings_description', 'contentmarketplace_goone2'))
+            \html_writer::tag('h3', get_string('content_access_settings', 'contentmarketplace_goonetwo')) .
+            \html_writer::tag('p', get_string('content_access_settings_description', 'contentmarketplace_goonetwo'))
         ));
 
         $this->model->add(new checkboxes(
             'content_settings_creators',
-            get_string('content_creators', 'contentmarketplace_goone2'),
+            get_string('content_creators', 'contentmarketplace_goonetwo'),
             contentmarketplace::get_collection_options_withtotals(contentmarketplace::CONTENT_AVAILABILITY_ADD)
-        ))->add_help_button('content_creators', 'contentmarketplace_goone2');
+        ))->add_help_button('content_creators', 'contentmarketplace_goonetwo');
 
         $this->model->add_action_buttons(false);
     }

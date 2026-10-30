@@ -15,13 +15,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\controllers\catalog_import;
+use contentmarketplace_goonetwo\controllers\catalog_import;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -36,7 +36,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 #[CoversClass(catalog_import::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_catalog_import_controller_test extends testcase {
+class contentmarketplace_goonetwo_catalog_import_controller_test extends testcase {
 
     protected function tearDown(): void {
         unset($_GET['marketplace'], $_GET['mode'], $_GET['section'], $_GET['section_id'], $_GET['category']);
@@ -50,7 +50,7 @@ class contentmarketplace_goone2_catalog_import_controller_test extends testcase 
      * @return stdClass The course record
      */
     private function set_up_add_activity_request(string $section_param): stdClass {
-        $plugin = contentmarketplace::plugin('goone2');
+        $plugin = contentmarketplace::plugin('goonetwo');
         if (!$plugin->is_enabled()) {
             $plugin->enable();
         }
@@ -59,7 +59,7 @@ class contentmarketplace_goone2_catalog_import_controller_test extends testcase 
         $course = $generator->create_course(['fullname' => 'Go1 target course']);
         $section = $generator->create_course_section(['course' => $course->id, 'section' => 1]);
 
-        $_GET['marketplace'] = 'goone2';
+        $_GET['marketplace'] = 'goonetwo';
         $_GET['mode'] = explorer_model::MODE_ADD_ACTIVITY;
         $_GET[$section_param] = $section->id;
 
@@ -106,7 +106,7 @@ class contentmarketplace_goone2_catalog_import_controller_test extends testcase 
      * @return void
      */
     private function set_up_create_course_request_as_user_with(string $capability): void {
-        $plugin = contentmarketplace::plugin('goone2');
+        $plugin = contentmarketplace::plugin('goonetwo');
         if (!$plugin->is_enabled()) {
             $plugin->enable();
         }
@@ -121,13 +121,13 @@ class contentmarketplace_goone2_catalog_import_controller_test extends testcase 
         role_assign($roleid, $user->id, $syscontext->id);
         self::setUser($user);
 
-        $_GET['marketplace'] = 'goone2';
+        $_GET['marketplace'] = 'goonetwo';
         $_GET['mode'] = explorer_model::MODE_CREATE_COURSE;
         $_GET['category'] = $category->id;
     }
 
     public function test_manage_content_button_shown_with_curatecontent_capability(): void {
-        $this->set_up_create_course_request_as_user_with('contentmarketplace/goone2:curatecontent');
+        $this->set_up_create_course_request_as_user_with('contentmarketplace/goonetwo:curatecontent');
 
         $controller = new catalog_import();
 

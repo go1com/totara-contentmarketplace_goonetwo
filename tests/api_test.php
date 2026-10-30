@@ -15,19 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\api;
-use contentmarketplace_goone2\contentmarketplace;
-use contentmarketplace_goone2\mock_config_storage;
-use contentmarketplace_goone2\mock_playback_curl;
-use contentmarketplace_goone2\oauth;
-use contentmarketplace_goone2\oauth_rest_client;
-use contentmarketplace_goone2\testing\generator;
+use contentmarketplace_goonetwo\api;
+use contentmarketplace_goonetwo\contentmarketplace;
+use contentmarketplace_goonetwo\mock_config_storage;
+use contentmarketplace_goonetwo\mock_playback_curl;
+use contentmarketplace_goonetwo\oauth;
+use contentmarketplace_goonetwo\oauth_rest_client;
+use contentmarketplace_goonetwo\testing\generator;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -39,7 +39,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 #[CoversClass(api::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_api_test extends testcase {
+class contentmarketplace_goonetwo_api_test extends testcase {
 
     public static function setUpBeforeClass(): void {
         parent::setUpBeforeClass();

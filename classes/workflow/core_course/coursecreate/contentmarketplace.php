@@ -18,25 +18,25 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\workflow\core_course\coursecreate;
+namespace contentmarketplace_goonetwo\workflow\core_course\coursecreate;
 
 defined('MOODLE_INTERNAL') || die();
 
-use contentmarketplace_goone2\helper;
+use contentmarketplace_goonetwo\helper;
 use totara_contentmarketplace\explorer;
 use totara_contentmarketplace\workflow\marketplace_workflow;
 
 class contentmarketplace extends marketplace_workflow {
 
     public function get_name(): string {
-        return get_string('addcoursego1', 'contentmarketplace_goone2');
+        return get_string('addcoursego1', 'contentmarketplace_goonetwo');
     }
 
     public function get_description(): string {
-        return get_string('addcoursego1_description', 'contentmarketplace_goone2');
+        return get_string('addcoursego1_description', 'contentmarketplace_goonetwo');
     }
 
     public function can_access(): bool {
@@ -61,7 +61,7 @@ class contentmarketplace extends marketplace_workflow {
      */
     public function get_workflow_url(): \moodle_url {
         if (!helper::is_manual_course_creation_enabled()) {
-            return new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/curate.php');
+            return new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/curate.php');
         }
 
         $url = parent::get_workflow_url();

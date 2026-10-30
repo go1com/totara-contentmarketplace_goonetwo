@@ -15,17 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\form\create_course_controller;
-use contentmarketplace_goone2\form\create_course_form;
-use contentmarketplace_goone2\form\general_settings_form;
-use contentmarketplace_goone2\helper;
-use contentmarketplace_goone2\workflow\core_course\coursecreate\contentmarketplace;
+use contentmarketplace_goonetwo\form\create_course_controller;
+use contentmarketplace_goonetwo\form\create_course_form;
+use contentmarketplace_goonetwo\form\general_settings_form;
+use contentmarketplace_goonetwo\helper;
+use contentmarketplace_goonetwo\workflow\core_course\coursecreate\contentmarketplace;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -38,10 +38,10 @@ defined('MOODLE_INTERNAL') || die();
 #[CoversClass(general_settings_form::class)]
 #[CoversClass(contentmarketplace::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_create_course_manual_test extends testcase {
+class contentmarketplace_goonetwo_create_course_manual_test extends testcase {
 
     /** @var string */
-    private const SESSKEY = 'goone2testsesskey';
+    private const SESSKEY = 'goonetwotestsesskey';
 
     /** @var string[] Learning object ids with fixtures under tests/behat/fixtures. */
     private const SELECTION = ['1873868', '29271'];
@@ -55,10 +55,10 @@ class contentmarketplace_goone2_create_course_manual_test extends testcase {
         if (!defined('BEHAT_SITE_RUNNING')) {
             define('BEHAT_SITE_RUNNING', true);
         }
-        set_config('oauth_access_token', '--ACCESS-TOKEN--', 'contentmarketplace_goone2');
+        set_config('oauth_access_token', '--ACCESS-TOKEN--', 'contentmarketplace_goonetwo');
 
         $PAGE->set_context(context_system::instance());
-        $PAGE->set_url(new moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/coursecreate.php'));
+        $PAGE->set_url(new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/coursecreate.php'));
     }
 
     protected function tearDown(): void {
@@ -67,13 +67,13 @@ class contentmarketplace_goone2_create_course_manual_test extends testcase {
     }
 
     public function test_manual_course_creation_is_off_by_default(): void {
-        unset_config('create_course_manual', 'contentmarketplace_goone2');
+        unset_config('create_course_manual', 'contentmarketplace_goonetwo');
         self::assertFalse(helper::is_manual_course_creation_enabled());
 
-        set_config('create_course_manual', helper::CREATE_COURSE_MANUAL_DISABLED, 'contentmarketplace_goone2');
+        set_config('create_course_manual', helper::CREATE_COURSE_MANUAL_DISABLED, 'contentmarketplace_goonetwo');
         self::assertFalse(helper::is_manual_course_creation_enabled());
 
-        set_config('create_course_manual', helper::CREATE_COURSE_MANUAL_ENABLED, 'contentmarketplace_goone2');
+        set_config('create_course_manual', helper::CREATE_COURSE_MANUAL_ENABLED, 'contentmarketplace_goonetwo');
         self::assertTrue(helper::is_manual_course_creation_enabled());
     }
 
@@ -83,21 +83,21 @@ class contentmarketplace_goone2_create_course_manual_test extends testcase {
         $manager = new \core_course\workflow_manager\coursecreate();
         $workflow = $manager->get_workflow('\\' . contentmarketplace::class);
 
-        set_config('create_course_manual', helper::CREATE_COURSE_MANUAL_DISABLED, 'contentmarketplace_goone2');
+        set_config('create_course_manual', helper::CREATE_COURSE_MANUAL_DISABLED, 'contentmarketplace_goonetwo');
         $url = $workflow->get_url()->out(false);
-        self::assertStringContainsString('/contentmarketplaces/goone2/curate.php', $url);
+        self::assertStringContainsString('/contentmarketplaces/goonetwo/curate.php', $url);
 
-        set_config('create_course_manual', helper::CREATE_COURSE_MANUAL_ENABLED, 'contentmarketplace_goone2');
+        set_config('create_course_manual', helper::CREATE_COURSE_MANUAL_ENABLED, 'contentmarketplace_goonetwo');
         $url = $workflow->get_url()->out(false);
         self::assertStringContainsString('/totara/contentmarketplace/explorer.php', $url);
-        self::assertStringContainsString('marketplace=goone2', $url);
+        self::assertStringContainsString('marketplace=goonetwo', $url);
         self::assertStringContainsString('mode=create-course', $url);
     }
 
     public function test_general_settings_form_saves_a_valid_value(): void {
         $this->setAdminUser();
 
-        set_config('create_course_manual', helper::CREATE_COURSE_MANUAL_DISABLED, 'contentmarketplace_goone2');
+        set_config('create_course_manual', helper::CREATE_COURSE_MANUAL_DISABLED, 'contentmarketplace_goonetwo');
 
         $this->post(general_settings_form::class, ['create_course_manual' => '1']);
         $form = new general_settings_form(['create_course_manual' => helper::CREATE_COURSE_MANUAL_DISABLED]);
@@ -122,7 +122,7 @@ class contentmarketplace_goone2_create_course_manual_test extends testcase {
 
         self::assertNull($form->get_data());
         self::assertStringContainsString(
-            get_string('create_course_manual_invalid', 'contentmarketplace_goone2'),
+            get_string('create_course_manual_invalid', 'contentmarketplace_goonetwo'),
             $form->render()
         );
     }

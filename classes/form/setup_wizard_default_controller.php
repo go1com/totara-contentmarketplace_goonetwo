@@ -18,15 +18,15 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Sergey Vidusov <sergey.vidusov@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\form;
+namespace contentmarketplace_goonetwo\form;
 
 defined('MOODLE_INTERNAL') || die();
 
-use contentmarketplace_goone2\api;
-use contentmarketplace_goone2\config_session_storage;
+use contentmarketplace_goonetwo\api;
+use contentmarketplace_goonetwo\config_session_storage;
 use totara_contentmarketplace\local;
 
 final class setup_wizard_default_controller extends \totara_form\form_controller {
@@ -69,9 +69,9 @@ final class setup_wizard_default_controller extends \totara_form\form_controller
             'pay_per_seat' => $pay_per_seat,
         ];
         $parameters = [
-            'courses_free' => (!empty($free)) ? local::format_integer($free) : get_string('notapplicable', 'contentmarketplace_goone2'),
-            'courses_subscribe' => (!empty($subscribe)) ? local::format_integer($subscribe) : get_string('notapplicable', 'contentmarketplace_goone2'),
-            'courses_custom' => (!empty($custom)) ? local::format_integer($custom) : get_string('notapplicable', 'contentmarketplace_goone2'),
+            'courses_free' => (!empty($free)) ? local::format_integer($free) : get_string('notapplicable', 'contentmarketplace_goonetwo'),
+            'courses_subscribe' => (!empty($subscribe)) ? local::format_integer($subscribe) : get_string('notapplicable', 'contentmarketplace_goonetwo'),
+            'courses_custom' => (!empty($custom)) ? local::format_integer($custom) : get_string('notapplicable', 'contentmarketplace_goonetwo'),
         ];
         $this->form = new setup_form($currentdata, $parameters, $idsuffix);
 

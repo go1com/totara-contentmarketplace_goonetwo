@@ -18,7 +18,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author    Greg Newton greg.newton@androgogic.com
- * @package   contentmarketplace_goone2
+ * @package   contentmarketplace_goonetwo
  */
 
 /**
@@ -28,7 +28,7 @@ defined('MOODLE_INTERNAL') || die;
 
 $definitions = array(
     // Cache for counts of learning objects per collection.
-    'goone2collectioncount' => [
+    'goonetwocollectioncount' => [
         'mode'        => cache_store::MODE_APPLICATION,
         'simplekeys'  => true
     ],

@@ -18,12 +18,12 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-use contentmarketplace_goone2\invalid_token_exception;
-use contentmarketplace_goone2\rest_client;
-use contentmarketplace_goone2\rest_client_timeout_exception;
+use contentmarketplace_goonetwo\invalid_token_exception;
+use contentmarketplace_goonetwo\rest_client;
+use contentmarketplace_goonetwo\rest_client_timeout_exception;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -33,7 +33,7 @@ defined('MOODLE_INTERNAL') || die();
  * Test rest_client class
  */
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_rest_client_test extends \core_phpunit\testcase {
+class contentmarketplace_goonetwo_rest_client_test extends \core_phpunit\testcase {
 
     public function test_get() {
         $curl = $this->createMock(\curl::class);

@@ -17,11 +17,11 @@
    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
    @author Sergey Vidusov <sergey.vidusov@androgogic.com>
-   @package contentmarketplace_goone2
+   @package contentmarketplace_goonetwo
 }}
-<a href="" role="button" id="{{ uniqid }}-goone2-setup" data-oauthauthorizeurl="{{oauth_authorize_url}}">{{ label }}</a>
+<a href="" role="button" id="{{ uniqid }}-goonetwo-setup" data-oauthauthorizeurl="{{oauth_authorize_url}}">{{ label }}</a>
 {{#js}}
-    require(['contentmarketplace_goone2/oauth'], function(oauth) {
-        oauth.init("#{{ uniqid }}-goone2-setup");
+    require(['contentmarketplace_goonetwo/oauth'], function(oauth) {
+        oauth.init("#{{ uniqid }}-goonetwo-setup");
     });
 {{/js}}

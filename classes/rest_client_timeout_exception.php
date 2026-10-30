@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -29,7 +29,7 @@ class rest_client_timeout_exception extends \moodle_exception {
 
     public function __construct($url) {
         $errorcode = "error:rest_client_timeout";
-        $module = "contentmarketplace_goone2";
+        $module = "contentmarketplace_goonetwo";
         $link = null;
         $a = null;
         $debuginfo = "Encountered CURLE_OPERATION_TIMEOUTED when calling GO1 API (Called URL $url)";

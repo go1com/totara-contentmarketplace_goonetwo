@@ -15,15 +15,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2\form;
+namespace contentmarketplace_goonetwo\form;
 
-use contentmarketplace_goone2\helper;
+use contentmarketplace_goonetwo\helper;
 
 use totara_form\form\element\radios;
 use totara_form\form\element\static_html;
@@ -35,7 +35,7 @@ defined('MOODLE_INTERNAL') || die();
 class general_settings_form extends \totara_form\form {
 
     public function get_action_url() {
-        return new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/config.php', array(
+        return new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', array(
             'tab' => 'general',
         ));
     }
@@ -45,34 +45,34 @@ class general_settings_form extends \totara_form\form {
         $this->model->add(new static_html(
             'general_settings_header',
             '',
-            \html_writer::tag('h3', get_string('general_settings', 'contentmarketplace_goone2')) .
-            \html_writer::tag('p', get_string('general_settings_description', 'contentmarketplace_goone2'))
+            \html_writer::tag('h3', get_string('general_settings', 'contentmarketplace_goonetwo')) .
+            \html_writer::tag('p', get_string('general_settings_description', 'contentmarketplace_goonetwo'))
         ));
 
         $clientid = $this->model->add(new static_html(
             'clientid',
-            get_string('clientid', 'contentmarketplace_goone2'),
-            "<code>" . (string) get_config('contentmarketplace_goone2', 'oauth_client_id') . "</code>"
+            get_string('clientid', 'contentmarketplace_goonetwo'),
+            "<code>" . (string) get_config('contentmarketplace_goonetwo', 'oauth_client_id') . "</code>"
         ));
-        $clientid->add_help_button('clientid', 'contentmarketplace_goone2');
+        $clientid->add_help_button('clientid', 'contentmarketplace_goonetwo');
 
         $options = [
-            helper::CREATE_COURSE_MANUAL_ENABLED => get_string('create_course_manual_enabled', 'contentmarketplace_goone2'),
-            helper::CREATE_COURSE_MANUAL_DISABLED => get_string('create_course_manual_disabled', 'contentmarketplace_goone2'),
+            helper::CREATE_COURSE_MANUAL_ENABLED => get_string('create_course_manual_enabled', 'contentmarketplace_goonetwo'),
+            helper::CREATE_COURSE_MANUAL_DISABLED => get_string('create_course_manual_disabled', 'contentmarketplace_goonetwo'),
         ];
         $create_course_manual = $this->model->add(new radios(
             'create_course_manual',
-            get_string('create_course_manual', 'contentmarketplace_goone2'),
+            get_string('create_course_manual', 'contentmarketplace_goonetwo'),
             $options
         ));
         $create_course_manual->set_attribute('required', true);
-        $create_course_manual->add_help_button('create_course_manual', 'contentmarketplace_goone2');
+        $create_course_manual->add_help_button('create_course_manual', 'contentmarketplace_goonetwo');
 
         $debug_requests = $this->model->add(new yesno(
             'debug_requests',
-            get_string('debug_requests', 'contentmarketplace_goone2')
+            get_string('debug_requests', 'contentmarketplace_goonetwo')
         ));
-        $debug_requests->add_help_button('debug_requests', 'contentmarketplace_goone2');
+        $debug_requests->add_help_button('debug_requests', 'contentmarketplace_goonetwo');
 
         $this->model->add_action_buttons(false);
     }
@@ -85,7 +85,7 @@ class general_settings_form extends \totara_form\form {
             (string) helper::CREATE_COURSE_MANUAL_DISABLED,
         ];
         if (!isset($data['create_course_manual']) || !in_array((string) $data['create_course_manual'], $valid, true)) {
-            $errors['create_course_manual'] = get_string('create_course_manual_invalid', 'contentmarketplace_goone2');
+            $errors['create_course_manual'] = get_string('create_course_manual_invalid', 'contentmarketplace_goonetwo');
         }
 
         return $errors;

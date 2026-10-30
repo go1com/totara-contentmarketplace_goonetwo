@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -29,29 +29,29 @@ final class config_session_storage extends config_storage {
 
     public function get($name) {
         global $SESSION;
-        return isset($SESSION->contentmarketplace_goone2[$name]) ? $SESSION->contentmarketplace_goone2[$name] : null;
+        return isset($SESSION->contentmarketplace_goonetwo[$name]) ? $SESSION->contentmarketplace_goonetwo[$name] : null;
     }
 
     public function set($name, $value) {
         global $SESSION;
-        if (empty($SESSION->contentmarketplace_goone2) || !is_array($SESSION->contentmarketplace_goone2)) {
-            $SESSION->contentmarketplace_goone2 = [];
+        if (empty($SESSION->contentmarketplace_goonetwo) || !is_array($SESSION->contentmarketplace_goonetwo)) {
+            $SESSION->contentmarketplace_goonetwo = [];
         }
-        $SESSION->contentmarketplace_goone2[$name] = $value;
+        $SESSION->contentmarketplace_goonetwo[$name] = $value;
     }
 
     public function items() {
         global $SESSION;
-        return $SESSION->contentmarketplace_goone2;
+        return $SESSION->contentmarketplace_goonetwo;
     }
 
     public function clear() {
         global $SESSION;
-        unset($SESSION->contentmarketplace_goone2);
+        unset($SESSION->contentmarketplace_goonetwo);
     }
 
     public function exists() {
         global $SESSION;
-        return isset($SESSION->contentmarketplace_goone2);
+        return isset($SESSION->contentmarketplace_goonetwo);
     }
 }

@@ -15,13 +15,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2\entity;
+namespace contentmarketplace_goonetwo\entity;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -34,13 +34,13 @@ use core\orm\entity\entity;
  * @property int $userid
  * @property int $goone_userid
  *
- * @package contentmarketplace_goone2\entity
+ * @package contentmarketplace_goonetwo\entity
  */
 class user_map extends entity {
 
     /**
      * @var string
      */
-    public const TABLE = 'marketplace_goone2_user_map';
+    public const TABLE = 'marketplace_goonetwo_user_map';
 
 }

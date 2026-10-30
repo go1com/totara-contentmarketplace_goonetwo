@@ -15,15 +15,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\helper;
-use contentmarketplace_goone2\migration;
-use contentmarketplace_goone2\task\migrate_task;
+use contentmarketplace_goonetwo\helper;
+use contentmarketplace_goonetwo\migration;
+use contentmarketplace_goonetwo\task\migrate_task;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -32,7 +32,7 @@ use totara_contentmarketplace\plugininfo\contentmarketplace;
 #[Group('totara_contentmarketplace')]
 #[CoversClass(migration::class)]
 #[CoversClass(migrate_task::class)]
-class contentmarketplace_goone2_migration_test extends testcase {
+class contentmarketplace_goonetwo_migration_test extends testcase {
 
     protected function setUp(): void {
         parent::setUp();
@@ -42,40 +42,40 @@ class contentmarketplace_goone2_migration_test extends testcase {
     public function test_forward_migration(): void {
         global $DB;
 
-        // Core activity, its learning object is not in goone2 yet.
+        // Core activity, its learning object is not in goonetwo yet.
         $cm_a = $this->create_go1_module('goone', 111);
-        // Core activity, its learning object is already in goone2.
+        // Core activity, its learning object is already in goonetwo.
         $cm_b = $this->create_go1_module('goone', 222);
-        $DB->insert_record('marketplace_goone2_learning_object', (object) ['external_id' => 222]);
+        $DB->insert_record('marketplace_goonetwo_learning_object', (object) ['external_id' => 222]);
         // Core package without a course module source row.
         $cm_c = $this->create_go1_module('goone', 333, false);
         // Go1 v2 activity.
-        $cm_d = $this->create_go1_module('goone2', 444);
+        $cm_d = $this->create_go1_module('goonetwo', 444);
 
         $this->assertSame(
             ['learning_objects' => 1, 'course_module_sources' => 2, 'courses' => 2, 'files' => 3, 'orphan_files' => 1],
-            migration::get_unmigrated_counts('goone', 'goone2')
+            migration::get_unmigrated_counts('goone', 'goonetwo')
         );
         $this->assertTrue(migration::has_unmigrated_core_data());
-        $goone2_source_d = $DB->get_record('totara_contentmarketplace_course_module_source', ['cm_id' => $cm_d]);
+        $goonetwo_source_d = $DB->get_record('totara_contentmarketplace_course_module_source', ['cm_id' => $cm_d]);
 
-        migration::migrate('goone', 'goone2');
+        migration::migrate('goone', 'goonetwo');
 
         $this->assertSame(
             ['learning_objects' => 0, 'course_module_sources' => 0, 'courses' => 0, 'files' => 0, 'orphan_files' => 0],
-            migration::get_unmigrated_counts('goone', 'goone2')
+            migration::get_unmigrated_counts('goone', 'goonetwo')
         );
         $this->assertFalse(migration::has_unmigrated_core_data());
 
         $this->assertEqualsCanonicalizing(
             [111, 222, 333, 444],
-            array_map('intval', $DB->get_fieldset_select('marketplace_goone2_learning_object', 'external_id', '1=1'))
+            array_map('intval', $DB->get_fieldset_select('marketplace_goonetwo_learning_object', 'external_id', '1=1'))
         );
         foreach ([$cm_a => 111, $cm_b => 222, $cm_c => 333] as $cm_id => $external_id) {
-            $this->assert_module_belongs_to($cm_id, 'goone2', $external_id);
+            $this->assert_module_belongs_to($cm_id, 'goonetwo', $external_id);
         }
         $this->assertEquals(
-            $goone2_source_d,
+            $goonetwo_source_d,
             $DB->get_record('totara_contentmarketplace_course_module_source', ['cm_id' => $cm_d])
         );
 
@@ -87,15 +87,15 @@ class contentmarketplace_goone2_migration_test extends testcase {
     }
 
     public function test_reverse_migration(): void {
-        $cm = $this->create_go1_module('goone2', 444);
+        $cm = $this->create_go1_module('goonetwo', 444);
         $this->assertFalse(migration::has_unmigrated_core_data());
 
-        migration::migrate('goone2', 'goone');
+        migration::migrate('goonetwo', 'goone');
 
         $this->assert_module_belongs_to($cm, 'goone', 444);
         $this->assertSame(
             ['learning_objects' => 0, 'course_module_sources' => 1, 'courses' => 1, 'files' => 1, 'orphan_files' => 0],
-            migration::get_unmigrated_counts('goone', 'goone2')
+            migration::get_unmigrated_counts('goone', 'goonetwo')
         );
         $this->assertTrue(migration::has_unmigrated_core_data());
     }
@@ -106,11 +106,11 @@ class contentmarketplace_goone2_migration_test extends testcase {
         $this->create_go1_module('goone', 111);
         $this->create_go1_module('goone', 222, false);
 
-        migration::migrate('goone', 'goone2');
-        $tables = ['marketplace_goone_learning_object', 'marketplace_goone2_learning_object', 'totara_contentmarketplace_course_module_source'];
+        migration::migrate('goone', 'goonetwo');
+        $tables = ['marketplace_goone_learning_object', 'marketplace_goonetwo_learning_object', 'totara_contentmarketplace_course_module_source'];
         $before = array_map(fn($table) => $DB->get_records($table), $tables);
 
-        migration::migrate('goone', 'goone2');
+        migration::migrate('goone', 'goonetwo');
 
         $this->assertEquals($before, array_map(fn($table) => $DB->get_records($table), $tables));
     }
@@ -123,25 +123,25 @@ class contentmarketplace_goone2_migration_test extends testcase {
     public function test_get_actions(): void {
         // All data is migrated and the core plugin is disabled.
         $actions = migration::get_actions();
-        $this->assertSame(['from' => 'goone2', 'to' => 'goone', 'migrate' => true, 'disable' => 'goone2'], $actions);
+        $this->assertSame(['from' => 'goonetwo', 'to' => 'goone', 'migrate' => true, 'disable' => 'goonetwo'], $actions);
         $this->assertSame('migration_button_reverse', migration::get_button_string_key($actions));
 
         // The core plugin is enabled.
         contentmarketplace::plugin('goone')->enable();
         $actions = migration::get_actions();
-        $this->assertSame(['from' => 'goone', 'to' => 'goone2', 'migrate' => false, 'disable' => 'goone'], $actions);
+        $this->assertSame(['from' => 'goone', 'to' => 'goonetwo', 'migrate' => false, 'disable' => 'goone'], $actions);
         $this->assertSame('migration_button_disable', migration::get_button_string_key($actions));
 
         // Unmigrated data and the core plugin is enabled.
         $this->create_go1_module('goone', 111);
         $actions = migration::get_actions();
-        $this->assertSame(['from' => 'goone', 'to' => 'goone2', 'migrate' => true, 'disable' => 'goone'], $actions);
+        $this->assertSame(['from' => 'goone', 'to' => 'goonetwo', 'migrate' => true, 'disable' => 'goone'], $actions);
         $this->assertSame('migration_button_migrate_disable', migration::get_button_string_key($actions));
 
         // Unmigrated data and the core plugin is disabled.
         contentmarketplace::plugin('goone')->disable();
         $actions = migration::get_actions();
-        $this->assertSame(['from' => 'goone', 'to' => 'goone2', 'migrate' => true, 'disable' => null], $actions);
+        $this->assertSame(['from' => 'goone', 'to' => 'goonetwo', 'migrate' => true, 'disable' => null], $actions);
         $this->assertSame('migration_button_migrate', migration::get_button_string_key($actions));
     }
 
@@ -151,22 +151,22 @@ class contentmarketplace_goone2_migration_test extends testcase {
 
         $this->execute_task(migration::get_actions());
 
-        $this->assert_module_belongs_to($cm, 'goone2', 111);
+        $this->assert_module_belongs_to($cm, 'goonetwo', 111);
         $this->assertFalse(migration::is_core_goone_enabled());
-        $this->assertSame(migration::STATUS_COMPLETED, get_config('contentmarketplace_goone2', migration::CONFIG_STATUS));
-        $this->assertSame('migration_completed', get_config('contentmarketplace_goone2', migration::CONFIG_STATUS_LANG));
+        $this->assertSame(migration::STATUS_COMPLETED, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
+        $this->assertSame('migration_completed', get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS_LANG));
     }
 
-    public function test_task_reverse_migration_disables_goone2(): void {
-        $cm = $this->create_go1_module('goone2', 444);
-        contentmarketplace::plugin('goone2')->enable();
+    public function test_task_reverse_migration_disables_goonetwo(): void {
+        $cm = $this->create_go1_module('goonetwo', 444);
+        contentmarketplace::plugin('goonetwo')->enable();
 
         $this->execute_task(migration::get_actions());
 
         $this->assert_module_belongs_to($cm, 'goone', 444);
-        $this->assertFalse(contentmarketplace::plugin('goone2')->is_enabled());
+        $this->assertFalse(contentmarketplace::plugin('goonetwo')->is_enabled());
         $this->assertFalse(migration::is_core_goone_enabled());
-        $this->assertSame(migration::STATUS_COMPLETED, get_config('contentmarketplace_goone2', migration::CONFIG_STATUS));
+        $this->assertSame(migration::STATUS_COMPLETED, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
     }
 
     public function test_task_failure(): void {
@@ -178,8 +178,8 @@ class contentmarketplace_goone2_migration_test extends testcase {
 
         $this->assert_module_belongs_to($cm, 'goone', 111);
         $this->assertTrue(migration::is_core_goone_enabled());
-        $this->assertSame(migration::STATUS_FAILED, get_config('contentmarketplace_goone2', migration::CONFIG_STATUS));
-        $this->assertSame('migration_failed', get_config('contentmarketplace_goone2', migration::CONFIG_STATUS_LANG));
+        $this->assertSame(migration::STATUS_FAILED, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
+        $this->assertSame('migration_failed', get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS_LANG));
     }
 
     public function test_task_failure_in_transaction(): void {
@@ -195,41 +195,41 @@ class contentmarketplace_goone2_migration_test extends testcase {
         $this->execute_task(migration::get_actions());
 
         $this->assertFalse($DB->is_transaction_started());
-        $this->assertSame(migration::STATUS_FAILED, get_config('contentmarketplace_goone2', migration::CONFIG_STATUS));
+        $this->assertSame(migration::STATUS_FAILED, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
         $this->assertTrue(migration::is_core_goone_enabled());
         $this->assert_module_belongs_to($cm_a, 'goone', 111);
         $this->assertSame(
             'contentmarketplace_goone',
             $DB->get_field('totara_contentmarketplace_course_module_source', 'marketplace_component', ['cm_id' => $cm_b])
         );
-        $this->assertSame(0, $DB->count_records('marketplace_goone2_learning_object'));
+        $this->assertSame(0, $DB->count_records('marketplace_goonetwo_learning_object'));
     }
 
     public function test_pop_status_message(): void {
         $this->assertNull(migration::pop_status_message());
 
-        set_config(migration::CONFIG_STATUS, migration::STATUS_PENDING, 'contentmarketplace_goone2');
-        set_config(migration::CONFIG_STATUS_LANG, 'migration_pending_message', 'contentmarketplace_goone2');
+        set_config(migration::CONFIG_STATUS, migration::STATUS_PENDING, 'contentmarketplace_goonetwo');
+        set_config(migration::CONFIG_STATUS_LANG, 'migration_pending_message', 'contentmarketplace_goonetwo');
         $this->assertSame(
-            [get_string('migration_pending_message', 'contentmarketplace_goone2'), \core\output\notification::NOTIFY_SUCCESS],
+            [get_string('migration_pending_message', 'contentmarketplace_goonetwo'), \core\output\notification::NOTIFY_SUCCESS],
             migration::pop_status_message()
         );
         // The pending status stays.
         $this->assertNotNull(migration::pop_status_message());
 
-        set_config(migration::CONFIG_STATUS, migration::STATUS_COMPLETED, 'contentmarketplace_goone2');
-        set_config(migration::CONFIG_STATUS_LANG, 'migration_completed', 'contentmarketplace_goone2');
+        set_config(migration::CONFIG_STATUS, migration::STATUS_COMPLETED, 'contentmarketplace_goonetwo');
+        set_config(migration::CONFIG_STATUS_LANG, 'migration_completed', 'contentmarketplace_goonetwo');
         $this->assertSame(
-            [get_string('migration_completed', 'contentmarketplace_goone2'), \core\output\notification::NOTIFY_SUCCESS],
+            [get_string('migration_completed', 'contentmarketplace_goonetwo'), \core\output\notification::NOTIFY_SUCCESS],
             migration::pop_status_message()
         );
         $this->assertNull(migration::pop_status_message());
-        $this->assertFalse(get_config('contentmarketplace_goone2', migration::CONFIG_STATUS_LANG));
+        $this->assertFalse(get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS_LANG));
 
-        set_config(migration::CONFIG_STATUS, migration::STATUS_FAILED, 'contentmarketplace_goone2');
-        set_config(migration::CONFIG_STATUS_LANG, 'migration_failed', 'contentmarketplace_goone2');
+        set_config(migration::CONFIG_STATUS, migration::STATUS_FAILED, 'contentmarketplace_goonetwo');
+        set_config(migration::CONFIG_STATUS_LANG, 'migration_failed', 'contentmarketplace_goonetwo');
         $this->assertSame(
-            [get_string('migration_failed', 'contentmarketplace_goone2'), \core\output\notification::NOTIFY_ERROR],
+            [get_string('migration_failed', 'contentmarketplace_goonetwo'), \core\output\notification::NOTIFY_ERROR],
             migration::pop_status_message()
         );
         $this->assertNull(migration::pop_status_message());
@@ -251,7 +251,7 @@ class contentmarketplace_goone2_migration_test extends testcase {
     /**
      * Creates a course with a Go1 SCORM activity.
      *
-     * @param string $plugin goone or goone2
+     * @param string $plugin goone or goonetwo
      * @param int $external_id Go1 learning object ID
      * @param bool $linked Make the learning object and course module source rows
      *
@@ -292,7 +292,7 @@ class contentmarketplace_goone2_migration_test extends testcase {
 
     /**
      * @param int $cm_id
-     * @param string $plugin goone or goone2
+     * @param string $plugin goone or goonetwo
      * @param int $external_id
      */
     private function assert_module_belongs_to(int $cm_id, string $plugin, int $external_id): void {
@@ -331,10 +331,10 @@ class contentmarketplace_goone2_migration_test extends testcase {
     private function assert_warning(string $warning, string $link_text): void {
         $html = helper::get_core_goone_migration_warning();
         $link = html_writer::link(
-            new moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/config.php', ['tab' => 'migration']),
-            get_string($link_text, 'contentmarketplace_goone2')
+            new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'migration']),
+            get_string($link_text, 'contentmarketplace_goonetwo')
         );
-        $this->assertStringContainsString(get_string($warning, 'contentmarketplace_goone2', $link), $html);
+        $this->assertStringContainsString(get_string($warning, 'contentmarketplace_goonetwo', $link), $html);
     }
 
 }

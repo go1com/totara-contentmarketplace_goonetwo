@@ -15,15 +15,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2\userdata;
+namespace contentmarketplace_goonetwo\userdata;
 
-use contentmarketplace_goone2\entity\user_map as user_map_entity;
+use contentmarketplace_goonetwo\entity\user_map as user_map_entity;
 use context;
 use core\orm\entity\repository;
 use totara_userdata\userdata\export;
@@ -31,7 +31,7 @@ use totara_userdata\userdata\item;
 use totara_userdata\userdata\target_user;
 
 /**
- * The link between a Totara user and their Go1 user account (marketplace_goone2_user_map).
+ * The link between a Totara user and their Go1 user account (marketplace_goonetwo_user_map).
  *
  * The curation page writes the link when the user opens the embedded Go1 content hub.
  * Purge removes only the local link. The Go1 user account is not changed. If an active

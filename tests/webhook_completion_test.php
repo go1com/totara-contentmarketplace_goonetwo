@@ -15,14 +15,14 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\testing\generator;
-use contentmarketplace_goone2\webhook;
+use contentmarketplace_goonetwo\testing\generator;
+use contentmarketplace_goonetwo\webhook;
 use core\orm\query\builder;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -39,7 +39,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 #[CoversClass(webhook::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_webhook_completion_test extends testcase {
+class contentmarketplace_goonetwo_webhook_completion_test extends testcase {
 
     protected function setUp(): void {
         parent::setUp();
@@ -61,11 +61,11 @@ class contentmarketplace_goone2_webhook_completion_test extends testcase {
             'completionview' => 1,
         ]);
 
-        $lo_id = builder::table('marketplace_goone2_learning_object')->insert(['external_id' => $external_id]);
+        $lo_id = builder::table('marketplace_goonetwo_learning_object')->insert(['external_id' => $external_id]);
         builder::table('totara_contentmarketplace_course_module_source')->insert([
             'cm_id' => $module->cmid,
             'learning_object_id' => $lo_id,
-            'marketplace_component' => 'contentmarketplace_goone2',
+            'marketplace_component' => 'contentmarketplace_goonetwo',
         ]);
 
         $cm = builder::table('course_modules')->where('id', $module->cmid)->one();
@@ -104,7 +104,7 @@ class contentmarketplace_goone2_webhook_completion_test extends testcase {
         self::assertContains((int) $completion->completionstate, [COMPLETION_COMPLETE, COMPLETION_COMPLETE_PASS]);
 
         // No webhook errors were logged.
-        self::assertSame(0, builder::table('marketplace_goone2_webhook_logs')->count());
+        self::assertSame(0, builder::table('marketplace_goonetwo_webhook_logs')->count());
     }
 
     public function test_not_passed_enrolment_is_ignored(): void {
@@ -139,7 +139,7 @@ class contentmarketplace_goone2_webhook_completion_test extends testcase {
                 ->where('userid', $user->id)
                 ->one()
         );
-        self::assertSame(0, builder::table('marketplace_goone2_webhook_logs')->count());
+        self::assertSame(0, builder::table('marketplace_goonetwo_webhook_logs')->count());
     }
 
     public function test_enrolment_api_error_is_logged_not_thrown(): void {
@@ -149,7 +149,7 @@ class contentmarketplace_goone2_webhook_completion_test extends testcase {
 
         webhook::process_payload_completion($this->make_payload(999999, 29271), '{"raw":"payload"}', $api);
 
-        $log = builder::table('marketplace_goone2_webhook_logs')->one();
+        $log = builder::table('marketplace_goonetwo_webhook_logs')->one();
         self::assertNotNull($log);
         self::assertStringContainsString('{"raw":"payload"}', $log->message);
     }
@@ -161,7 +161,7 @@ class contentmarketplace_goone2_webhook_completion_test extends testcase {
         $api = generator::instance()->get_mock_api();
         webhook::process_payload_completion($this->make_payload(9001, 29271), '{"raw":"payload"}', $api);
 
-        $log = builder::table('marketplace_goone2_webhook_logs')->one();
+        $log = builder::table('marketplace_goonetwo_webhook_logs')->one();
         self::assertNotNull($log);
         self::assertStringContainsString('SCORMs not found by lo_id: 29271', $log->message);
         self::assertStringContainsString('{"raw":"payload"}', $log->message);
@@ -174,7 +174,7 @@ class contentmarketplace_goone2_webhook_completion_test extends testcase {
         $api = generator::instance()->get_mock_api();
         webhook::process_payload_completion($this->make_payload(9001, 29271), '{}', $api);
 
-        $log = builder::table('marketplace_goone2_webhook_logs')->one();
+        $log = builder::table('marketplace_goonetwo_webhook_logs')->one();
         self::assertNotNull($log);
         self::assertStringContainsString('User not found', $log->message);
     }
@@ -295,14 +295,14 @@ class contentmarketplace_goone2_webhook_completion_test extends testcase {
 
     public function test_log_error_inserts_and_prunes(): void {
         // An old entry beyond the 30 day retention window.
-        builder::table('marketplace_goone2_webhook_logs')->insert([
+        builder::table('marketplace_goonetwo_webhook_logs')->insert([
             'message' => 'ancient entry',
             'timecreated' => time() - 31 * DAYSECS,
         ]);
 
         webhook::log_error('fresh problem', '{"payload":1}');
 
-        $messages = builder::table('marketplace_goone2_webhook_logs')->get()->pluck('message');
+        $messages = builder::table('marketplace_goonetwo_webhook_logs')->get()->pluck('message');
         self::assertCount(1, $messages);
         self::assertStringContainsString('fresh problem', $messages[0]);
     }

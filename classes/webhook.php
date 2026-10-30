@@ -18,13 +18,13 @@
  *
  * Helper class related to webhook.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -32,7 +32,7 @@ global $CFG;
 require_once($CFG->libdir.'/completionlib.php');
 
 use core\orm\query\builder;
-use contentmarketplace_goone2\api;
+use contentmarketplace_goonetwo\api;
 
 class webhook {
 
@@ -87,10 +87,10 @@ class webhook {
      * @return string
      */
     public static function get_webhook_secret_key(): string {
-        $key = get_config('contentmarketplace_goone2', 'webhook_secret_key');
+        $key = get_config('contentmarketplace_goonetwo', 'webhook_secret_key');
         if (!$key) {
             $key = self::generate_webhook_secret_key();
-            set_config('webhook_secret_key', $key, 'contentmarketplace_goone2');
+            set_config('webhook_secret_key', $key, 'contentmarketplace_goonetwo');
         }
         return $key;
     }
@@ -133,7 +133,7 @@ class webhook {
 
         $params = new \stdClass();
         $params->name = "Totara LMS integration webhook";
-        $params->url = $CFG->wwwroot . '/totara/contentmarketplace/contentmarketplaces/goone2/payload.php';
+        $params->url = $CFG->wwwroot . '/totara/contentmarketplace/contentmarketplaces/goonetwo/payload.php';
         $params->secret_key = self::get_webhook_secret_key();
         $params->event_types = ["enrollment.complete"];
 
@@ -149,7 +149,7 @@ class webhook {
      * @return bool True when the webhook is in sync with this site's settings.
      */
     public static function is_synchronised(object $webhook): bool {
-        $secret_key = get_config('contentmarketplace_goone2', 'webhook_secret_key');
+        $secret_key = get_config('contentmarketplace_goonetwo', 'webhook_secret_key');
         if (empty($secret_key)) {
             return false;
         }
@@ -295,8 +295,8 @@ class webhook {
                 INNER JOIN {modules} m on m.name = 'scorm'
                 INNER JOIN {course_modules} cm ON cm.module = m.id AND cm.instance = s.id
                 INNER JOIN {totara_contentmarketplace_course_module_source} tccm
-                    ON (tccm.cm_id = cm.id AND tccm.marketplace_component = 'contentmarketplace_goone2')
-                INNER JOIN {marketplace_goone2_learning_object} mglo ON mglo.id = tccm.learning_object_id
+                    ON (tccm.cm_id = cm.id AND tccm.marketplace_component = 'contentmarketplace_goonetwo')
+                INNER JOIN {marketplace_goonetwo_learning_object} mglo ON mglo.id = tccm.learning_object_id
                 WHERE 1=1
                     AND mglo.external_id = :lo_id";
             $params = ['lo_id' => $lo_id];
@@ -433,11 +433,11 @@ class webhook {
         $log = new \stdClass();
         $log->message = $error . "\n" . $request;
         $log->timecreated = time();
-        $db->insert_record('marketplace_goone2_webhook_logs', $log);
+        $db->insert_record('marketplace_goonetwo_webhook_logs', $log);
 
         // Prune old logs.
         $time = time() - 30 * 86400;
-        $db->execute("DELETE FROM {marketplace_goone2_webhook_logs} WHERE timecreated < :time", ['time' => $time]);
+        $db->execute("DELETE FROM {marketplace_goonetwo_webhook_logs} WHERE timecreated < :time", ['time' => $time]);
     }
 
 }

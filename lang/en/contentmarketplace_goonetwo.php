@@ -19,7 +19,7 @@
  *
  * @author Kirill Astashov <kirill.astashov@androgogic.com>
  * @author Sergey Vidusov <sergey.vidusov@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -38,7 +38,7 @@ $string['availability-filter:free'] = 'Free';
 $string['availability-filter:custom'] = 'Custom library';
 $string['availability-filter:subscribe'] = 'Included in subscription';
 $string['browse_learning_content'] = 'Browse Go1 content';
-$string['cachedef_goone2collectioncount'] = 'Count of Go1 learning objects per collection';
+$string['cachedef_goonetwocollectioncount'] = 'Count of Go1 learning objects per collection';
 $string['clientid'] = 'Client ID';
 $string['clientid_help'] = 'Provide this Client ID when requested by Go1 support.';
 $string['collection:free'] = 'Free';
@@ -135,8 +135,8 @@ $string['filter:tags'] = 'Topics';
 $string['general'] = 'General';
 $string['general_settings'] = 'General settings';
 $string['general_settings_description'] = 'Settings that control how the Go1 content marketplace behaves across the site.';
-$string['goone2:curatecontent'] = 'Curate and sync Go1 content';
-$string['goone2settings'] = 'Go1 v2 settings';
+$string['goonetwo:curatecontent'] = 'Curate and sync Go1 content';
+$string['goonetwosettings'] = 'Go1 v2 settings';
 $string['langwithcode'] = '{$a->lang} ({$a->country})';
 $string['learners'] = 'Learners';
 $string['lo_header_duration'] = 'Duration';

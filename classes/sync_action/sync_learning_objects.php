@@ -15,27 +15,27 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-namespace contentmarketplace_goone2\sync_action;
+namespace contentmarketplace_goonetwo\sync_action;
 
 defined('MOODLE_INTERNAL') || die();
 
 use core\orm\query\builder;
 use progress_trace;
 use totara_contentmarketplace\sync\sync_action;
-use contentmarketplace_goone2\contentmarketplace;
-use contentmarketplace_goone2\api;
-use contentmarketplace_goone2\config_db_storage as config;
-use contentmarketplace_goone2\helper;
+use contentmarketplace_goonetwo\contentmarketplace;
+use contentmarketplace_goonetwo\api;
+use contentmarketplace_goonetwo\config_db_storage as config;
+use contentmarketplace_goonetwo\helper;
 
 
 /**
  * Class learning_asset
- * @package contentmarketplace_goone2\action
+ * @package contentmarketplace_goonetwo\action
  */
 class sync_learning_objects extends sync_action {
 
@@ -129,10 +129,10 @@ class sync_learning_objects extends sync_action {
         }
 
         // Only one sync can run at a time.
-        $lockfactory = \core\lock\lock_config::get_lock_factory('contentmarketplace_goone2');
+        $lockfactory = \core\lock\lock_config::get_lock_factory('contentmarketplace_goonetwo');
         $lock = $lockfactory->get_lock('sync_learning_objects', 0);
         if (!$lock) {
-            throw new \moodle_exception('error:sync_in_progress', 'contentmarketplace_goone2');
+            throw new \moodle_exception('error:sync_in_progress', 'contentmarketplace_goonetwo');
         }
 
         try {
@@ -215,7 +215,7 @@ class sync_learning_objects extends sync_action {
         if ($failures) {
             // Fail the run visibly: the scheduled task must report the failure instead of
             // silently succeeding, and the last-synced marker must not move.
-            throw new \moodle_exception('error:sync_failed', 'contentmarketplace_goone2', '', implode('; ', $failures));
+            throw new \moodle_exception('error:sync_failed', 'contentmarketplace_goonetwo', '', implode('; ', $failures));
         }
 
         $this->config->set('last_synced_new_content', time());
@@ -225,7 +225,7 @@ class sync_learning_objects extends sync_action {
     /**
      * Get all learning objects that belong to the given collection, create courses/activities.
      *
-     * @param string $collection - any of contentmarketplace_goone2\contentmarketplace::$available_collections
+     * @param string $collection - any of contentmarketplace_goonetwo\contentmarketplace::$available_collections
      *
      * @return array [(int) 'total'      - number of processed learning objects,
      *                (int) 'created'    - number of created courses,
@@ -312,7 +312,7 @@ class sync_learning_objects extends sync_action {
     /**
      * Get retiring/retired learning objects that belong to the given collection, act on courses in Totara as configured.
      *
-     * @param string $collection - any of contentmarketplace_goone2\contentmarketplace::$available_collections
+     * @param string $collection - any of contentmarketplace_goonetwo\contentmarketplace::$available_collections
      *
      * @return array [(int) 'total' => number of processed learning objects,
      *                (string) 'message' => in case of error]

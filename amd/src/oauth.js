@@ -17,14 +17,14 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
 /**
  *
- * @module     contentmarketplace_goone2/oauth
+ * @module     contentmarketplace_goonetwo/oauth
  * @class      oauth
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  */
 
 define(['jquery'], function($) {

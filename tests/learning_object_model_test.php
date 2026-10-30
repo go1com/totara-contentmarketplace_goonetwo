@@ -18,18 +18,18 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Mark Metcalfe <mark.metcalfe@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-use contentmarketplace_goone2\entity\learning_object as learning_object_entity;
-use contentmarketplace_goone2\model\learning_object;
-use contentmarketplace_goone2\testing\generator;
+use contentmarketplace_goonetwo\entity\learning_object as learning_object_entity;
+use contentmarketplace_goonetwo\model\learning_object;
+use contentmarketplace_goonetwo\testing\generator;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_learning_object_model_test extends testcase {
+class contentmarketplace_goonetwo_learning_object_model_test extends testcase {
 
     public function test_load_from_external_id(): void {
         $external_id1 = '1234';
@@ -45,7 +45,7 @@ class contentmarketplace_goone2_learning_object_model_test extends testcase {
 
         $this->expectException(coding_exception::class);
         $this->expectExceptionMessage(
-            "The Go1 learning object with ID 5678 does not exist in the marketplace_goone2_learning_object table."
+            "The Go1 learning object with ID 5678 does not exist in the marketplace_goonetwo_learning_object table."
         );
         learning_object::load_by_external_id('5678', null, false);
     }

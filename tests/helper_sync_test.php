@@ -15,15 +15,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\helper;
-use contentmarketplace_goone2\model\learning_object;
-use contentmarketplace_goone2\testing\generator;
+use contentmarketplace_goonetwo\helper;
+use contentmarketplace_goonetwo\model\learning_object;
+use contentmarketplace_goonetwo\testing\generator;
 use core\orm\query\builder;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -36,7 +36,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 #[CoversClass(helper::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_helper_sync_test extends testcase {
+class contentmarketplace_goonetwo_helper_sync_test extends testcase {
 
     protected function setUp(): void {
         parent::setUp();
@@ -61,11 +61,11 @@ class contentmarketplace_goone2_helper_sync_test extends testcase {
      * @param string $course_shortname
      */
     private function configure_sync(int $category_id, string $course_type, string $course_shortname = 'withloid'): void {
-        set_config('create_courses', 1, 'contentmarketplace_goone2');
-        set_config('course_category', $category_id, 'contentmarketplace_goone2');
-        set_config('course_type', $course_type, 'contentmarketplace_goone2');
-        set_config('course_shortname', $course_shortname, 'contentmarketplace_goone2');
-        set_config('sync_collections', 'custom', 'contentmarketplace_goone2');
+        set_config('create_courses', 1, 'contentmarketplace_goonetwo');
+        set_config('course_category', $category_id, 'contentmarketplace_goonetwo');
+        set_config('course_type', $course_type, 'contentmarketplace_goonetwo');
+        set_config('course_shortname', $course_shortname, 'contentmarketplace_goonetwo');
+        set_config('sync_collections', 'custom', 'contentmarketplace_goonetwo');
     }
 
     /**
@@ -118,8 +118,8 @@ class contentmarketplace_goone2_helper_sync_test extends testcase {
         self::assertNotNull($scorm);
 
         $source = builder::table('totara_contentmarketplace_course_module_source')
-            ->join(['marketplace_goone2_learning_object', 'lo'], 'learning_object_id', 'id')
-            ->where('marketplace_component', 'contentmarketplace_goone2')
+            ->join(['marketplace_goonetwo_learning_object', 'lo'], 'learning_object_id', 'id')
+            ->where('marketplace_component', 'contentmarketplace_goonetwo')
             ->where('lo.external_id', 29271)
             ->one();
         self::assertNotNull($source);
@@ -256,7 +256,7 @@ class contentmarketplace_goone2_helper_sync_test extends testcase {
         self::assertSame(0, builder::table('course')->where('category', $category->id)->count());
         self::assertSame(0, builder::table('scorm')->count());
         self::assertSame(0, builder::table('totara_contentmarketplace_course_module_source')->count());
-        self::assertSame(0, builder::table('marketplace_goone2_learning_object')->where('external_id', 29271)->count());
+        self::assertSame(0, builder::table('marketplace_goonetwo_learning_object')->where('external_id', 29271)->count());
     }
 
     public function test_add_scorm_module_rolls_back_on_failure(): void {

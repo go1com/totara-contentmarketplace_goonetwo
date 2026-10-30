@@ -18,11 +18,11 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Mark Metcalfe <mark.metcalfe@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
 use container_course\course;
-use contentmarketplace_goone2\entity\learning_object;
+use contentmarketplace_goonetwo\entity\learning_object;
 use core\orm\query\builder;
 use core_container\container;
 use core_container\factory;
@@ -32,7 +32,7 @@ use totara_contentmarketplace\plugininfo\contentmarketplace;
 use totara_contentmarketplace\entity\course_module_source;
 
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_course_module_source_test extends testcase {
+class contentmarketplace_goonetwo_course_module_source_test extends testcase {
 
     /**
      * Make sure that a Go1 scorm activity can be backed up and restored, and that a course module source record is created.
@@ -77,21 +77,21 @@ class contentmarketplace_goone2_course_module_source_test extends testcase {
         $course_module_source = course_module_source::repository()->one();
         $this->assertNotNull($course_module_source);
         $this->assertEquals($go1_cm_restored->id, $course_module_source->cm_id);
-        $this->assertEquals('contentmarketplace_goone2', $course_module_source->marketplace_component);
+        $this->assertEquals('contentmarketplace_goonetwo', $course_module_source->marketplace_component);
         $this->assertEquals($learning_object->id, $course_module_source->learning_object_id);
     }
 
     /**
-     * Make sure that a restored core Go1 scorm activity is linked to goone2 when the core Go1 plugin is disabled.
+     * Make sure that a restored core Go1 scorm activity is linked to goonetwo when the core Go1 plugin is disabled.
      */
     public function test_restore_core_goone_activity_when_core_disabled(): void {
         self::setAdminUser();
-        contentmarketplace::plugin('goone2')->enable();
+        contentmarketplace::plugin('goonetwo')->enable();
 
         $go1_module = $this->create_goone_course_module('core go1 scorm', 12345678, 'goone');
         $go1_course_restored = $this->restore($this->backup($go1_module->course));
 
-        $this->assert_restored_module_belongs_to($go1_course_restored->id, 'goone2', 12345678);
+        $this->assert_restored_module_belongs_to($go1_course_restored->id, 'goonetwo', 12345678);
     }
 
     /**
@@ -100,13 +100,13 @@ class contentmarketplace_goone2_course_module_source_test extends testcase {
     public function test_restore_core_goone_activity_when_core_enabled(): void {
         self::setAdminUser();
         contentmarketplace::plugin('goone')->enable();
-        contentmarketplace::plugin('goone2')->enable();
+        contentmarketplace::plugin('goonetwo')->enable();
 
         $go1_module = $this->create_goone_course_module('core go1 scorm', 12345678, 'goone');
         $go1_course_restored = $this->restore($this->backup($go1_module->course));
 
         $this->assert_restored_module_belongs_to($go1_course_restored->id, 'goone', 12345678);
-        $this->assertSame(0, builder::table('marketplace_goone2_learning_object')->count());
+        $this->assertSame(0, builder::table('marketplace_goonetwo_learning_object')->count());
     }
 
     /**
@@ -120,12 +120,12 @@ class contentmarketplace_goone2_course_module_source_test extends testcase {
         $go1_course_restored = $this->restore($this->backup($go1_module->course));
 
         $this->assert_restored_module_belongs_to($go1_course_restored->id, 'goone', 12345678);
-        $this->assertSame(0, builder::table('marketplace_goone2_learning_object')->count());
+        $this->assertSame(0, builder::table('marketplace_goonetwo_learning_object')->count());
     }
 
     /**
      * @param int $course_id Restored course
-     * @param string $plugin goone or goone2
+     * @param string $plugin goone or goonetwo
      * @param int $go1_id
      */
     private function assert_restored_module_belongs_to(int $course_id, string $plugin, int $go1_id): void {
@@ -156,10 +156,10 @@ class contentmarketplace_goone2_course_module_source_test extends testcase {
      *
      * @param string $course_name
      * @param int $go1_id
-     * @param string $plugin Plugin in the package file source, goone or goone2
+     * @param string $plugin Plugin in the package file source, goone or goonetwo
      * @return object Course module record
      */
-    private function create_goone_course_module(string $course_name, int $go1_id, string $plugin = 'goone2'): object {
+    private function create_goone_course_module(string $course_name, int $go1_id, string $plugin = 'goonetwo'): object {
         global $CFG, $USER;
 
         $course = self::getDataGenerator()->create_course(['shortname' => $course_name]);

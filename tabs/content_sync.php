@@ -15,20 +15,20 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\contentmarketplace;
-use contentmarketplace_goone2\form\content_sync_settings_form;
-use contentmarketplace_goone2\config_db_storage as config;
+use contentmarketplace_goonetwo\contentmarketplace;
+use contentmarketplace_goonetwo\form\content_sync_settings_form;
+use contentmarketplace_goonetwo\config_db_storage as config;
 
 defined('MOODLE_INTERNAL') || die();
 
 /** @var totara_contentmarketplace\plugininfo\contentmarketplace $plugin */
-$plugin = core_plugin_manager::instance()->get_plugin_info("contentmarketplace_goone2");
+$plugin = core_plugin_manager::instance()->get_plugin_info("contentmarketplace_goonetwo");
 if (!$plugin->is_enabled()) {
     throw new moodle_exception('error:disabledmarketplace', 'totara_contentmarketplace', '', $plugin->displayname);
 }
@@ -69,7 +69,7 @@ if ($data) {
     $content_regions = !empty($data->content_regions) ? implode(',', $data->content_regions) : '';
     $config->set('content_regions', $content_regions);
 
-    \core\notification::success(get_string('settings_saved', 'contentmarketplace_goone2'));
+    \core\notification::success(get_string('settings_saved', 'contentmarketplace_goonetwo'));
 }
 
 echo $form->render();

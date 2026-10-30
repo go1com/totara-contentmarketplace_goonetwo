@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -62,12 +62,12 @@ final class string_manager {
                     $a = new \stdClass();
                     $a->lang = $string;
                     $a->country = get_string($countrycode, 'core_countries');
-                    return get_string('langwithcode', 'contentmarketplace_goone2', $a);
+                    return get_string('langwithcode', 'contentmarketplace_goonetwo', $a);
                 }
             }
         }
         if (empty($lang)) {
-            return get_string('unknownlanguage', 'contentmarketplace_goone2');
+            return get_string('unknownlanguage', 'contentmarketplace_goonetwo');
         }
         return $lang;
     }
@@ -81,8 +81,8 @@ final class string_manager {
             return '';
         }
         $identifier = 'region:' . clean_param($region, PARAM_STRINGID);
-        if ($this->manager->string_exists($identifier, 'contentmarketplace_goone2')) {
-            return get_string($identifier, 'contentmarketplace_goone2');
+        if ($this->manager->string_exists($identifier, 'contentmarketplace_goonetwo')) {
+            return get_string($identifier, 'contentmarketplace_goonetwo');
         }
         return $region;
     }

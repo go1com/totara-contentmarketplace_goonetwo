@@ -15,19 +15,19 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
 use coding_exception;
 use container_course\module\course_module;
-use contentmarketplace_goone2\model\learning_object;
+use contentmarketplace_goonetwo\model\learning_object;
 use core\orm\query\builder;
 use core\output\notification;
 use totara_contentmarketplace\entity\course_module_source as course_module_source_entity;
@@ -35,7 +35,7 @@ use totara_contentmarketplace\model\course_module_source;
 use totara_contentmarketplace\plugininfo\contentmarketplace;
 
 /**
- * Moves Go1 activities between the core Go1 plugin (goone) and this plugin (goone2).
+ * Moves Go1 activities between the core Go1 plugin (goone) and this plugin (goonetwo).
  *
  * A Go1 SCORM activity belongs to a plugin through:
  * - a learning object row in marketplace_{plugin}_learning_object,
@@ -48,7 +48,7 @@ class migration {
     const CORE = 'goone';
 
     /** Name of this plugin. */
-    const V2 = 'goone2';
+    const V2 = 'goonetwo';
 
     /** Config setting with the migration status. */
     const CONFIG_STATUS = 'migration_pending';
@@ -99,8 +99,8 @@ class migration {
     /**
      * Counts the Go1 data that belongs to the $from plugin and is not migrated to the $to plugin.
      *
-     * @param string $from Plugin name, goone or goone2
-     * @param string $to Plugin name, goone or goone2
+     * @param string $from Plugin name, goone or goonetwo
+     * @param string $to Plugin name, goone or goonetwo
      *
      * @return int[] Counts with the keys learning_objects, course_module_sources, courses, files and orphan_files
      */
@@ -159,22 +159,22 @@ class migration {
      * @return array|null [message, notification type], or null when there is no status
      */
     public static function pop_status_message(): ?array {
-        $status = get_config('contentmarketplace_goone2', self::CONFIG_STATUS);
+        $status = get_config('contentmarketplace_goonetwo', self::CONFIG_STATUS);
         if (!in_array($status, [self::STATUS_PENDING, self::STATUS_COMPLETED, self::STATUS_FAILED], true)) {
             return null;
         }
 
-        $status_lang = get_config('contentmarketplace_goone2', self::CONFIG_STATUS_LANG);
+        $status_lang = get_config('contentmarketplace_goonetwo', self::CONFIG_STATUS_LANG);
         if ($status !== self::STATUS_PENDING) {
-            unset_config(self::CONFIG_STATUS, 'contentmarketplace_goone2');
-            unset_config(self::CONFIG_STATUS_LANG, 'contentmarketplace_goone2');
+            unset_config(self::CONFIG_STATUS, 'contentmarketplace_goonetwo');
+            unset_config(self::CONFIG_STATUS_LANG, 'contentmarketplace_goonetwo');
         }
 
-        if ($status_lang === false || !get_string_manager()->string_exists($status_lang, 'contentmarketplace_goone2')) {
+        if ($status_lang === false || !get_string_manager()->string_exists($status_lang, 'contentmarketplace_goonetwo')) {
             return null;
         }
         return [
-            get_string($status_lang, 'contentmarketplace_goone2'),
+            get_string($status_lang, 'contentmarketplace_goonetwo'),
             $status === self::STATUS_FAILED ? notification::NOTIFY_ERROR : notification::NOTIFY_SUCCESS,
         ];
     }
@@ -238,8 +238,8 @@ class migration {
      * Moves all Go1 data from the $from plugin to the $to plugin in one transaction.
      * The learning object rows of the $from plugin stay.
      *
-     * @param string $from Plugin name, goone or goone2
-     * @param string $to Plugin name, goone or goone2
+     * @param string $from Plugin name, goone or goonetwo
+     * @param string $to Plugin name, goone or goonetwo
      */
     public static function migrate(string $from, string $to): void {
         self::validate_direction($from, $to);
@@ -254,8 +254,8 @@ class migration {
     }
 
     /**
-     * @param string $from Plugin name, goone or goone2
-     * @param string $to Plugin name, goone or goone2
+     * @param string $from Plugin name, goone or goonetwo
+     * @param string $to Plugin name, goone or goonetwo
      */
     private static function migrate_in_transaction(string $from, string $to): void {
         $db = builder::get_db();
@@ -373,7 +373,7 @@ class migration {
     /**
      * Returns the source prefix of the SCORM package files of a plugin.
      *
-     * @param string $plugin Plugin name, goone or goone2
+     * @param string $plugin Plugin name, goone or goonetwo
      *
      * @return string
      */
@@ -382,7 +382,7 @@ class migration {
     }
 
     /**
-     * @param string $plugin Plugin name, goone or goone2
+     * @param string $plugin Plugin name, goone or goonetwo
      *
      * @return string
      */
@@ -391,7 +391,7 @@ class migration {
     }
 
     /**
-     * @param string $plugin Plugin name, goone or goone2
+     * @param string $plugin Plugin name, goone or goonetwo
      *
      * @return string
      */
@@ -400,7 +400,7 @@ class migration {
     }
 
     /**
-     * @param string $plugin Plugin name, goone or goone2
+     * @param string $plugin Plugin name, goone or goonetwo
      * @param int $external_id Go1 learning object ID
      *
      * @return int Learning object row ID

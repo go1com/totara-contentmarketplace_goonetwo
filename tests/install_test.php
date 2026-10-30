@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -30,15 +30,15 @@ defined('MOODLE_INTERNAL') || die();
  * Test the install schema.
  */
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_install_test extends testcase {
+class contentmarketplace_goonetwo_install_test extends testcase {
 
     public function test_user_map_userid_is_unique(): void {
         global $DB;
 
         $user = self::getDataGenerator()->create_user();
-        $DB->insert_record('marketplace_goone2_user_map', (object) ['userid' => $user->id, 'goone_userid' => 1]);
+        $DB->insert_record('marketplace_goonetwo_user_map', (object) ['userid' => $user->id, 'goone_userid' => 1]);
 
         $this->expectException(dml_write_exception::class);
-        $DB->insert_record('marketplace_goone2_user_map', (object) ['userid' => $user->id, 'goone_userid' => 2]);
+        $DB->insert_record('marketplace_goonetwo_user_map', (object) ['userid' => $user->id, 'goone_userid' => 2]);
     }
 }

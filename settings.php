@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die;
 $settings_page->hidden = true;
 
 $ADMIN->add('contentmarketplace',
-            new core\setting\page\externalpage('contentmarketplace_goone2_page',
-                                    new lang_string('goone2settings', 'contentmarketplace_goone2'),
-                                    new moodle_url("/totara/contentmarketplace/contentmarketplaces/goone2/config.php"),
+            new core\setting\page\externalpage('contentmarketplace_goonetwo_page',
+                                    new lang_string('goonetwosettings', 'contentmarketplace_goonetwo'),
+                                    new moodle_url("/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php"),
                                     'totara/contentmarketplace:config'));

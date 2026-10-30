@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -307,7 +307,7 @@ final class mock_curl {
         self::validate_oauth($url, $options);
 
         $basename = self::get_base_filename($url, $options);
-        $path = "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures$basename";
+        $path = "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures$basename";
         $path = $CFG->dirroot . clean_param($path, PARAM_PATH);
         if (!file_exists($path)) {
             throw new \Exception("File for mock curl response does not exist: $path");

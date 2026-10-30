@@ -18,13 +18,13 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-use contentmarketplace_goone2\oauth_rest_client;
-use contentmarketplace_goone2\oauth;
-use contentmarketplace_goone2\mock_config_storage;
-use contentmarketplace_goone2\mock_playback_curl;
+use contentmarketplace_goonetwo\oauth_rest_client;
+use contentmarketplace_goonetwo\oauth;
+use contentmarketplace_goonetwo\mock_config_storage;
+use contentmarketplace_goonetwo\mock_playback_curl;
 use PHPUnit\Framework\Attributes\Group;
 
 defined('MOODLE_INTERNAL') || die();
@@ -33,7 +33,7 @@ defined('MOODLE_INTERNAL') || die();
  * Test oauth_rest_client class
  */
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_oauth_rest_client_test extends \core_phpunit\testcase {
+class contentmarketplace_goonetwo_oauth_rest_client_test extends \core_phpunit\testcase {
 
     public static function setUpBeforeClass(): void {
         parent::setUpBeforeClass();

@@ -17,11 +17,11 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author  Greg Newton <greg.newton@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
 /**
- * @module  contentmarketplace_goone2/listeditor
+ * @module  contentmarketplace_goonetwo/listeditor
  * @class   Listeditor
  * @author  Greg Newton <greg.newton@androgogic.com>
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

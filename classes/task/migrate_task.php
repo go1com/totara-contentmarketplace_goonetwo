@@ -15,17 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2\task;
+namespace contentmarketplace_goonetwo\task;
 
 defined('MOODLE_INTERNAL') || die();
 
-use contentmarketplace_goone2\migration;
+use contentmarketplace_goonetwo\migration;
 use core\task\adhoc_task;
 use totara_contentmarketplace\plugininfo\contentmarketplace;
 
@@ -60,8 +60,8 @@ class migrate_task extends adhoc_task {
             $status_lang = 'migration_failed';
         }
 
-        set_config(migration::CONFIG_STATUS, $status, 'contentmarketplace_goone2');
-        set_config(migration::CONFIG_STATUS_LANG, $status_lang, 'contentmarketplace_goone2');
+        set_config(migration::CONFIG_STATUS, $status, 'contentmarketplace_goonetwo');
+        set_config(migration::CONFIG_STATUS_LANG, $status_lang, 'contentmarketplace_goonetwo');
     }
 
 }

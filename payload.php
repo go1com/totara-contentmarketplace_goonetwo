@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -23,13 +23,13 @@
 
 require_once(dirname(dirname(dirname(dirname(dirname(__FILE__))))).'/config.php');
 
-use contentmarketplace_goone2\webhook;
+use contentmarketplace_goonetwo\webhook;
 
 // Check Go1 marketplace plugin is enabled.
 /** @var \totara_contentmarketplace\plugininfo\contentmarketplace $plugin */
-$plugin = \core_plugin_manager::instance()->get_plugin_info("contentmarketplace_goone2");
+$plugin = \core_plugin_manager::instance()->get_plugin_info("contentmarketplace_goonetwo");
 if ($plugin === null) {
-    throw new coding_exception('The contentmarketplace_goone2 plugin is not yet installed.');
+    throw new coding_exception('The contentmarketplace_goonetwo plugin is not yet installed.');
 }
 if (!$plugin->is_enabled()) {
     throw new \moodle_exception('error:disabledmarketplace', 'totara_contentmarketplace', '', $plugin->displayname);

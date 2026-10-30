@@ -15,15 +15,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\embed;
-use contentmarketplace_goone2\entity\user_map;
-use contentmarketplace_goone2\testing\generator;
+use contentmarketplace_goonetwo\embed;
+use contentmarketplace_goonetwo\entity\user_map;
+use contentmarketplace_goonetwo\testing\generator;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -38,7 +38,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 #[CoversClass(embed::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_embed_test extends testcase {
+class contentmarketplace_goonetwo_embed_test extends testcase {
 
     /**
      * @param string $email

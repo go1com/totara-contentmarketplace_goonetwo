@@ -15,16 +15,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\contentmarketplace;
-use contentmarketplace_goone2\mock_config_storage;
-use contentmarketplace_goone2\mock_playback_curl;
-use contentmarketplace_goone2\oauth;
+use contentmarketplace_goonetwo\contentmarketplace;
+use contentmarketplace_goonetwo\mock_config_storage;
+use contentmarketplace_goonetwo\mock_playback_curl;
+use contentmarketplace_goonetwo\oauth;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -36,7 +36,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 #[CoversClass(oauth::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_oauth_test extends testcase {
+class contentmarketplace_goonetwo_oauth_test extends testcase {
 
     public static function setUpBeforeClass(): void {
         parent::setUpBeforeClass();
@@ -118,8 +118,8 @@ class contentmarketplace_goone2_oauth_test extends testcase {
     }
 
     public function test_get_authorize_url_reuses_existing_client(): void {
-        set_config('oauth_client_id', 'existing-client', 'contentmarketplace_goone2');
-        set_config('oauth_client_secret', 'existing-secret', 'contentmarketplace_goone2');
+        set_config('oauth_client_id', 'existing-client', 'contentmarketplace_goonetwo');
+        set_config('oauth_client_secret', 'existing-secret', 'contentmarketplace_goonetwo');
 
         $url = oauth::get_authorize_url(contentmarketplace::oauth_redirect_uri(), []);
         $params = [];
@@ -231,7 +231,7 @@ class contentmarketplace_goone2_oauth_test extends testcase {
     }
 
     public function test_session_config_move_to_db(): void {
-        $session_storage = new \contentmarketplace_goone2\config_session_storage();
+        $session_storage = new \contentmarketplace_goonetwo\config_session_storage();
         $session_storage->set('oauth_client_id', 'session-client');
         $session_storage->set('oauth_access_token', 'session-token');
         self::assertTrue(oauth::have_config_in_session());
@@ -239,7 +239,7 @@ class contentmarketplace_goone2_oauth_test extends testcase {
         oauth::move_config_from_session_to_db();
 
         self::assertFalse(oauth::have_config_in_session());
-        self::assertSame('session-client', get_config('contentmarketplace_goone2', 'oauth_client_id'));
-        self::assertSame('session-token', get_config('contentmarketplace_goone2', 'oauth_access_token'));
+        self::assertSame('session-client', get_config('contentmarketplace_goonetwo', 'oauth_client_id'));
+        self::assertSame('session-token', get_config('contentmarketplace_goonetwo', 'oauth_access_token'));
     }
 }

@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -32,7 +32,7 @@ final class config_db_storage extends config_storage {
      * @return mixed
      */
     public function get($name) {
-        return get_config('contentmarketplace_goone2', $name);
+        return get_config('contentmarketplace_goonetwo', $name);
     }
 
     /**
@@ -40,7 +40,7 @@ final class config_db_storage extends config_storage {
      * @param mixed $value
      */
     public function set($name, $value) {
-        set_config($name, $value, 'contentmarketplace_goone2');
+        set_config($name, $value, 'contentmarketplace_goonetwo');
     }
 
     /**

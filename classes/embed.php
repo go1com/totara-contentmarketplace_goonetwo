@@ -18,19 +18,19 @@
  *
  * Helper class, Go1 admin GUI embedding to curate and sync content.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
-use contentmarketplace_goone2\entity\user_map as user_map_entity;
-use contentmarketplace_goone2\model\user_map as user_map_model;
-use contentmarketplace_goone2\api;
+use contentmarketplace_goonetwo\entity\user_map as user_map_entity;
+use contentmarketplace_goonetwo\model\user_map as user_map_model;
+use contentmarketplace_goonetwo\api;
 
 class embed {
 

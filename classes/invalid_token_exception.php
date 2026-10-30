@@ -18,9 +18,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -33,7 +33,7 @@ class invalid_token_exception extends invalid_token {
      */
     public function __construct($url, $response = '') {
         $errorcode = "error:invalid_token";
-        $module = "contentmarketplace_goone2";
+        $module = "contentmarketplace_goonetwo";
         $link = null;
         $a = null;
         $debuginfo = "Received 401 response when calling GO1 API (Called URL $url). Response: " . $response;

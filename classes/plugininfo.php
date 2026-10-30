@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Simon Coggins <simon.coggins@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -33,7 +33,7 @@ class plugininfo extends \totara_contentmarketplace\plugininfo\contentmarketplac
 
         $select = "source LIKE :source AND filearea <> :filearea";
         $params = array(
-            'source' => 'content-marketplace://goone2/%',
+            'source' => 'content-marketplace://goonetwo/%',
             'filearea' => 'draft',
         );
         $data['numgoonefiles'] = $DB->count_records_select('files', $select, $params);

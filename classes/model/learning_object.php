@@ -18,16 +18,16 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Mark Metcalfe <mark.metcalfe@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\model;
+namespace contentmarketplace_goonetwo\model;
 
 defined('MOODLE_INTERNAL') || die();
 
 use coding_exception;
-use contentmarketplace_goone2\api;
-use contentmarketplace_goone2\entity\learning_object as learning_object_entity;
+use contentmarketplace_goonetwo\api;
+use contentmarketplace_goonetwo\entity\learning_object as learning_object_entity;
 use core\orm\entity\entity;
 use core\orm\entity\model;
 use totara_contentmarketplace\learning_object\abstraction\metadata\detailed_model;
@@ -47,7 +47,7 @@ use totara_contentmarketplace\learning_object\text;
  * @property-read string $image_url
  * @property-read string $language
  *
- * @package contentmarketplace_goone2\model
+ * @package contentmarketplace_goonetwo\model
  */
 final class learning_object extends model implements detailed_model {
 
@@ -123,7 +123,7 @@ final class learning_object extends model implements detailed_model {
      * @inheritDoc
      */
     public static function get_marketplace_component(): string {
-        return 'contentmarketplace_goone2';
+        return 'contentmarketplace_goonetwo';
     }
 
     /**
@@ -133,7 +133,7 @@ final class learning_object extends model implements detailed_model {
         global $OUTPUT;
         return $OUTPUT->image_url(
             'logo_small_transparent',
-            'contentmarketplace_goone2',
+            'contentmarketplace_goonetwo',
         );
     }
 

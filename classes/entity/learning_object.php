@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Mark Metcalfe <mark.metcalfe@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\entity;
+namespace contentmarketplace_goonetwo\entity;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -33,13 +33,13 @@ use core\orm\entity\entity;
  * @property-read int $id
  * @property int $external_id
  *
- * @package contentmarketplace_goone2\entity
+ * @package contentmarketplace_goonetwo\entity
  */
 class learning_object extends entity {
 
     /**
      * @var string
      */
-    public const TABLE = 'marketplace_goone2_learning_object';
+    public const TABLE = 'marketplace_goonetwo_learning_object';
 
 }

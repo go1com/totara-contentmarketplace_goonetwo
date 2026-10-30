@@ -18,20 +18,20 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Mark Metcalfe <mark.metcalfe@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\testing;
+namespace contentmarketplace_goonetwo\testing;
 
 defined('MOODLE_INTERNAL') || die();
 
 use coding_exception;
-use contentmarketplace_goone2\api;
-use contentmarketplace_goone2\mock_config_storage;
-use contentmarketplace_goone2\mock_curl;
-use contentmarketplace_goone2\model\learning_object;
-use contentmarketplace_goone2\oauth;
-use contentmarketplace_goone2\oauth_rest_client;
+use contentmarketplace_goonetwo\api;
+use contentmarketplace_goonetwo\mock_config_storage;
+use contentmarketplace_goonetwo\mock_curl;
+use contentmarketplace_goonetwo\model\learning_object;
+use contentmarketplace_goonetwo\oauth;
+use contentmarketplace_goonetwo\oauth_rest_client;
 use core\testing\component_generator;
 use totara_contentmarketplace\learning_object\abstraction\metadata\model;
 use totara_contentmarketplace\testing\config_setup_generator;
@@ -46,7 +46,7 @@ class generator extends component_generator implements learning_object_generator
      * Set up an access token so that the mock curl client will be used instead of actually polling the Go1 API.
      */
     public function set_up_configuration(): void {
-        set_config('oauth_access_token', '--ACCESS-TOKEN--', 'contentmarketplace_goone2');
+        set_config('oauth_access_token', '--ACCESS-TOKEN--', 'contentmarketplace_goonetwo');
     }
 
     /**
@@ -55,7 +55,7 @@ class generator extends component_generator implements learning_object_generator
      */
     public function get_mock_config_storage(bool $with_access_token = true): mock_config_storage {
         global $CFG;
-        require_once("$CFG->dirroot/totara/contentmarketplace/contentmarketplaces/goone2/tests/fixtures/mock_config_storage.php");
+        require_once("$CFG->dirroot/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/fixtures/mock_config_storage.php");
 
         $config_storage = new mock_config_storage();
         if ($with_access_token) {
@@ -70,7 +70,7 @@ class generator extends component_generator implements learning_object_generator
      */
     public function get_mock_rest_client(string $endpoint = api::ENDPOINT): oauth_rest_client {
         global $CFG;
-        require_once("$CFG->dirroot/totara/contentmarketplace/contentmarketplaces/goone2/tests/fixtures/mock_curl.php");
+        require_once("$CFG->dirroot/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/fixtures/mock_curl.php");
 
         $curl = new mock_curl();
         $oauth = new oauth($this->get_mock_config_storage(), $curl);
@@ -101,7 +101,7 @@ class generator extends component_generator implements learning_object_generator
      */
     public function get_mock_learning_object(int $id): array {
         global $CFG;
-        $path = "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/learning-objects/$id/GET.json";
+        $path = "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/learning-objects/$id/GET.json";
 
         $mock_file = @file_get_contents($CFG->dirroot . $path);
         if (!$mock_file) {
@@ -115,7 +115,7 @@ class generator extends component_generator implements learning_object_generator
      * Generate a learning object for use in the
      *
      * @param string|null $learning_object_id Note: This MUST actally be a learning object ID of a mocked record in the directory:
-     *                                        totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/learning-object
+     *                                        totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/learning-object
      * @return model
      */
     public function generate_learning_object(?string $learning_object_id = null): model {

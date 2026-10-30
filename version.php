@@ -19,12 +19,12 @@
  *
  * @author Sergey Vidusov <sergey.vidusov@androgogic.com>
  * @author Kirill Astashov <kirill.astashov@androgogic.com
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->component = 'contentmarketplace_goone2';
+$plugin->component = 'contentmarketplace_goonetwo';
 $plugin->version   = 2026100600;
 $plugin->requires  = 2026011500;                    // Requires Totara 20
 $plugin->release = '2.0.0-rc.2';

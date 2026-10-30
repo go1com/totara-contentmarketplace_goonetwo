@@ -15,13 +15,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\webhook;
+use contentmarketplace_goonetwo\webhook;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -32,7 +32,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 #[CoversClass(webhook::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_webhook_test extends \core_phpunit\testcase {
+class contentmarketplace_goonetwo_webhook_test extends \core_phpunit\testcase {
 
     /**
      * Build a valid signature header for the given body, secret and timestamp.
@@ -118,7 +118,7 @@ class contentmarketplace_goone2_webhook_test extends \core_phpunit\testcase {
         webhook::process_payload('this is not json');
         webhook::process_payload('{"something": "without an event type"}');
 
-        $logs = $DB->get_records('marketplace_goone2_webhook_logs');
+        $logs = $DB->get_records('marketplace_goonetwo_webhook_logs');
         self::assertCount(2, $logs);
         foreach ($logs as $log) {
             self::assertStringContainsString('Malformed webhook payload.', $log->message);
@@ -130,7 +130,7 @@ class contentmarketplace_goone2_webhook_test extends \core_phpunit\testcase {
 
         webhook::process_payload('{"event_type": "user.updated"}');
 
-        $log = $DB->get_record('marketplace_goone2_webhook_logs', []);
+        $log = $DB->get_record('marketplace_goonetwo_webhook_logs', []);
         self::assertNotEmpty($log);
         self::assertStringContainsString('Unhandled webhook event type: user.updated', $log->message);
     }
@@ -147,11 +147,11 @@ class contentmarketplace_goone2_webhook_test extends \core_phpunit\testcase {
     }
 
     public function test_get_webhook_secret_key_is_generated_once_and_persisted(): void {
-        self::assertFalse(get_config('contentmarketplace_goone2', 'webhook_secret_key'));
+        self::assertFalse(get_config('contentmarketplace_goonetwo', 'webhook_secret_key'));
 
         $key = webhook::get_webhook_secret_key();
         self::assertNotEmpty($key);
-        self::assertSame($key, get_config('contentmarketplace_goone2', 'webhook_secret_key'));
+        self::assertSame($key, get_config('contentmarketplace_goonetwo', 'webhook_secret_key'));
 
         // Subsequent calls return the stored key rather than generating a new one.
         self::assertSame($key, webhook::get_webhook_secret_key());
@@ -163,7 +163,7 @@ class contentmarketplace_goone2_webhook_test extends \core_phpunit\testcase {
         $params = webhook::get_webhook_params();
 
         self::assertSame(
-            $CFG->wwwroot . '/totara/contentmarketplace/contentmarketplaces/goone2/payload.php',
+            $CFG->wwwroot . '/totara/contentmarketplace/contentmarketplaces/goonetwo/payload.php',
             $params->url
         );
         self::assertSame(['enrollment.complete'], $params->event_types);
@@ -193,7 +193,7 @@ class contentmarketplace_goone2_webhook_test extends \core_phpunit\testcase {
 
     public function test_is_synchronised_with_empty_secret_key(): void {
         $webhook = $this->make_matching_webhook();
-        unset_config('webhook_secret_key', 'contentmarketplace_goone2');
+        unset_config('webhook_secret_key', 'contentmarketplace_goonetwo');
 
         self::assertFalse(webhook::is_synchronised($webhook));
     }

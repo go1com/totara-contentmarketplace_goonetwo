@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Greg Newton <greg.newton@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\form;
+namespace contentmarketplace_goonetwo\form;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -113,14 +113,14 @@ class listeditor extends element implements supports_onchange_clientactions {
         $id = $this->get_id();
 
         $result = array(
-            'form_item_template' => 'contentmarketplace_goone2/listeditor',
+            'form_item_template' => 'contentmarketplace_goonetwo/listeditor',
             'name__' . $this->get_name() => true,
             'name' => $this->get_name(),
             'id' => $id,
             'label' => (string)$this->label,
             'frozen' => $this->is_frozen(),
             'items' => array(),
-            'amdmodule' => 'contentmarketplace_goone2/form_element_listeditor'
+            'amdmodule' => 'contentmarketplace_goonetwo/form_element_listeditor'
         );
 
         $attributes = $this->get_attributes();

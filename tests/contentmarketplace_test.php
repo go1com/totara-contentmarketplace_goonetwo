@@ -15,13 +15,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\contentmarketplace;
+use contentmarketplace_goonetwo\contentmarketplace;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -33,7 +33,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 #[CoversClass(contentmarketplace::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_contentmarketplace_test extends testcase {
+class contentmarketplace_goonetwo_contentmarketplace_test extends testcase {
 
     public function test_content_availability_options_for_site_administrator(): void {
         self::setAdminUser();
@@ -45,7 +45,7 @@ class contentmarketplace_goone2_contentmarketplace_test extends testcase {
     public function test_content_availability_options_for_content_creator(): void {
         global $DB;
 
-        set_config('content_settings_creators', 'free,custom', 'contentmarketplace_goone2');
+        set_config('content_settings_creators', 'free,custom', 'contentmarketplace_goonetwo');
 
         $user = self::getDataGenerator()->create_user();
         $context = context_system::instance();
@@ -59,7 +59,7 @@ class contentmarketplace_goone2_contentmarketplace_test extends testcase {
         self::assertSame(['free', 'custom'], contentmarketplace::content_availability_options($context));
 
         // An empty allowance means no collections at all, not [''].
-        set_config('content_settings_creators', '', 'contentmarketplace_goone2');
+        set_config('content_settings_creators', '', 'contentmarketplace_goonetwo');
         self::assertSame([], contentmarketplace::content_availability_options($context));
     }
 
@@ -77,25 +77,25 @@ class contentmarketplace_goone2_contentmarketplace_test extends testcase {
         ];
         contentmarketplace::save_content_settings_data($data);
 
-        self::assertSame('free,custom', get_config('contentmarketplace_goone2', 'content_settings_creators'));
-        self::assertEquals(1, get_config('contentmarketplace_goone2', 'pay_per_seat'));
+        self::assertSame('free,custom', get_config('contentmarketplace_goonetwo', 'content_settings_creators'));
+        self::assertEquals(1, get_config('contentmarketplace_goonetwo', 'pay_per_seat'));
 
         // Empty creator selection is stored as an empty string.
         contentmarketplace::save_content_settings_data((object) ['creators' => [], 'pay_per_seat' => 0]);
-        self::assertSame('', get_config('contentmarketplace_goone2', 'content_settings_creators'));
+        self::assertSame('', get_config('contentmarketplace_goonetwo', 'content_settings_creators'));
     }
 
     public function test_settings_url(): void {
         $marketplace = new contentmarketplace();
 
         $url = $marketplace->settings_url();
-        self::assertStringContainsString('/totara/contentmarketplace/contentmarketplaces/goone2/config.php', $url->out(false));
+        self::assertStringContainsString('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', $url->out(false));
 
         $url = $marketplace->settings_url('content_sync');
         self::assertSame('content_sync', $url->param('tab'));
 
         $url = $marketplace->settings_url('content_settings');
-        self::assertStringContainsString('/totara/contentmarketplace/contentmarketplaces/goone2/curate.php', $url->out(false));
+        self::assertStringContainsString('/totara/contentmarketplace/contentmarketplaces/goonetwo/curate.php', $url->out(false));
         self::assertSame('contentmarketplaces', $url->param('returnto'));
     }
 

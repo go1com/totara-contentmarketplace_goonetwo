@@ -1,6 +1,6 @@
 # Go1 v2 content marketplace plugin for Totara
 
-`contentmarketplace_goone2` connects the [Go1](https://www.go1.com) content library to Totara Learn. It uses the Totara content marketplace framework. With this plugin, a site administrator can do these tasks:
+`contentmarketplace_goonetwo` connects the [Go1](https://www.go1.com) content library to Totara Learn. It uses the Totara content marketplace framework. With this plugin, a site administrator can do these tasks:
 
 - Connect a Go1 portal to Totara.
 - Curate content in the Go1 Content Hub, which shows in Totara.
@@ -18,7 +18,7 @@ The plugin is compatible with Totara 20 only. It is not compatible with earlier 
 The repository is the plugin directory. Install it at this location:
 
 ```
-server/totara/contentmarketplace/contentmarketplaces/goone2
+server/totara/contentmarketplace/contentmarketplaces/goonetwo
 ```
 
 Main parts:
@@ -56,11 +56,11 @@ For the full list of changes from the core plugin, refer to [CHANGELOG.md](CHANG
 
 ## Manual installation
 
-1. Clone this repository into the `goone2` directory. Use the branch for your Totara version:
+1. Clone this repository into the `goonetwo` directory. Use the branch for your Totara version:
 
    ```bash
    cd /path/to/totara/server/totara/contentmarketplace/contentmarketplaces
-   git clone -b TOTARA_20_STABLE <repository-url> goone2
+   git clone -b TOTARA_20_STABLE <repository-url> goonetwo
    ```
 
 2. Do the Totara upgrade. Use Site administration or the CLI:
@@ -85,7 +85,7 @@ The plugin does not upgrade from the core plugin `contentmarketplace_goone`. The
 4. On the **Retired content** tab, you can set the actions for courses that use retired or removed Go1 content. This step is optional.
 5. If the site has courses from the core plugin, go to the **Migration** tab. Click the button to migrate the data and disable the core plugin. The next cron run does the migration.
 
-To curate content, a user must have the `contentmarketplace/goone2:curatecontent` capability. By default, the Manager archetype has this capability.
+To curate content, a user must have the `contentmarketplace/goonetwo:curatecontent` capability. By default, the Manager archetype has this capability.
 
 ## Go1 requirements
 

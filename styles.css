@@ -1,4 +1,4 @@
-.tcm-goone2-search-thumbnail-img {
+.tcm-goonetwo-search-thumbnail-img {
     background-repeat: no-repeat;
     background-position: 50%;
     background-size: cover;
@@ -9,27 +9,27 @@
     max-height: 120px;
 }
 
-.tcm-goone2-search-metadata {
+.tcm-goonetwo-search-metadata {
     height: 210px;
     padding: 15px;
 }
 
-.tcm-goone2-search-delivery {
+.tcm-goonetwo-search-delivery {
     text-transform: uppercase;
     font-weight: bold;
     font-size: 80%;
 }
 
-.tcm-goone2-search-provider {
+.tcm-goonetwo-search-provider {
     font-size: 85%;
 }
 
-.tcm-goone2-search-description {
+.tcm-goonetwo-search-description {
     height: 80px;
     position: relative;
 }
 
-.tcm-goone2-search-fade {
+.tcm-goonetwo-search-fade {
     height: 10px;
     width: 100%;
     position: absolute;
@@ -37,24 +37,24 @@
     background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
 }
 
-.tcm-goone2-search-text-metadata {
+.tcm-goonetwo-search-text-metadata {
     margin-top: 7px;
 }
 
-.tcm-goone2-search-price {
+.tcm-goonetwo-search-price {
     text-transform: uppercase;
 }
 
 @media (max-width: 768px) {
-    .tcm-goone2-search-description {
+    .tcm-goonetwo-search-description {
         height: auto;
     }
 
-    .tcm-goone2-search-fade {
+    .tcm-goonetwo-search-fade {
         display: none;
     }
 
-    .tcm-goone2-search-metadata {
+    .tcm-goonetwo-search-metadata {
         height: auto;
     }
 }

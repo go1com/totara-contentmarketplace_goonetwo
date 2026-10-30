@@ -15,17 +15,17 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace contentmarketplace_goone2\model;
+namespace contentmarketplace_goonetwo\model;
 
 defined('MOODLE_INTERNAL') || die();
 
-use contentmarketplace_goone2\entity\user_map as user_map_entity;
+use contentmarketplace_goonetwo\entity\user_map as user_map_entity;
 use core\orm\entity\entity;
 use core\orm\entity\model;
 
@@ -36,7 +36,7 @@ use core\orm\entity\model;
  * @property-read int $userid
  * @property-read int $goone_userid
  *
- * @package contentmarketplace_goone2\model
+ * @package contentmarketplace_goonetwo\model
  */
 class user_map extends model {
 

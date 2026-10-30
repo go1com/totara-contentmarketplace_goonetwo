@@ -15,13 +15,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\helper;
+use contentmarketplace_goonetwo\helper;
 use core\orm\query\builder;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -34,7 +34,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 #[CoversClass(helper::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_helper_retired_content_test extends testcase {
+class contentmarketplace_goonetwo_helper_retired_content_test extends testcase {
 
     protected function setUp(): void {
         parent::setUp();
@@ -55,10 +55,10 @@ class contentmarketplace_goone2_helper_retired_content_test extends testcase {
      * @param string $location
      */
     private function configure_retired_content(string $actions, string $location = 'alltotara'): void {
-        set_config('retired_content_process', 1, 'contentmarketplace_goone2');
-        set_config('retired_content_location', $location, 'contentmarketplace_goone2');
-        set_config('retired_content_retired_actions', $actions, 'contentmarketplace_goone2');
-        set_config('retired_content_removed_actions', '', 'contentmarketplace_goone2');
+        set_config('retired_content_process', 1, 'contentmarketplace_goonetwo');
+        set_config('retired_content_location', $location, 'contentmarketplace_goonetwo');
+        set_config('retired_content_retired_actions', $actions, 'contentmarketplace_goonetwo');
+        set_config('retired_content_removed_actions', '', 'contentmarketplace_goonetwo');
     }
 
     /**
@@ -73,16 +73,16 @@ class contentmarketplace_goone2_helper_retired_content_test extends testcase {
         $course = $generator->create_course($course_options);
         $module = $generator->create_module('scorm', ['course' => $course->id]);
 
-        $lo = builder::table('marketplace_goone2_learning_object')->where('external_id', $external_id)->one();
+        $lo = builder::table('marketplace_goonetwo_learning_object')->where('external_id', $external_id)->one();
         if (!$lo) {
-            $lo_id = builder::table('marketplace_goone2_learning_object')->insert(['external_id' => $external_id]);
+            $lo_id = builder::table('marketplace_goonetwo_learning_object')->insert(['external_id' => $external_id]);
         } else {
             $lo_id = $lo->id;
         }
         builder::table('totara_contentmarketplace_course_module_source')->insert([
             'cm_id' => $module->cmid,
             'learning_object_id' => $lo_id,
-            'marketplace_component' => 'contentmarketplace_goone2',
+            'marketplace_component' => 'contentmarketplace_goonetwo',
         ]);
 
         return $course;
@@ -119,7 +119,7 @@ class contentmarketplace_goone2_helper_retired_content_test extends testcase {
         $hit = $this->make_retired_hit(222, time() - DAYSECS, time() + 30 * DAYSECS);
 
         self::assertTrue(helper::process_retired_learning_object($hit));
-        self::assertSame(0, builder::table('marketplace_goone2_learning_object')->count());
+        self::assertSame(0, builder::table('marketplace_goonetwo_learning_object')->count());
     }
 
     public function test_process_retired_learning_object_future_retirement_does_nothing(): void {
@@ -157,7 +157,7 @@ class contentmarketplace_goone2_helper_retired_content_test extends testcase {
         self::assertCount(1, $updated_events);
 
         // The learning object row records the executed actions.
-        $lo = builder::table('marketplace_goone2_learning_object')->where('external_id', 444)->one();
+        $lo = builder::table('marketplace_goonetwo_learning_object')->where('external_id', 444)->one();
         self::assertSame('description,hide', $lo->retired_actioned);
 
         // Re-processing is idempotent: the notice is not prepended a second time.
@@ -172,7 +172,7 @@ class contentmarketplace_goone2_helper_retired_content_test extends testcase {
         $other_category = $generator->create_category();
 
         $this->configure_retired_content('hide', 'synccatonly');
-        set_config('course_category', $sync_category->id, 'contentmarketplace_goone2');
+        set_config('course_category', $sync_category->id, 'contentmarketplace_goonetwo');
 
         $course = $this->create_goone_course(555, ['category' => $other_category->id]);
         $hit = $this->make_retired_hit(555, time() - DAYSECS, time() + 30 * DAYSECS);
@@ -216,7 +216,7 @@ class contentmarketplace_goone2_helper_retired_content_test extends testcase {
         $target_category = $generator->create_category();
 
         $this->configure_retired_content('move');
-        set_config('retired_content_actions_move_category', $target_category->id, 'contentmarketplace_goone2');
+        set_config('retired_content_actions_move_category', $target_category->id, 'contentmarketplace_goonetwo');
 
         $course = $generator->create_course();
         $course_record = builder::table('course')->where('id', $course->id)->one();
@@ -231,7 +231,7 @@ class contentmarketplace_goone2_helper_retired_content_test extends testcase {
 
     public function test_process_retired_course_action_move_with_missing_category(): void {
         $this->configure_retired_content('move');
-        set_config('retired_content_actions_move_category', 999999, 'contentmarketplace_goone2');
+        set_config('retired_content_actions_move_category', 999999, 'contentmarketplace_goonetwo');
 
         $course = self::getDataGenerator()->create_course();
         $course_record = builder::table('course')->where('id', $course->id)->one();

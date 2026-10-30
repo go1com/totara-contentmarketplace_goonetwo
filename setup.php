@@ -18,14 +18,14 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Sergey Vidusov <sergey.vidusov@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
 require_once(dirname(dirname(dirname(dirname(dirname(__FILE__))))).'/config.php');
 
-use contentmarketplace_goone2\form\setup_form;
-use contentmarketplace_goone2\contentmarketplace;
-use contentmarketplace_goone2\oauth;
+use contentmarketplace_goonetwo\form\setup_form;
+use contentmarketplace_goonetwo\contentmarketplace;
+use contentmarketplace_goonetwo\oauth;
 
 $context = context_system::instance();
 $PAGE->set_context($context);
@@ -53,16 +53,16 @@ if ($form->is_cancelled()) {
     oauth::move_config_from_session_to_db();
     contentmarketplace::save_content_settings_data($data);
     /** @var totara_contentmarketplace\plugininfo\contentmarketplace $plugin */
-    $plugin = core_plugin_manager::instance()->get_plugin_info('contentmarketplace_goone2');
+    $plugin = core_plugin_manager::instance()->get_plugin_info('contentmarketplace_goonetwo');
     $plugin->enable();
     redirect(new moodle_url('/totara/contentmarketplace/marketplaces.php'));
 }
 
-$PAGE->set_title(get_string('setup_page_header', 'contentmarketplace_goone2'));
-$PAGE->set_heading(get_string('setup_page_header', 'contentmarketplace_goone2'));
+$PAGE->set_title(get_string('setup_page_header', 'contentmarketplace_goonetwo'));
+$PAGE->set_heading(get_string('setup_page_header', 'contentmarketplace_goonetwo'));
 $PAGE->set_pagelayout('noblocks');
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('setup_page_header', 'contentmarketplace_goone2'));
+echo $OUTPUT->heading(get_string('setup_page_header', 'contentmarketplace_goonetwo'));
 echo $form->render();
 echo $OUTPUT->footer();

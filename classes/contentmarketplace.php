@@ -18,22 +18,22 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
 use totara_contentmarketplace\plugininfo\contentmarketplace as contentmarketplace_plugininfo;
-use contentmarketplace_goone2\api;
+use contentmarketplace_goonetwo\api;
 
 final class contentmarketplace extends \totara_contentmarketplace\local\contentmarketplace\contentmarketplace {
 
     public const CONTENT_AVAILABILITY_SYNC = 1; // Syncing content from Go1
     public const CONTENT_AVAILABILITY_ADD = 2;  // Manually adding new activity
 
-    public $name = 'goone2';
+    public $name = 'goonetwo';
 
     /** Use methods to access:
      *
@@ -69,7 +69,7 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
      * @return string
      */
      public function course_create_page() {
-         return "/totara/contentmarketplace/contentmarketplaces/goone2/coursecreate.php";
+         return "/totara/contentmarketplace/contentmarketplaces/goonetwo/coursecreate.php";
      }
 
 
@@ -77,9 +77,9 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
         global $OUTPUT;
 
         $is_plugin_enabled = contentmarketplace_plugininfo::plugin($this->name)->is_enabled();
-        $browse_url = new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/curate.php', ['returnto' => 'contentmarketplaces']);
+        $browse_url = new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/curate.php', ['returnto' => 'contentmarketplaces']);
 
-        return $OUTPUT->render_from_template('contentmarketplace_goone2/plugin_description', [
+        return $OUTPUT->render_from_template('contentmarketplace_goonetwo/plugin_description', [
             'is_plugin_enabled' => $is_plugin_enabled,
             'browse_url' => $browse_url,
         ]);
@@ -92,7 +92,7 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
      * @return string
      */
     public function activity_add_page(): string {
-        return "/totara/contentmarketplace/contentmarketplaces/goone2/activitycreate.php";
+        return "/totara/contentmarketplace/contentmarketplaces/goonetwo/activitycreate.php";
     }
 
 
@@ -108,7 +108,7 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
         $data = new \stdClass();
         $data->oauth_authorize_url = oauth::get_authorize_url(self::oauth_redirect_uri(), self::oauth_user_state())->out(false);
         $data->label = $label;
-        return $OUTPUT->render_from_template("contentmarketplace_goone2/setup", $data);
+        return $OUTPUT->render_from_template("contentmarketplace_goonetwo/setup", $data);
     }
 
 
@@ -116,7 +116,7 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
      * @return \moodle_url
      */
     public static function oauth_redirect_uri(): \moodle_url {
-        return new \moodle_url("/totara/contentmarketplace/contentmarketplaces/goone2/signin.php");
+        return new \moodle_url("/totara/contentmarketplace/contentmarketplaces/goonetwo/signin.php");
     }
 
     /**
@@ -159,7 +159,7 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
         $api = new api();
         foreach (self::$available_collections[$mode] as $collection) {
             $count = $api->get_learning_objects_collection_count($collection);
-            $collection_options[$collection] = get_string("collectionwithtotal:{$collection}", 'contentmarketplace_goone2', $count);
+            $collection_options[$collection] = get_string("collectionwithtotal:{$collection}", 'contentmarketplace_goonetwo', $count);
         }
         self::$collection_options_withtotals[$mode] = $collection_options;
 
@@ -181,7 +181,7 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
 
         $collection_options = [];
         foreach (self::$available_collections[$mode] as $collection) {
-            $collection_options[$collection] = get_string("collection:{$collection}", 'contentmarketplace_goone2');
+            $collection_options[$collection] = get_string("collection:{$collection}", 'contentmarketplace_goonetwo');
         }
         self::$collection_options[$mode] = $collection_options;
 
@@ -218,7 +218,7 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
         if (has_capability('totara/contentmarketplace:config', $context)) {
             return ['free', 'subscribe', 'custom'];
         } elseif (has_capability('totara/contentmarketplace:add', $context)) {
-            $content_settings = (string) get_config('contentmarketplace_goone2', 'content_settings_creators');
+            $content_settings = (string) get_config('contentmarketplace_goonetwo', 'content_settings_creators');
             return array_values(array_filter(explode(',', $content_settings)));
         }
         return [];
@@ -229,8 +229,8 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
      */
     public static function save_content_settings_data(\stdClass $data) {
         $content_settings_creators = (!empty($data->creators)) ? implode(',', $data->creators) : '';
-        set_config('content_settings_creators', $content_settings_creators, 'contentmarketplace_goone2');
-        set_config('pay_per_seat', $data->pay_per_seat, 'contentmarketplace_goone2');
+        set_config('content_settings_creators', $content_settings_creators, 'contentmarketplace_goonetwo');
+        set_config('pay_per_seat', $data->pay_per_seat, 'contentmarketplace_goonetwo');
     }
 
 
@@ -241,12 +241,12 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
     public function settings_url($tab = null) {
         if ($tab === 'content_settings') {
             return new \moodle_url(
-                "/totara/contentmarketplace/contentmarketplaces/goone2/curate.php",
+                "/totara/contentmarketplace/contentmarketplaces/goonetwo/curate.php",
                 ['returnto' => 'contentmarketplaces']
             );
         }
 
-        $url = new \moodle_url("/totara/contentmarketplace/contentmarketplaces/goone2/config.php");
+        $url = new \moodle_url("/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php");
 
         if (!empty($tab)) {
             $url->param('tab', $tab);

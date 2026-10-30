@@ -15,12 +15,12 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -34,7 +34,7 @@ class missing_scope_exception extends moodle_exception {
      */
     public function __construct($url, $response = '') {
         $errorcode = "error:missing_scope";
-        $module = "contentmarketplace_goone2";
+        $module = "contentmarketplace_goonetwo";
         $link = null;
         $a = null;
         $data = json_decode($response);

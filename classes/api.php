@@ -21,10 +21,10 @@
  *
  * @author Sergey Vidusov <sergey.vidusov@androgogic.com>
  * @author Kirill Astashov <kirill.astashov@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -86,7 +86,7 @@ final class api {
         $oauth = new oauth($this->config);
         $this->client = new oauth_rest_client(self::ENDPOINT, $oauth);
         $this->client->set_api_version(self::API_VERSION);
-        $this->cache = \cache::make('contentmarketplace_goone2', 'goone2collectioncount');
+        $this->cache = \cache::make('contentmarketplace_goonetwo', 'goonetwocollectioncount');
     }
 
     /**

@@ -19,10 +19,10 @@
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
  * @author Kirill Astashov <kirill.astashov@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -57,8 +57,8 @@ final class oauth {
 
         $params = array();
 
-        $oauth_client_id = get_config('contentmarketplace_goone2', 'oauth_client_id');
-        $oauth_client_secret = get_config('contentmarketplace_goone2', 'oauth_client_secret');
+        $oauth_client_id = get_config('contentmarketplace_goonetwo', 'oauth_client_id');
+        $oauth_client_secret = get_config('contentmarketplace_goonetwo', 'oauth_client_secret');
         if (!empty($oauth_client_id) && !empty($oauth_client_secret)) {
             // Reuse existing client_id instead of requesting a new one.
             $params["client_id"] = $oauth_client_id;
@@ -89,12 +89,12 @@ final class oauth {
         if (!empty($client_id)) {
             $this->config->set('oauth_client_id', $client_id);
         } else {
-            $client_id = get_config('contentmarketplace_goone2','oauth_client_id');
+            $client_id = get_config('contentmarketplace_goonetwo','oauth_client_id');
         }
         if (!empty($client_secret)) {
             $this->config->set('oauth_client_secret', $client_secret);
         } else {
-            $client_secret = get_config('contentmarketplace_goone2','oauth_client_secret');
+            $client_secret = get_config('contentmarketplace_goonetwo','oauth_client_secret');
         }
         $params = array(
             "client_id" => $client_id,
@@ -148,7 +148,7 @@ final class oauth {
         global $SESSION;
 
         $nonce = random_string(32);
-        $SESSION->contentmarketplace_goone2_oauth_nonce = $nonce;
+        $SESSION->contentmarketplace_goonetwo_oauth_nonce = $nonce;
         return $nonce;
     }
 
@@ -163,8 +163,8 @@ final class oauth {
     public static function verify_authorize_state(?string $state): bool {
         global $SESSION;
 
-        $stored = $SESSION->contentmarketplace_goone2_oauth_nonce ?? null;
-        unset($SESSION->contentmarketplace_goone2_oauth_nonce);
+        $stored = $SESSION->contentmarketplace_goonetwo_oauth_nonce ?? null;
+        unset($SESSION->contentmarketplace_goonetwo_oauth_nonce);
 
         if (empty($stored) || empty($state)) {
             return false;

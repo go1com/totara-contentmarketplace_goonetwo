@@ -15,15 +15,15 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\api;
-use contentmarketplace_goone2\helper;
-use contentmarketplace_goone2\webhook;
+use contentmarketplace_goonetwo\api;
+use contentmarketplace_goonetwo\helper;
+use contentmarketplace_goonetwo\webhook;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -33,9 +33,9 @@ require_capability('totara/contentmarketplace:config', context_system::instance(
 
 $action = optional_param('action', '', PARAM_ALPHA);
 
-$oauth_client_id = get_config('contentmarketplace_goone2', 'oauth_client_id');
+$oauth_client_id = get_config('contentmarketplace_goonetwo', 'oauth_client_id');
 if (empty($oauth_client_id)) {
-    throw new moodle_exception('error:pluginnotconfigured', 'contentmarketplace_goone2');
+    throw new moodle_exception('error:pluginnotconfigured', 'contentmarketplace_goonetwo');
 }
 
 $api = new api();
@@ -76,11 +76,11 @@ $data->webhook_disabled = ($allow_accounts_same_email_warning !== null);
 if ($webhook_exists) {
     $data->webhook_data = json_encode($webhook, JSON_PRETTY_PRINT);
     $data->webhook_data = preg_replace('/\"secret_key\"\: \"[^"]+\"/', '"secret_key": "***********"', $data->webhook_data);
-    $data->update_webhook_url = new moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/config.php');
+    $data->update_webhook_url = new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php');
     $data->webhook_out_of_sync = !webhook::is_synchronised($webhook);
 } else {
-    $data->create_webhook_url = new moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/config.php');
+    $data->create_webhook_url = new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php');
 }
 
-echo $OUTPUT->render_from_template('contentmarketplace_goone2/webhook', $data);
+echo $OUTPUT->render_from_template('contentmarketplace_goonetwo/webhook', $data);
 

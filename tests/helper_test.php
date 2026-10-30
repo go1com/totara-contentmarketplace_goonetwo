@@ -15,13 +15,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use contentmarketplace_goone2\helper;
+use contentmarketplace_goonetwo\helper;
 use core\orm\query\builder;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -35,7 +35,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 #[CoversClass(helper::class)]
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_helper_test extends testcase {
+class contentmarketplace_goonetwo_helper_test extends testcase {
 
     protected function setUp(): void {
         parent::setUp();
@@ -278,17 +278,17 @@ class contentmarketplace_goone2_helper_test extends testcase {
         self::assertFalse(helper::is_create_courses_on_and_configured());
 
         // Enabled but not configured.
-        set_config('create_courses', 1, 'contentmarketplace_goone2');
+        set_config('create_courses', 1, 'contentmarketplace_goonetwo');
         self::assertFalse(helper::is_create_courses_on_and_configured());
 
         // Fully configured.
-        set_config('course_category', 1, 'contentmarketplace_goone2');
-        set_config('course_type', helper::CREATE_COURSE_SINGLE, 'contentmarketplace_goone2');
-        set_config('sync_collections', 'custom', 'contentmarketplace_goone2');
+        set_config('course_category', 1, 'contentmarketplace_goonetwo');
+        set_config('course_type', helper::CREATE_COURSE_SINGLE, 'contentmarketplace_goonetwo');
+        set_config('sync_collections', 'custom', 'contentmarketplace_goonetwo');
         self::assertTrue(helper::is_create_courses_on_and_configured());
 
         // Disabled again.
-        set_config('create_courses', 0, 'contentmarketplace_goone2');
+        set_config('create_courses', 0, 'contentmarketplace_goonetwo');
         self::assertFalse(helper::is_create_courses_on_and_configured());
     }
 
@@ -297,23 +297,23 @@ class contentmarketplace_goone2_helper_test extends testcase {
         self::assertFalse(helper::is_retired_content_on_and_configured());
 
         // Enabled, but no location or actions yet.
-        set_config('retired_content_process', 1, 'contentmarketplace_goone2');
+        set_config('retired_content_process', 1, 'contentmarketplace_goonetwo');
         self::assertFalse(helper::is_retired_content_on_and_configured());
 
         // Location set, still no actions.
-        set_config('retired_content_location', 'synccatonly', 'contentmarketplace_goone2');
+        set_config('retired_content_location', 'synccatonly', 'contentmarketplace_goonetwo');
         self::assertFalse(helper::is_retired_content_on_and_configured());
 
         // With a non-move action it is fully configured.
-        set_config('retired_content_retired_actions', 'hide', 'contentmarketplace_goone2');
+        set_config('retired_content_retired_actions', 'hide', 'contentmarketplace_goonetwo');
         self::assertTrue(helper::is_retired_content_on_and_configured());
 
         // A move action without a target category is not configured.
-        set_config('retired_content_retired_actions', 'move', 'contentmarketplace_goone2');
+        set_config('retired_content_retired_actions', 'move', 'contentmarketplace_goonetwo');
         self::assertFalse(helper::is_retired_content_on_and_configured());
 
         // Move action with a target category is configured.
-        set_config('retired_content_actions_move_category', 2, 'contentmarketplace_goone2');
+        set_config('retired_content_actions_move_category', 2, 'contentmarketplace_goonetwo');
         self::assertTrue(helper::is_retired_content_on_and_configured());
     }
 

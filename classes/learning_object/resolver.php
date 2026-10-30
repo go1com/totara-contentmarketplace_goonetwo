@@ -18,15 +18,15 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Mark Metcalfe <mark.metcalfe@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\learning_object;
+namespace contentmarketplace_goonetwo\learning_object;
 
 defined('MOODLE_INTERNAL') || die();
 
-use contentmarketplace_goone2\entity\learning_object as learning_object_entity;
-use contentmarketplace_goone2\model\learning_object;
+use contentmarketplace_goonetwo\entity\learning_object as learning_object_entity;
+use contentmarketplace_goonetwo\model\learning_object;
 use core\orm\entity\entity as core_entity;
 use totara_contentmarketplace\learning_object\abstraction\metadata\model;
 use totara_contentmarketplace\learning_object\abstraction\resolver as base;

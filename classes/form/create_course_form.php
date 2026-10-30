@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\form;
+namespace contentmarketplace_goonetwo\form;
 
 use totara_form\form\clientaction\onchange_reload;
 use totara_form\form\element\text;
@@ -67,9 +67,9 @@ final class create_course_form extends \totara_form\form {
             self::CREATE_COURSE_MULTI_ACTIVITY => $multiactivitylabel,
             self::CREATE_COURSE_SINGLE_ACTIVITY => $singleactivitylabel,
         ];
-        $create = new radios('create', get_string('course_creation', 'contentmarketplace_goone2'), $options);
+        $create = new radios('create', get_string('course_creation', 'contentmarketplace_goonetwo'), $options);
         $create->set_attribute('required', 1);
-        $create->add_help_button('course_creation', 'contentmarketplace_goone2');
+        $create->add_help_button('course_creation', 'contentmarketplace_goonetwo');
         $settings->add($create);
         $this->model->add_clientaction(new onchange_reload($create));
 

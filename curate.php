@@ -15,7 +15,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goone2
+ * @package    contentmarketplace_goonetwo
  * @copyright  2026 onwards Androgogic Pty Ltd
  * @author     Kirill Astashov <kirill.astashov@androgogic.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -23,10 +23,10 @@
 
 require_once(dirname(dirname(dirname(dirname(dirname(__FILE__))))).'/config.php');
 
-use contentmarketplace_goone2\api;
-use contentmarketplace_goone2\embed;
-use contentmarketplace_goone2\oauth;
-use contentmarketplace_goone2\contentmarketplace;
+use contentmarketplace_goonetwo\api;
+use contentmarketplace_goonetwo\embed;
+use contentmarketplace_goonetwo\oauth;
+use contentmarketplace_goonetwo\contentmarketplace;
 
 $returnto = optional_param('returnto', '', PARAM_TEXT);
 $category = optional_param('category', 0, PARAM_INT);
@@ -34,18 +34,18 @@ $category = optional_param('category', 0, PARAM_INT);
 $context = context_system::instance();
 
 require_login();
-require_capability('contentmarketplace/goone2:curatecontent', $context);
+require_capability('contentmarketplace/goonetwo:curatecontent', $context);
 
-$oauth_client_id = get_config('contentmarketplace_goone2', 'oauth_client_id');
+$oauth_client_id = get_config('contentmarketplace_goonetwo', 'oauth_client_id');
 if (empty($oauth_client_id)) {
-    throw new moodle_exception('error:pluginnotconfigured', 'contentmarketplace_goone2');
+    throw new moodle_exception('error:pluginnotconfigured', 'contentmarketplace_goonetwo');
 }
 
 /** @var moodle_page $PAGE */
 $PAGE->set_context($context);
-$PAGE->set_url('/totara/contentmarketplace/contentmarketplaces/goone2/curate.php');
-$PAGE->set_title(get_string('curate_content', 'contentmarketplace_goone2'));
-$PAGE->set_heading(get_string('curate_content', 'contentmarketplace_goone2'));
+$PAGE->set_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/curate.php');
+$PAGE->set_title(get_string('curate_content', 'contentmarketplace_goonetwo'));
+$PAGE->set_heading(get_string('curate_content', 'contentmarketplace_goonetwo'));
 $PAGE->set_pagelayout('noblocks');
 switch ($returnto) {
     case 'catmanage':
@@ -55,7 +55,7 @@ switch ($returnto) {
         }
         $topurl = new moodle_url('/course/management.php', $params);
         $PAGE->navbar->add(get_string('coursemgmt', 'admin'), $topurl);
-        $PAGE->navbar->add(get_string('addcoursefromlibrary', 'contentmarketplace_goone2'));
+        $PAGE->navbar->add(get_string('addcoursefromlibrary', 'contentmarketplace_goonetwo'));
         break;
     case 'contentmarketplaces':
         $PAGE->navbar->add(get_string('administrationsite'));
@@ -69,32 +69,32 @@ switch ($returnto) {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('curate_content', 'contentmarketplace_goone2'));
+echo $OUTPUT->heading(get_string('curate_content', 'contentmarketplace_goonetwo'));
 
 $ott = '';
 $api = new api();
 try {
     $ott = embed::generate_user_login_ott($api);
-} catch (\contentmarketplace_goone2\missing_scope_exception $e) {
+} catch (\contentmarketplace_goonetwo\missing_scope_exception $e) {
     echo "<br />";
-    echo $OUTPUT->heading(get_string('error:missing_scope_header', 'contentmarketplace_goone2'), 4);
-    $client_id = get_config('contentmarketplace_goone2', 'oauth_client_id');
-    echo get_string('error:missing_scope', 'contentmarketplace_goone2', $client_id);
+    echo $OUTPUT->heading(get_string('error:missing_scope_header', 'contentmarketplace_goonetwo'), 4);
+    $client_id = get_config('contentmarketplace_goonetwo', 'oauth_client_id');
+    echo get_string('error:missing_scope', 'contentmarketplace_goonetwo', $client_id);
     $data = new \stdClass();
     $data->oauth_authorize_url = oauth::get_authorize_url(contentmarketplace::oauth_redirect_uri(), contentmarketplace::oauth_user_state())->out(false);
-    $data->label = get_string('complete_connection', 'contentmarketplace_goone2');
-    echo $OUTPUT->render_from_template("contentmarketplace_goone2/setup", $data);
+    $data->label = get_string('complete_connection', 'contentmarketplace_goonetwo');
+    echo $OUTPUT->render_from_template("contentmarketplace_goonetwo/setup", $data);
     echo $OUTPUT->footer();
     exit;
 }
 if (empty($ott)) {
-    throw new moodle_exception('error:cannotobtainott', 'contentmarketplace_goone2');
+    throw new moodle_exception('error:cannotobtainott', 'contentmarketplace_goonetwo');
 }
 
 $data = new \stdClass();
 $data->ott = $ott;
-$data->button_url = $CFG->wwwroot . '/totara/contentmarketplace/contentmarketplaces/goone2/curate.php';
+$data->button_url = $CFG->wwwroot . '/totara/contentmarketplace/contentmarketplaces/goonetwo/curate.php';
 $data->sesskey = sesskey();
 
-echo $OUTPUT->render_from_template('contentmarketplace_goone2/curate', $data);
+echo $OUTPUT->render_from_template('contentmarketplace_goonetwo/curate', $data);
 echo $OUTPUT->footer();

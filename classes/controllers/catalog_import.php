@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Qingyang Liu <qingyang.liu@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\controllers;
+namespace contentmarketplace_goonetwo\controllers;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -63,13 +63,13 @@ final class catalog_import extends base_catalog_import {
     /**
      * The core nav override uses this result solely to decide whether to show the
      * "Manage available content" button. For Go1 that button leads to curate.php, which
-     * requires contentmarketplace/goone2:curatecontent in the system context, so the same
+     * requires contentmarketplace/goonetwo:curatecontent in the system context, so the same
      * check is used here.
      *
      * @return bool
      */
     public function can_manage_marketplace_plugins(): bool {
-        return has_capability('contentmarketplace/goone2:curatecontent', context_system::instance());
+        return has_capability('contentmarketplace/goonetwo:curatecontent', context_system::instance());
     }
 
 }

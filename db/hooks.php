@@ -18,12 +18,12 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Mark Metcalfe <mark.metcalfe@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-use contentmarketplace_goone2\watcher\restore_task_watcher;
+use contentmarketplace_goonetwo\watcher\restore_task_watcher;
 use totara_core\hook\backup_post_restore_task;
 
 $watchers = [

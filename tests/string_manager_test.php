@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-use contentmarketplace_goone2\string_manager;
+use contentmarketplace_goonetwo\string_manager;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -31,7 +31,7 @@ defined('MOODLE_INTERNAL') || die();
  * Test string_manager class
  */
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_string_manager_test extends \core_phpunit\testcase {
+class contentmarketplace_goonetwo_string_manager_test extends \core_phpunit\testcase {
 
     #[DataProvider('language_provider')]
     public function test_get_language($lang, $expected) {

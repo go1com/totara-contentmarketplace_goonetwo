@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-use contentmarketplace_goone2\search;
+use contentmarketplace_goonetwo\search;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -31,7 +31,7 @@ defined('MOODLE_INTERNAL') || die();
  * Test search class
  */
 #[Group('totara_contentmarketplace')]
-class contentmarketplace_goone2_search_test extends \core_phpunit\testcase {
+class contentmarketplace_goonetwo_search_test extends \core_phpunit\testcase {
 
     #[DataProvider('pricing_provider')]
     public function test_price($course, $expected) {
@@ -43,7 +43,7 @@ class contentmarketplace_goone2_search_test extends \core_phpunit\testcase {
         $price = \totara_contentmarketplace\local::format_money(1234.5, 'AUD');
         $price_with_tax = get_string(
             'pricewithtax',
-            'contentmarketplace_goone2',
+            'contentmarketplace_goonetwo',
             (object) ['baseprice' => $price, 'tax' => 10]
         );
         return [
@@ -274,24 +274,24 @@ class contentmarketplace_goone2_search_test extends \core_phpunit\testcase {
         $search = new search();
 
         // Creators restricted to the custom collection are always forced onto it.
-        set_config('content_settings_creators', 'custom', 'contentmarketplace_goone2');
+        set_config('content_settings_creators', 'custom', 'contentmarketplace_goonetwo');
         self::assertSame('custom', $search->availability_selection(['availability' => 'free'], $context));
 
         // With a wider allowance the requested filter is respected.
-        set_config('content_settings_creators', 'free,custom', 'contentmarketplace_goone2');
+        set_config('content_settings_creators', 'free,custom', 'contentmarketplace_goonetwo');
         self::assertSame('free', $search->availability_selection(['availability' => 'free'], $context));
 
         // A request for a collection outside the allowance is clamped to the default.
         self::assertSame('custom', $search->availability_selection(['availability' => 'subscribe'], $context));
 
         // When custom is not allowed, the default falls back to the first allowed collection.
-        set_config('content_settings_creators', 'free,subscribe', 'contentmarketplace_goone2');
+        set_config('content_settings_creators', 'free,subscribe', 'contentmarketplace_goonetwo');
         self::assertSame('free', $search->availability_selection([], $context));
         self::assertSame('free', $search->availability_selection(['availability' => 'custom'], $context));
         self::assertSame('subscribe', $search->availability_selection(['availability' => 'subscribe'], $context));
 
         // With no collections allowed at all there is no selection.
-        set_config('content_settings_creators', '', 'contentmarketplace_goone2');
+        set_config('content_settings_creators', '', 'contentmarketplace_goonetwo');
         self::assertNull($search->availability_selection([], $context));
         self::assertNull($search->availability_selection(['availability' => 'free'], $context));
     }
@@ -300,7 +300,7 @@ class contentmarketplace_goone2_search_test extends \core_phpunit\testcase {
      * @return search A search instance whose API calls are served by the mock curl fixtures
      */
     private function make_mock_search(): search {
-        return new search(\contentmarketplace_goone2\testing\generator::instance()->get_mock_api());
+        return new search(\contentmarketplace_goonetwo\testing\generator::instance()->get_mock_api());
     }
 
     public function test_query_returns_hits_from_api(): void {
@@ -359,7 +359,7 @@ class contentmarketplace_goone2_search_test extends \core_phpunit\testcase {
         assign_capability('totara/contentmarketplace:add', CAP_ALLOW, $role_id, $context);
         unassign_capability('totara/contentmarketplace:config', $role_id, $context->id);
         assign_capability('totara/contentmarketplace:config', CAP_PROHIBIT, $role_id, $context);
-        set_config('content_settings_creators', '', 'contentmarketplace_goone2');
+        set_config('content_settings_creators', '', 'contentmarketplace_goonetwo');
         self::setUser($user);
 
         $search = $this->make_mock_search();
@@ -419,7 +419,7 @@ class contentmarketplace_goone2_search_test extends \core_phpunit\testcase {
         assign_capability('totara/contentmarketplace:add', CAP_ALLOW, $role_id, $context);
         unassign_capability('totara/contentmarketplace:config', $role_id, $context->id);
         assign_capability('totara/contentmarketplace:config', CAP_PROHIBIT, $role_id, $context);
-        set_config('content_settings_creators', 'free', 'contentmarketplace_goone2');
+        set_config('content_settings_creators', 'free', 'contentmarketplace_goonetwo');
         self::setUser($user);
 
         $search = $this->make_mock_search();
@@ -443,7 +443,7 @@ class contentmarketplace_goone2_search_test extends \core_phpunit\testcase {
         assign_capability('totara/contentmarketplace:add', CAP_ALLOW, $role_id, $context);
         unassign_capability('totara/contentmarketplace:config', $role_id, $context->id);
         assign_capability('totara/contentmarketplace:config', CAP_PROHIBIT, $role_id, $context);
-        set_config('content_settings_creators', '', 'contentmarketplace_goone2');
+        set_config('content_settings_creators', '', 'contentmarketplace_goonetwo');
         self::setUser($user);
 
         // No collections are allowed: no API request is made and all seeds are empty.
@@ -468,7 +468,7 @@ class contentmarketplace_goone2_search_test extends \core_phpunit\testcase {
     }
 
     public function test_get_details(): void {
-        $api = \contentmarketplace_goone2\testing\generator::instance()->get_mock_api();
+        $api = \contentmarketplace_goonetwo\testing\generator::instance()->get_mock_api();
         $search = new search();
 
         $details = $search->get_details('29271', $api);
@@ -480,7 +480,7 @@ class contentmarketplace_goone2_search_test extends \core_phpunit\testcase {
     }
 
     public function test_get_details_without_image_or_relevance(): void {
-        $api = \contentmarketplace_goone2\testing\generator::instance()->get_mock_api();
+        $api = \contentmarketplace_goonetwo\testing\generator::instance()->get_mock_api();
         $search = new search();
 
         // Mocked learning object 999001 has no image and no relevance block.
@@ -494,7 +494,7 @@ class contentmarketplace_goone2_search_test extends \core_phpunit\testcase {
     }
 
     public function test_get_details_with_api_failure_returns_null(): void {
-        $api = \contentmarketplace_goone2\testing\generator::instance()->get_mock_api();
+        $api = \contentmarketplace_goonetwo\testing\generator::instance()->get_mock_api();
         $search = new search();
 
         // No mock fixture exists for this id, so the API layer throws.

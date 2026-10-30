@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2;
+namespace contentmarketplace_goonetwo;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -62,7 +62,7 @@ class rest_client {
      */
     private static function get_mock_curl() {
         global $CFG;
-        require_once($CFG->dirroot . '/totara/contentmarketplace/contentmarketplaces/goone2/tests/fixtures/mock_curl.php');
+        require_once($CFG->dirroot . '/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/fixtures/mock_curl.php');
         return new mock_curl();
     }
 

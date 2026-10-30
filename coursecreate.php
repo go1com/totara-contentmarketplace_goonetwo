@@ -18,17 +18,17 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
 require('../../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 require_once($CFG->dirroot . '/mod/scorm/locallib.php');
 
-use contentmarketplace_goone2\form\create_course_controller;
-use contentmarketplace_goone2\form\create_course_form;
-use contentmarketplace_goone2\model\learning_object;
-use contentmarketplace_goone2\helper as helper;
+use contentmarketplace_goonetwo\form\create_course_controller;
+use contentmarketplace_goonetwo\form\create_course_form;
+use contentmarketplace_goonetwo\model\learning_object;
+use contentmarketplace_goonetwo\helper as helper;
 
 $selection = required_param_array('selection', PARAM_ALPHANUMEXT);
 $create = optional_param('create', create_course_form::CREATE_COURSE_MULTI_ACTIVITY, PARAM_INT);
@@ -47,7 +47,7 @@ if ($category === 0) {
     $pageparams = ['category' => $category];
 }
 $PAGE->set_context($context);
-$PAGE->set_url(new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/coursecreate.php', $pageparams));
+$PAGE->set_url(new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/coursecreate.php', $pageparams));
 
 require_login();
 require_capability('totara/contentmarketplace:add', $context);
@@ -57,9 +57,9 @@ require_capability('totara/contentmarketplace:add', $context);
 
 // Check Go1 marketplace plugin is enabled.
 /** @var \totara_contentmarketplace\plugininfo\contentmarketplace $plugin */
-$plugin = \core_plugin_manager::instance()->get_plugin_info("contentmarketplace_goone2");
+$plugin = \core_plugin_manager::instance()->get_plugin_info("contentmarketplace_goonetwo");
 if ($plugin === null) {
-    throw new coding_exception('The contentmarketplace_goone2 plugin is not yet installed.');
+    throw new coding_exception('The contentmarketplace_goonetwo plugin is not yet installed.');
 }
 if (!$plugin->is_enabled()) {
     throw new \moodle_exception('error:disabledmarketplace', 'totara_contentmarketplace', '', $plugin->displayname);
@@ -68,18 +68,18 @@ if (!$plugin->is_enabled()) {
 // Manual course creation is opt in. When it is off the course creation flow belongs to the
 // Go1 content curation page, so anything landing here directly is sent back there.
 if (!helper::is_manual_course_creation_enabled()) {
-    redirect(new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/curate.php'));
+    redirect(new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/curate.php'));
 }
 
-$PAGE->set_title(get_string('addcourse', 'contentmarketplace_goone2'));
-$PAGE->set_heading(get_string('addcourse', 'contentmarketplace_goone2'));
+$PAGE->set_title(get_string('addcourse', 'contentmarketplace_goonetwo'));
+$PAGE->set_heading(get_string('addcourse', 'contentmarketplace_goonetwo'));
 $PAGE->set_pagelayout('noblocks');
 
 list($currentdata, $params) = create_course_controller::get_current_data_and_params($selection, $create, $category, $mode);
 $form = new create_course_form($currentdata, $params);
 
 if ($form->is_cancelled()) {
-    $url = new moodle_url('/totara/contentmarketplace/explorer.php', ['marketplace' => 'goone2', 'mode' => $mode]);
+    $url = new moodle_url('/totara/contentmarketplace/explorer.php', ['marketplace' => 'goonetwo', 'mode' => $mode]);
     if (!empty($category)) {
         $url->param('category', $category);
     }
@@ -108,7 +108,7 @@ if ($form->is_cancelled()) {
             $section = 1;
         }
 
-        $api = new \contentmarketplace_goone2\api();
+        $api = new \contentmarketplace_goonetwo\api();
 
         // Download the content from Go1 before the database transaction starts.
         $learningobjects = [];
@@ -151,7 +151,7 @@ if ($form->is_cancelled()) {
             helper::add_course_image_from_url($course->id, $firstlo->core->image->value);
         }
 
-        \core\notification::success(get_string('coursecreated', 'contentmarketplace_goone2'));
+        \core\notification::success(get_string('coursecreated', 'contentmarketplace_goonetwo'));
 
         $coursecontext = context_course::instance($course->id, MUST_EXIST);
         $isviewing = is_viewing($coursecontext, NULL, 'moodle/role:assign');
@@ -164,7 +164,7 @@ if ($form->is_cancelled()) {
         redirect($url);
 
     } else {
-        $api = new \contentmarketplace_goone2\api();
+        $api = new \contentmarketplace_goonetwo\api();
 
         // Download the content from Go1 before the database transaction starts.
         $learningobjects = [];
@@ -221,7 +221,7 @@ if ($form->is_cancelled()) {
             }
         }
 
-        $messagehtml = html_writer::tag('p', get_string('coursecreatedx', 'contentmarketplace_goone2', count($selection)));
+        $messagehtml = html_writer::tag('p', get_string('coursecreatedx', 'contentmarketplace_goonetwo', count($selection)));
         $messagehtml .= html_writer::alist($courselinkshtml);
         \core\notification::success($messagehtml);
         $category = $data->{'category_' . $selection[0]};
@@ -231,7 +231,7 @@ if ($form->is_cancelled()) {
 
 echo $OUTPUT->header();
 
-echo $OUTPUT->heading(get_string('addcourse', 'contentmarketplace_goone2'));
+echo $OUTPUT->heading(get_string('addcourse', 'contentmarketplace_goonetwo'));
 
 echo $form->render();
 

@@ -18,25 +18,25 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Michael Dunstan <michael.dunstan@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
 /**
  * Totara workflow install hook.
  */
-function xmldb_contentmarketplace_goone2_install() {
+function xmldb_contentmarketplace_goonetwo_install() {
     // Enable GO1 course create workflow on install.
-    $workflow = contentmarketplace_goone2\workflow\core_course\coursecreate\contentmarketplace::instance();
+    $workflow = contentmarketplace_goonetwo\workflow\core_course\coursecreate\contentmarketplace::instance();
     $workflow->enable();
 
-    // Enable goone2 Explore marketplace workflow on install.
-    $workflow = contentmarketplace_goone2\workflow\totara_contentmarketplace\exploremarketplace\goone2::instance();
+    // Enable goonetwo Explore marketplace workflow on install.
+    $workflow = contentmarketplace_goonetwo\workflow\totara_contentmarketplace\exploremarketplace\goonetwo::instance();
     $workflow->enable();
 
     // Enable GO1 activity creation workflow on install.
-    $workflow = contentmarketplace_goone2\workflow\mod_contentmarketplace\create_marketplace_activity\goone2::instance();
+    $workflow = contentmarketplace_goonetwo\workflow\mod_contentmarketplace\create_marketplace_activity\goonetwo::instance();
     $workflow->enable();
 
     // Manual course creation is off by default, the course creation flow redirects to content curation.
-    set_config('create_course_manual', contentmarketplace_goone2\helper::CREATE_COURSE_MANUAL_DISABLED, 'contentmarketplace_goone2');
+    set_config('create_course_manual', contentmarketplace_goonetwo\helper::CREATE_COURSE_MANUAL_DISABLED, 'contentmarketplace_goonetwo');
 }

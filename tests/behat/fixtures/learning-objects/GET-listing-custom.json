@@ -8,7 +8,7 @@
     "description": "<p>Mocked description for learning object 29271.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -40,7 +40,7 @@
     "description": "<p>Mocked description for learning object 1868492.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -72,7 +72,7 @@
     "description": "<p>Mocked description for learning object 1873868.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -104,7 +104,7 @@
     "description": "<p>Mocked description for learning object 1881379.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -136,7 +136,7 @@
     "description": "<p>Mocked description for learning object 1916572.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -168,7 +168,7 @@
     "description": "<p>Mocked description for learning object 800001.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -200,7 +200,7 @@
     "description": "<p>Mocked description for learning object 800002.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -232,7 +232,7 @@
     "description": "<p>Mocked description for learning object 800003.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -264,7 +264,7 @@
     "description": "<p>Mocked description for learning object 800004.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -296,7 +296,7 @@
     "description": "<p>Mocked description for learning object 800005.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -328,7 +328,7 @@
     "description": "<p>Mocked description for learning object 800006.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -360,7 +360,7 @@
     "description": "<p>Mocked description for learning object 800007.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -392,7 +392,7 @@
     "description": "<p>Mocked description for learning object 800008.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -424,7 +424,7 @@
     "description": "<p>Mocked description for learning object 800009.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -456,7 +456,7 @@
     "description": "<p>Mocked description for learning object 800010.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -488,7 +488,7 @@
     "description": "<p>Mocked description for learning object 800011.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -520,7 +520,7 @@
     "description": "<p>Mocked description for learning object 800012.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -552,7 +552,7 @@
     "description": "<p>Mocked description for learning object 800013.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -584,7 +584,7 @@
     "description": "<p>Mocked description for learning object 800014.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -616,7 +616,7 @@
     "description": "<p>Mocked description for learning object 800015.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -648,7 +648,7 @@
     "description": "<p>Mocked description for learning object 800016.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -680,7 +680,7 @@
     "description": "<p>Mocked description for learning object 800017.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -712,7 +712,7 @@
     "description": "<p>Mocked description for learning object 800018.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -744,7 +744,7 @@
     "description": "<p>Mocked description for learning object 800019.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -776,7 +776,7 @@
     "description": "<p>Mocked description for learning object 800020.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -808,7 +808,7 @@
     "description": "<p>Mocked description for learning object 800021.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -840,7 +840,7 @@
     "description": "<p>Mocked description for learning object 800022.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -872,7 +872,7 @@
     "description": "<p>Mocked description for learning object 800023.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -904,7 +904,7 @@
     "description": "<p>Mocked description for learning object 800024.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -936,7 +936,7 @@
     "description": "<p>Mocked description for learning object 800025.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -968,7 +968,7 @@
     "description": "<p>Mocked description for learning object 800026.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1000,7 +1000,7 @@
     "description": "<p>Mocked description for learning object 800027.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1032,7 +1032,7 @@
     "description": "<p>Mocked description for learning object 800028.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1064,7 +1064,7 @@
     "description": "<p>Mocked description for learning object 800029.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1096,7 +1096,7 @@
     "description": "<p>Mocked description for learning object 800030.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1128,7 +1128,7 @@
     "description": "<p>Mocked description for learning object 800031.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1160,7 +1160,7 @@
     "description": "<p>Mocked description for learning object 800032.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1192,7 +1192,7 @@
     "description": "<p>Mocked description for learning object 800033.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1224,7 +1224,7 @@
     "description": "<p>Mocked description for learning object 800034.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1256,7 +1256,7 @@
     "description": "<p>Mocked description for learning object 800035.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1288,7 +1288,7 @@
     "description": "<p>Mocked description for learning object 800036.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1320,7 +1320,7 @@
     "description": "<p>Mocked description for learning object 800037.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1352,7 +1352,7 @@
     "description": "<p>Mocked description for learning object 800038.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1384,7 +1384,7 @@
     "description": "<p>Mocked description for learning object 800039.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1416,7 +1416,7 @@
     "description": "<p>Mocked description for learning object 800040.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1448,7 +1448,7 @@
     "description": "<p>Mocked description for learning object 800041.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1480,7 +1480,7 @@
     "description": "<p>Mocked description for learning object 800042.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"
@@ -1512,7 +1512,7 @@
     "description": "<p>Mocked description for learning object 800043.</p>",
     "type": "course",
     "image": {
-     "value": "/totara/contentmarketplace/contentmarketplaces/goone2/tests/behat/fixtures/image.jpg"
+     "value": "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures/image.jpg"
     },
     "provider_id": 101,
     "language": "en"

@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Sergey Vidusov <sergey.vidusov@androgogic.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\form;
+namespace contentmarketplace_goonetwo\form;
 
 use totara_form\form\element\checkboxes;
 use totara_form\form\element\hidden;
@@ -40,26 +40,26 @@ final class setup_form extends \totara_form\form {
 
         $wizard = $this->model->add(new setup_wizard('setup'));
 
-        $s2 = $wizard->add_stage(new setup_wizard_stage('stage_two', get_string('content_access_settings', 'contentmarketplace_goone2')));
+        $s2 = $wizard->add_stage(new setup_wizard_stage('stage_two', get_string('content_access_settings', 'contentmarketplace_goonetwo')));
         $s2->add(new static_html(
             'creatorsdesc',
             '',
-            get_string('content_access_settings_description', 'contentmarketplace_goone2')
+            get_string('content_access_settings_description', 'contentmarketplace_goonetwo')
         ));
         $s2->add(new checkboxes(
             'creators',
-            get_string('content_creators', 'contentmarketplace_goone2'),
+            get_string('content_creators', 'contentmarketplace_goonetwo'),
             array(
-                'free' => get_string('collection:free', 'contentmarketplace_goone2', $this->parameters['courses_free'] ?? null),
-                'subscribe' => get_string('collection:subscribe', 'contentmarketplace_goone2', $this->parameters['courses_subscribe'] ?? null),
-                'custom' => get_string('collection:custom', 'contentmarketplace_goone2', $this->parameters['courses_custom'] ?? null),
+                'free' => get_string('collection:free', 'contentmarketplace_goonetwo', $this->parameters['courses_free'] ?? null),
+                'subscribe' => get_string('collection:subscribe', 'contentmarketplace_goonetwo', $this->parameters['courses_subscribe'] ?? null),
+                'custom' => get_string('collection:custom', 'contentmarketplace_goonetwo', $this->parameters['courses_custom'] ?? null),
             )
-        ))->add_help_button('content_creators', 'contentmarketplace_goone2');
+        ))->add_help_button('content_creators', 'contentmarketplace_goonetwo');
 
         $payperseat = new hidden('pay_per_seat', PARAM_INT);
         $s2->add($payperseat);
 
-        $wizard->set_submit_label(get_string('saveandexplorego1', 'contentmarketplace_goone2'));
+        $wizard->set_submit_label(get_string('saveandexplorego1', 'contentmarketplace_goonetwo'));
         $wizard->finalise();
     }
 }

@@ -18,10 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Simon Coggins <simon.coggins@totaralearning.com>
- * @package contentmarketplace_goone2
+ * @package contentmarketplace_goonetwo
  */
 
-namespace contentmarketplace_goone2\workflow\totara_contentmarketplace\exploremarketplace;
+namespace contentmarketplace_goonetwo\workflow\totara_contentmarketplace\exploremarketplace;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -30,21 +30,21 @@ use totara_contentmarketplace\workflow\marketplace_workflow;
 /**
  * Go1 explore marketplace workflow implementation.
  */
-class goone2 extends marketplace_workflow {
+class goonetwo extends marketplace_workflow {
 
     public function get_name(): string {
-        return get_string('explorego1marketplace', 'contentmarketplace_goone2');
+        return get_string('explorego1marketplace', 'contentmarketplace_goonetwo');
     }
 
     public function get_description(): string {
-        return get_string('explorego1marketplacedesc', 'contentmarketplace_goone2');
+        return get_string('explorego1marketplacedesc', 'contentmarketplace_goonetwo');
     }
 
     /**
      * @inheritDoc
      */
     protected function get_workflow_url(): \moodle_url {
-        $url = new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/curate.php', [
+        $url = new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/curate.php', [
             'returnto' => 'contentmarketplaces',
         ]);
         $url->params($this->manager->get_params());
