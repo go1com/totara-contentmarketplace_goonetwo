@@ -280,15 +280,15 @@ class contentmarketplace_goonetwo_migration_test extends testcase {
         $this->assertNull(helper::get_core_goone_migration_warning());
 
         contentmarketplace::plugin('goone')->enable();
-        $this->assert_warning('warning:coregooneenabled', 'coregoonedisable');
+        $this->assert_warning('warning:coregooneenabled');
 
         $this->create_go1_module('goone', 111);
-        $this->assert_warning('warning:coregoonemigrateenabled', 'coregoonemigrateanddisable');
+        $this->assert_warning('warning:coregoonemigrateenabled');
 
         // The first check above set the completed status, which would skip the table check, so it is removed.
         contentmarketplace::plugin('goone')->disable();
         unset_config(migration::CONFIG_STATUS, 'contentmarketplace_goonetwo');
-        $this->assert_warning('warning:coregoonemigrate', 'coregoonemigrate');
+        $this->assert_warning('warning:coregoonemigrate');
     }
 
     /**
@@ -369,13 +369,12 @@ class contentmarketplace_goonetwo_migration_test extends testcase {
 
     /**
      * @param string $warning Lang string key of the warning
-     * @param string $link_text Lang string key of the link text
      */
-    private function assert_warning(string $warning, string $link_text): void {
+    private function assert_warning(string $warning): void {
         $html = helper::get_core_goone_migration_warning();
         $link = html_writer::link(
             new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'migration']),
-            get_string($link_text, 'contentmarketplace_goonetwo')
+            'Go to Migration tab'
         );
         $this->assertStringContainsString(get_string($warning, 'contentmarketplace_goonetwo', $link), $html);
     }

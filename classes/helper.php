@@ -95,20 +95,17 @@ class helper {
 
         if ($unmigrated && $core_enabled) {
             $warning = 'warning:coregoonemigrateenabled';
-            $link_text = 'coregoonemigrateanddisable';
         } elseif ($unmigrated) {
             $warning = 'warning:coregoonemigrate';
-            $link_text = 'coregoonemigrate';
         } elseif ($core_enabled) {
             $warning = 'warning:coregooneenabled';
-            $link_text = 'coregoonedisable';
         } else {
             return null;
         }
 
         $link = \html_writer::link(
             new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'migration']),
-            get_string($link_text, 'contentmarketplace_goonetwo')
+            get_string('migration_tab_link', 'contentmarketplace_goonetwo')
         );
         return $OUTPUT->notification(
             get_string($warning, 'contentmarketplace_goonetwo', $link),
