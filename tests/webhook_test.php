@@ -21,11 +21,16 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use contentmarketplace_goonetwo\mock_curl;
+use contentmarketplace_goonetwo\testing\generator;
 use contentmarketplace_goonetwo\webhook;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
 defined('MOODLE_INTERNAL') || die();
+
+global $CFG;
+require_once($CFG->dirroot . '/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/fixtures/mock_curl.php');
 
 /**
  * Test webhook signature verification.
@@ -228,5 +233,48 @@ class contentmarketplace_goonetwo_webhook_test extends \core_phpunit\testcase {
 
     public function test_is_synchronised_with_missing_fields(): void {
         self::assertFalse(webhook::is_synchronised(new \stdClass()));
+    }
+
+    public function test_deactivate_site_webhook_changes_only_this_site(): void {
+        set_config('oauth_client_id', 'client', 'contentmarketplace_goonetwo');
+        $api = generator::instance()->get_mock_api();
+        mock_curl::$requests = [];
+
+        // The webhook URL of the site in the GET /webhooks fixture.
+        self::assertSame(
+            'https://www.example.com/moodle/totara/contentmarketplace/contentmarketplaces/goonetwo/payload.php',
+            webhook::get_webhook_url()
+        );
+        self::assertTrue(webhook::deactivate_site_webhook($api));
+
+        $patches = array_values(array_filter(mock_curl::$requests, fn(array $request) => $request['method'] === 'PATCH'));
+        self::assertCount(1, $patches);
+        self::assertStringEndsWith('/webhooks/site-webhook', $patches[0]['url']);
+        self::assertSame(['status' => 'inactive'], json_decode($patches[0]['body'], true));
+    }
+
+    public function test_deactivate_site_webhook_without_oauth_config(): void {
+        $api = generator::instance()->get_mock_api();
+        mock_curl::$requests = [];
+
+        self::assertFalse(webhook::deactivate_site_webhook($api));
+        self::assertSame([], mock_curl::$requests);
+    }
+
+    public function test_deactivate_site_webhook_continues_on_error(): void {
+        global $CFG;
+
+        set_config('oauth_client_id', 'client', 'contentmarketplace_goonetwo');
+        $api = generator::instance()->get_mock_api();
+        // The site webhook is then other-site-webhook, which has no PATCH fixture, thus the request fails.
+        $CFG->wwwroot = 'https://staging.example.com';
+
+        self::assertFalse(webhook::deactivate_site_webhook($api));
+        $this->assertDebuggingCalled();
+    }
+
+    protected function tearDown(): void {
+        mock_curl::$requests = [];
+        parent::tearDown();
     }
 }

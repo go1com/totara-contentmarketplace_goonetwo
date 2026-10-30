@@ -129,15 +129,56 @@ class webhook {
      * @return \stdClass
      */
     public static function get_webhook_params(): \stdClass {
-        global $CFG;
-
         $params = new \stdClass();
         $params->name = "Totara LMS integration webhook";
-        $params->url = $CFG->wwwroot . '/totara/contentmarketplace/contentmarketplaces/goonetwo/payload.php';
+        $params->url = self::get_webhook_url();
         $params->secret_key = self::get_webhook_secret_key();
         $params->event_types = ["enrollment.complete"];
 
         return $params;
+    }
+
+    /**
+     * Return the URL of the webhook endpoint of this site.
+     *
+     * @return string
+     */
+    public static function get_webhook_url(): string {
+        global $CFG;
+
+        return $CFG->wwwroot . '/totara/contentmarketplace/contentmarketplaces/goonetwo/payload.php';
+    }
+
+    /**
+     * Deactivate the Go1 webhooks that send events to this site. Used when the plugin is uninstalled.
+     *
+     * The Go1 API cannot delete a webhook, but it can set its status to inactive.
+     * Webhooks of other sites in the same Go1 portal do not change. An error does not stop the caller.
+     *
+     * @param api|null $api API instance, created internally when not supplied
+     *
+     * @return bool True when at least one webhook was deactivated
+     */
+    public static function deactivate_site_webhook(?api $api = null): bool {
+        if (empty(get_config('contentmarketplace_goonetwo', 'oauth_client_id'))) {
+            return false;
+        }
+
+        try {
+            $api = $api ?? new api();
+            $data = $api->get_webhooks();
+            $deactivated = false;
+            foreach ($data->hits ?? [] as $webhook) {
+                if (isset($webhook->url, $webhook->id) && (string) $webhook->url === self::get_webhook_url()) {
+                    $api->update_webhook((string) $webhook->id, ['status' => 'inactive']);
+                    $deactivated = true;
+                }
+            }
+            return $deactivated;
+        } catch (\Throwable $e) {
+            debugging('Could not deactivate the Go1 webhook: ' . $e->getMessage(), DEBUG_DEVELOPER);
+            return false;
+        }
     }
 
 

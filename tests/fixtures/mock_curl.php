@@ -29,6 +29,9 @@ final class mock_curl {
 
     private static $mock_requests = null;
 
+    /** @var array Method, URL and body of each request, for tests that examine what was sent. Tests must reset it. */
+    public static array $requests = [];
+
     /** @var array Info for the most recent request. */
     private $info = [];
 
@@ -223,6 +226,13 @@ final class mock_curl {
 
                 self::url('POST', '/user-accounts/777/login')
                 => '/user-accounts/777/login/POST.json',
+
+                self::url('GET', '/webhooks')
+                => '/webhooks/GET.json',
+
+                // Only the webhook of this site can be changed. A request for another webhook has no response.
+                self::url('PATCH', '/webhooks/site-webhook')
+                => '/webhooks/site-webhook/PATCH.json',
             ];
         }
         return self::$mock_requests;
@@ -305,6 +315,11 @@ final class mock_curl {
         global $CFG;
 
         self::validate_oauth($url, $options);
+        self::$requests[] = [
+            'method' => self::get_method($options),
+            'url' => $url,
+            'body' => $options['CURLOPT_POSTFIELDS'] ?? null,
+        ];
 
         $basename = self::get_base_filename($url, $options);
         $path = "/totara/contentmarketplace/contentmarketplaces/goonetwo/tests/behat/fixtures$basename";

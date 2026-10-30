@@ -97,6 +97,17 @@ lo.read lo.write enrollment.read portal.read portal.write user.read user.write u
 
 If Go1 does not give a scope, the plugin shows an error. The error tells you to speak to Go1 support. After Go1 support adds the missing scope, click "Set up" again. This authorises the integration with all the scopes.
 
+## Uninstallation
+
+Go to **Site administration > Plugins > Plugins overview** and uninstall Go1 v2. Before core removes the plugin data, the uninstall script does these steps:
+
+- It sets the Go1 webhook of this site to inactive. The Go1 API cannot delete a webhook. To delete it, use the Go1 portal. If Go1 cannot be reached, the uninstall continues.
+- It disables the "Add course", "Explore marketplace" and "Add activity" workflows of the plugin.
+- It deletes the links between the SCORM activities and the plugin. The courses, the SCORM activities and the completions stay.
+- It deletes the queued migration tasks.
+
+To use the core Go1 plugin again, migrate the data back to the core plugin on the **Migration** tab before you uninstall.
+
 ## Licence
 
 GNU General Public License v3 or later. Refer to the file headers for the copyright notices.

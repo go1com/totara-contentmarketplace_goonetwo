@@ -63,6 +63,11 @@ Compatible Totara versions: Totara 20.0 and later.
   - The tab shows the status of the migration: pending, complete or failed. The setting `migration_pending` keeps the status `completed` after a migration to this plugin, and `reverted` after a migration back to the core plugin, until the next migration in the other direction.
   - With the status `completed` and a disabled core plugin, the tabs do not examine the tables for core data. When the tables have no core data, the status changes to `completed`.
   - If the core plugin is disabled, a restored activity from an old core Go1 backup belongs to this plugin.
+- **Uninstall script** (`db/uninstall.php`). Before core removes the tables, the config and the capabilities, the script:
+  - Sets the Go1 webhook of this site to inactive. The Go1 API cannot delete a webhook. Webhooks of other sites do not change. An error does not stop the uninstall.
+  - Disables the three workflows that the install enabled.
+  - Deletes the course module source rows of this plugin. The catalogue and the reports cannot load a marketplace plugin that is not installed. The courses and their SCORM activities stay.
+  - Deletes the queued migration tasks.
 
 ## Changed functionality
 
