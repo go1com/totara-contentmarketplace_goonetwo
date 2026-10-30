@@ -2,7 +2,7 @@
 
 `contentmarketplace_goonetwo` is the uplifted core plugin `contentmarketplace_goone` with a new name. The changes below are relative to the core plugin in Totara 20.0.0. The text uses the new names (`contentmarketplace_goonetwo`, `marketplace_goonetwo_*`, `contentmarketplace/goonetwo:curatecontent`). The plugin has no upgrade steps. Where the text mentions an upgrade step, a new install gets the same result.
 
-The technical name has no digits. Some core content marketplace pages clean the plugin name with `PARAM_ALPHA` or `PARAM_ALPHAEXT`, which remove digits. Thus the earlier name `goone2` became `goone`, the name of the core plugin. Release 2.0.0-rc.2 and earlier used the name `goone2`. There is no upgrade path from `goone2` to `goonetwo`.
+The technical name has no digits. Some core content marketplace pages clean the plugin name with `PARAM_ALPHA` or `PARAM_ALPHAEXT`, which remove digits. A name with a digit would then change into a different plugin name.
 
 # Version 2.0.0
 
