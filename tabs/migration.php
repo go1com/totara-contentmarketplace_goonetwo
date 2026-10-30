@@ -41,6 +41,11 @@ if ($pending) {
 
 $actions = migration::get_actions();
 
+if ($actions === null) {
+    echo html_writer::tag('p', get_string('migration_coregoonenotinstalled', 'contentmarketplace_goone2'));
+    return;
+}
+
 if ($actions['to'] === migration::CORE) {
     echo html_writer::tag('p', get_string('migration_reverse_info', 'contentmarketplace_goone2'));
 } else {

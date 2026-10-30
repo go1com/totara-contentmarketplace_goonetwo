@@ -38,11 +38,11 @@ require_sesskey();
 
 $return_url = new moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/config.php', ['tab' => 'migration']);
 
-if (get_config('contentmarketplace_goone2', migration::CONFIG_STATUS) === migration::STATUS_PENDING) {
+$actions = migration::get_actions();
+
+if ($actions === null || get_config('contentmarketplace_goone2', migration::CONFIG_STATUS) === migration::STATUS_PENDING) {
     redirect($return_url);
 }
-
-$actions = migration::get_actions();
 
 // Second confirmation step of the migration back to the core plugin. The Migration tab button shows the first step.
 if ($actions['to'] === migration::CORE && !optional_param('confirm', false, PARAM_BOOL)) {

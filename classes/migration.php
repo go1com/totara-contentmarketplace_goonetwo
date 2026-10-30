@@ -71,11 +71,24 @@ class migration {
     }
 
     /**
+     * Returns true when the learning object table of the core Go1 plugin exists.
+     *
+     * @return bool
+     */
+    public static function is_core_goone_installed(): bool {
+        return builder::get_db()->get_manager()->table_exists(self::get_learning_object_table(self::CORE));
+    }
+
+    /**
      * Returns true when some Go1 data belongs to the core Go1 plugin.
      *
      * @return bool
      */
     public static function has_unmigrated_core_data(): bool {
+        if (!self::is_core_goone_installed()) {
+            return false;
+        }
+
         $counts = self::get_unmigrated_counts(self::CORE, self::V2);
         return $counts['learning_objects'] > 0
             || $counts['course_module_sources'] > 0
@@ -171,11 +184,12 @@ class migration {
      *
      * When some data belongs to the core Go1 plugin, or the core Go1 plugin is enabled, the actions move the data
      * to this plugin and disable the core plugin as necessary. Otherwise the actions move the data back
-     * to the core Go1 plugin and disable this plugin.
+     * to the core Go1 plugin and disable this plugin, if the core plugin tables exist.
      *
-     * @return array Keys: from, to (plugin names), migrate (bool), disable (plugin name or null)
+     * @return array|null Keys: from, to (plugin names), migrate (bool), disable (plugin name or null).
+     *     Null when there is no action.
      */
-    public static function get_actions(): array {
+    public static function get_actions(): ?array {
         $unmigrated = self::has_unmigrated_core_data();
         $core_enabled = self::is_core_goone_enabled();
 
@@ -186,6 +200,10 @@ class migration {
                 'migrate' => $unmigrated,
                 'disable' => $core_enabled ? self::CORE : null,
             ];
+        }
+
+        if (!self::is_core_goone_installed()) {
+            return null;
         }
 
         return [
