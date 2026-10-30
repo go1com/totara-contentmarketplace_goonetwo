@@ -32,8 +32,6 @@ $string['addcourse'] = 'Add a new course';
 $string['addcoursefromlibrary'] = 'Add course from Go1';
 $string['addcoursego1'] = 'Add courses from the Go1 content marketplace';
 $string['addcoursego1_description'] = 'Create single or multi-activity courses based on what is available in the Go1 content marketplace.';
-$string['all_content'] = 'All content ({$a})';
-$string['annualcost'] = 'Annual subscription cost';
 $string['availability-filter:free'] = 'Free';
 $string['availability-filter:custom'] = 'Custom library';
 $string['availability-filter:subscribe'] = 'Included in subscription';
@@ -75,7 +73,6 @@ $string['content_synced_success_courses'] = 'Custom library synced successfully.
 $string['content_synced_success_nocourses'] = 'Custom library synced successfully. No courses created.';
 $string['continue'] = 'Continue';
 $string['course_category'] = 'Course category';
-$string['course_category_help'] = 'New courses will be created in the selected course category.';
 $string['course_category_notselected'] = 'Select category for new courses';
 $string['course_creation'] = 'Course creation';
 $string['course_creation_help'] = 'Include all content in a single course, or create a new course for each content item?';
@@ -95,7 +92,6 @@ $string['create_course_manual_help'] = 'When enabled, the "Add courses from the 
 $string['create_course_manual_invalid'] = 'Select whether manual course creation is enabled or disabled.';
 $string['create_courses'] = 'Create courses';
 $string['create_courses_help'] = 'Sync learning content from Go1 and create courses in the LMS from it.';
-$string['currentplan'] = 'Current Plan';
 $string['curate_content'] = 'Manage Go1 content library';
 $string['debug_requests'] = 'Debug requests';
 $string['debug_requests_help'] = 'Show technical details when the content sync fails.';
@@ -111,7 +107,6 @@ $string['error:sync_failed_general'] = 'Content sync failed. Please try again or
 $string['error:sync_in_progress'] = 'A Go1 content sync is already in progress. Try again later.';
 $string['error:sync_not_configured'] = 'Go1 content sync is not configured. On the Content sync tab, set "Create courses" to Yes.
     "Custom library" sync must also be enabled.';
-$string['error:unavailable_learning_object'] = 'Attempted to use unavailable learning object. Please return to the Go1 content marketplace.';
 $string['error:missing_scope_header'] = 'Almost there — one step needed before we can connect';
 $string['error:missing_scope'] = '<p>Your Go1 account was verified successfully, but the integration requires an additional
     permission (user.login scope) that hasn\'t been enabled on your Go1 client application yet.</p>
@@ -125,18 +120,12 @@ $string['error:missing_scope'] = '<p>Your Go1 account was verified successfully,
 $string['error_adding_activity_invalid_mode'] = 'Error adding activity: invalid mode';
 $string['explorego1marketplace'] = 'Go1 content marketplace';
 $string['explorego1marketplacedesc'] = 'Explore content from the Go1 marketplace';
-$string['filter:availability'] = 'Availability';
-$string['filter:language'] = 'Languages';
-$string['filter:provider'] = 'Providers';
-$string['filter:tags'] = 'Topics';
 $string['general'] = 'General';
 $string['general_settings'] = 'General settings';
 $string['general_settings_description'] = 'Settings that control how the Go1 content marketplace behaves across the site.';
 $string['goonetwo:curatecontent'] = 'Curate and sync Go1 content';
 $string['goonetwosettings'] = 'Go1 v2 settings';
 $string['langwithcode'] = '{$a->lang} ({$a->country})';
-$string['learners'] = 'Learners';
-$string['lo_header_duration'] = 'Duration';
 $string['lo_header_learningoutcomes'] = 'Learning outcomes';
 $string['lo_header_overview'] = 'Overview';
 $string['lo_header_skills_covered'] = 'Skills covered';
@@ -146,7 +135,6 @@ $string['lo_hr'] = '1 hr';
 $string['lo_hrmins'] = '1 hr {$a} mins';
 $string['lo_hrs'] = '{$a} hrs';
 $string['lo_hrsmins'] = '{$a->hrs} hrs {$a->mins} mins';
-$string['managesubscription'] = 'Manage subscription';
 $string['migration'] = 'Migration';
 $string['migration_button_disable'] = 'Disable core plugin';
 $string['migration_button_migrate'] = 'Migrate data';
@@ -169,22 +157,14 @@ $string['migration_reverse_confirm'] = 'This moves all Go1 activities to the cor
 $string['migration_reverse_confirm_final'] = 'Are you sure? After the migration, Go1 v2 is disabled and the core Go1 content marketplace is not enabled, so no Go1 content marketplace is active. To use Go1 v2 again, you must enable it and migrate the data again.';
 $string['migration_reverse_info'] = 'All Go1 data belongs to Go1 v2, and the core Go1 content marketplace is disabled. If you stop using Go1 v2 and go back to the core Go1 content marketplace, you can migrate the data to the core plugin. This also disables Go1 v2. It does not enable the core plugin. After the migration, set up and enable the core plugin in Manage content marketplaces.';
 $string['migration_tab_link'] = 'Go to Migration tab';
-$string['no_content'] = 'No content marketplace';
 $string['notapplicable'] = 'N/A';
-$string['numberactiveusers'] = 'Number of active users';
-$string['numberlicensedusers'] = 'Number of licensed users';
 $string['online'] = 'Online';
 $string['pay_per_seat'] = 'Pay per seat courses';
-$string['pay_per_seat:admin'] = 'Request sent to admin';
-$string['pay_per_seat:learner'] = 'Learner pays';
-$string['pay_per_seat_help'] = 'When a course is not included in your subscription, how should learners access the course?';
 $string['plugin_description_html'] = 'Compliance and professional development made easy. Access over 100K courses. <a href="https://www.go1.com/affiliate/totara" target="_blank">Find out more</a>';
 $string['pluginname'] = 'Go1 v2';
-$string['portalurl'] = 'Portal URL';
 $string['price:free'] = 'Free';
 $string['price:included'] = 'Included';
 $string['pricewithtax'] = '{$a->baseprice} (+{$a->tax}% tax)';
-$string['region'] = 'Region';
 $string['region:'] = 'Unknown';
 $string['region:AU'] = 'Australia';
 $string['region:EU'] = 'European Union';
@@ -192,7 +172,6 @@ $string['region:MY'] = 'Malaysia';
 $string['region:OTHER'] = 'Rest of the world';
 $string['region:UK'] = 'United Kingdom';
 $string['region:US'] = 'United States of America';
-$string['renewaldate'] = 'Renewal date';
 
 $string['retired_content'] = 'Retired content';
 $string['retired_content_removed_actions'] = 'Actions when Go1 content is removed';
@@ -216,7 +195,6 @@ $string['retired_content_location_synccatonly'] = 'Update courses in the sync co
 $string['retired_content_location_alltotara'] = 'Update courses in all course categories across the LMS';
 $string['retired_content_process'] = 'Process retired content';
 $string['retired_content_process_help'] = 'Global switch that defines whether or not Totara should process decommissioned learning objects.';
-$string['retired_content_retired_header'] = 'Decommissioned content';
 $string['retired_content_settings'] = 'Retired content settings';
 $string['retired_content_settings_description'] = 'When content (learning objects) is decommissioned in Go1,
     Totara can act on courses, that use the retired content, to let learners
@@ -242,9 +220,6 @@ $string['sort:price'] = 'Price (low to high)';
 $string['sort:price:desc'] = 'Price (high to low)';
 $string['sort:relevance'] = 'Ranking / most relevant';
 $string['sort:title'] = 'Alphabetical (A to Z)';
-$string['specific_collection'] = 'Specific collection';
-$string['subscribed_content'] = 'Subscribed content ({$a})';
-$string['subscription_details'] = 'Subscription details';
 $string['synccontent'] = 'Sync custom library';
 $string['syncing'] = 'Syncing...';
 $string['unknownlanguage'] = 'Unknown';
@@ -273,12 +248,9 @@ $string['webhook_desc'] = 'Webhook is a way for Totara to receive and act upon e
 // Workflow
 $string['workflow:description'] = 'Create an activity based on what is available in the GO1 content marketplace';
 $string['workflow:name'] = 'Add an activity from the GO1 content marketplace';
-$string['workflow:type'] = 'Add a new content marketplace activity';
 
 // Deprecated since Totara 15
 
-$string['warningdisablemarketplace:yes'] = 'Disable Go1';
 
 // Deprecated since Totara 20
 
-$string['account'] = 'Account';
