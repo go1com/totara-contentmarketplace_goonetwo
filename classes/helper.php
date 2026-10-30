@@ -82,25 +82,36 @@ class helper {
     }
 
     /**
-     * Returns a warning notification when the core Go1 content marketplace (contentmarketplace_goone) is enabled.
-     * The notification has a link that disables the core plugin.
+     * Returns a warning notification when some Go1 data belongs to the core Go1 content marketplace (contentmarketplace_goone),
+     * or when the core plugin is enabled. The notification has a link to the Migration tab.
      *
-     * @return string|null The notification HTML, or null when the core plugin is not installed or is disabled
+     * @return string|null The notification HTML, or null when all data is migrated and the core plugin is disabled
      */
-    public static function get_core_goone_enabled_warning(): ?string {
+    public static function get_core_goone_migration_warning(): ?string {
         global $OUTPUT;
 
-        $core_goone = \totara_contentmarketplace\plugininfo\contentmarketplace::plugin('goone', false);
-        if ($core_goone === null || !$core_goone->is_enabled()) {
+        $unmigrated = migration::has_unmigrated_core_data();
+        $core_enabled = migration::is_core_goone_enabled();
+
+        if ($unmigrated && $core_enabled) {
+            $warning = 'warning:coregoonemigrateenabled';
+            $link_text = 'coregoonemigrateanddisable';
+        } elseif ($unmigrated) {
+            $warning = 'warning:coregoonemigrate';
+            $link_text = 'coregoonemigrate';
+        } elseif ($core_enabled) {
+            $warning = 'warning:coregooneenabled';
+            $link_text = 'coregoonedisable';
+        } else {
             return null;
         }
 
         $link = \html_writer::link(
-            new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/disable_core_goone.php', ['sesskey' => sesskey()]),
-            get_string('coregoonedisable', 'contentmarketplace_goone2')
+            new \moodle_url('/totara/contentmarketplace/contentmarketplaces/goone2/config.php', ['tab' => 'migration']),
+            get_string($link_text, 'contentmarketplace_goone2')
         );
         return $OUTPUT->notification(
-            get_string('warning:coregooneenabled', 'contentmarketplace_goone2', $link),
+            get_string($warning, 'contentmarketplace_goone2', $link),
             \core\output\notification::NOTIFY_WARNING
         );
     }

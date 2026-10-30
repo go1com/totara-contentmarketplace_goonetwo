@@ -25,6 +25,15 @@
 require_once(dirname(dirname(dirname(dirname(dirname(__FILE__))))) . '/config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+// The admin tree has no settings page for a disabled marketplace, e.g. after a migration back to the core Go1 plugin.
+if (!\totara_contentmarketplace\plugininfo\contentmarketplace::plugin('goone2')->is_enabled()) {
+    require_login();
+    require_capability('totara/contentmarketplace:config', context_system::instance());
+
+    [$status_message, $status_type] = \contentmarketplace_goone2\migration::pop_status_message() ?? [null, null];
+    redirect(new moodle_url('/totara/contentmarketplace/marketplaces.php'), $status_message, null, $status_type);
+}
+
 // admin_externalpage_setup('contentmarketplace_goone2_page');
 \core\setting\page\externalpage::setup(null, 'contentmarketplace_goone2_page');
 
@@ -40,7 +49,8 @@ $pages = array(
     'content_sync',
     'retired_content',
     'content_access',
-    'webhook'
+    'webhook',
+    'migration'
 );
 
 foreach ($pages as $page) {

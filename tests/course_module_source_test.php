@@ -28,6 +28,7 @@ use core_container\container;
 use core_container\factory;
 use core_phpunit\testcase;
 use PHPUnit\Framework\Attributes\Group;
+use totara_contentmarketplace\plugininfo\contentmarketplace;
 use totara_contentmarketplace\entity\course_module_source;
 
 #[Group('totara_contentmarketplace')]
@@ -81,14 +82,84 @@ class contentmarketplace_goone2_course_module_source_test extends testcase {
     }
 
     /**
+     * Make sure that a restored core Go1 scorm activity is linked to goone2 when the core Go1 plugin is disabled.
+     */
+    public function test_restore_core_goone_activity_when_core_disabled(): void {
+        self::setAdminUser();
+        contentmarketplace::plugin('goone2')->enable();
+
+        $go1_module = $this->create_goone_course_module('core go1 scorm', 12345678, 'goone');
+        $go1_course_restored = $this->restore($this->backup($go1_module->course));
+
+        $this->assert_restored_module_belongs_to($go1_course_restored->id, 'goone2', 12345678);
+    }
+
+    /**
+     * Make sure that a restored core Go1 scorm activity stays with the core Go1 plugin when the core plugin is enabled.
+     */
+    public function test_restore_core_goone_activity_when_core_enabled(): void {
+        self::setAdminUser();
+        contentmarketplace::plugin('goone')->enable();
+        contentmarketplace::plugin('goone2')->enable();
+
+        $go1_module = $this->create_goone_course_module('core go1 scorm', 12345678, 'goone');
+        $go1_course_restored = $this->restore($this->backup($go1_module->course));
+
+        $this->assert_restored_module_belongs_to($go1_course_restored->id, 'goone', 12345678);
+        $this->assertSame(0, builder::table('marketplace_goone2_learning_object')->count());
+    }
+
+    /**
+     * Make sure that a restored core Go1 scorm activity stays with the core Go1 plugin when both plugins are disabled,
+     * for example after a migration back to the core plugin.
+     */
+    public function test_restore_core_goone_activity_when_both_disabled(): void {
+        self::setAdminUser();
+
+        $go1_module = $this->create_goone_course_module('core go1 scorm', 12345678, 'goone');
+        $go1_course_restored = $this->restore($this->backup($go1_module->course));
+
+        $this->assert_restored_module_belongs_to($go1_course_restored->id, 'goone', 12345678);
+        $this->assertSame(0, builder::table('marketplace_goone2_learning_object')->count());
+    }
+
+    /**
+     * @param int $course_id Restored course
+     * @param string $plugin goone or goone2
+     * @param int $go1_id
+     */
+    private function assert_restored_module_belongs_to(int $course_id, string $plugin, int $go1_id): void {
+        $cm = builder::table('course_modules')->where('course', $course_id)->one(true);
+
+        $sources = course_module_source::repository()->where('cm_id', $cm->id)->get();
+        $this->assertCount(1, $sources);
+        /** @var course_module_source $source */
+        $source = $sources->first();
+        $this->assertEquals("contentmarketplace_{$plugin}", $source->marketplace_component);
+        $this->assertEquals(
+            $go1_id,
+            builder::table("marketplace_{$plugin}_learning_object")->where('id', $source->learning_object_id)->value('external_id')
+        );
+
+        $package_source = builder::table('files')
+            ->where('contextid', context_module::instance($cm->id)->id)
+            ->where('component', 'mod_scorm')
+            ->where('filearea', 'package')
+            ->where('filename', '<>', '.')
+            ->value('source');
+        $this->assertSame("content-marketplace://{$plugin}/{$go1_id}", $package_source);
+    }
+
+    /**
      * Create a Go1 course and corresponding scorm module with zip file.
      * Note that this deliberately does not create a course_module_source record.
      *
      * @param string $course_name
      * @param int $go1_id
+     * @param string $plugin Plugin in the package file source, goone or goone2
      * @return object Course module record
      */
-    private function create_goone_course_module(string $course_name, int $go1_id): object {
+    private function create_goone_course_module(string $course_name, int $go1_id, string $plugin = 'goone2'): object {
         global $CFG, $USER;
 
         $course = self::getDataGenerator()->create_course(['shortname' => $course_name]);
@@ -101,7 +172,7 @@ class contentmarketplace_goone2_course_module_source_test extends testcase {
             'filepath' => '/',
             'filename' => $course_name . '.zip',
             'itemid' => $file_itemid,
-            'source' => "content-marketplace://goone2/$go1_id",
+            'source' => "content-marketplace://$plugin/$go1_id",
         ], $CFG->dirroot . '/mod/scorm/tests/packages/singlescobasic.zip');
 
         $module = self::getDataGenerator()->create_module('scorm', [

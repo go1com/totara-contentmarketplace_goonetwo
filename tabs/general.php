@@ -47,9 +47,9 @@ if ($formdata) {
     \core\notification::success(get_string('settings_saved', 'contentmarketplace_goone2'));
 }
 
-$core_goone_enabled_warning = helper::get_core_goone_enabled_warning();
-if ($core_goone_enabled_warning !== null) {
-    echo $core_goone_enabled_warning;
+$core_goone_migration_warning = helper::get_core_goone_migration_warning();
+if ($core_goone_migration_warning !== null) {
+    echo $core_goone_migration_warning;
 }
 
 $allow_accounts_same_email_warning = helper::get_allow_accounts_same_email_warning();

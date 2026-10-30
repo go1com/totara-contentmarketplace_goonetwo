@@ -30,6 +30,7 @@ Main parts:
 | `classes/sync_action/sync_learning_objects.php` | Content sync. Gets learning objects from the selected collections and makes courses. |
 | `classes/helper.php` | Course creation, completion defaults and retired content process. |
 | `classes/webhook.php`, `payload.php` | Webhook subscription. Endpoint that receives `enrollment.complete` events. |
+| `classes/migration.php`, `classes/task/migrate_task.php`, `migrate.php` | Migration of Go1 data between the core plugin and this plugin. |
 | `classes/embed.php`, `curate.php` | Go1 Content Hub in Totara, for content curation. |
 | `classes/workflow/`, `coursecreate.php`, `activitycreate.php` | "Add course" and "add activity" workflows. |
 | `classes/controllers/`, `tabs/`, `settings.php`, `setup.php` | Admin settings page with tabs, and setup wizard. |
@@ -48,7 +49,8 @@ Main parts:
 - **Retired content process.** Go1 can retire or remove a learning object. The plugin can then do these actions on the related courses: add a banner, add a notice, move the course to a category, or hide the course.
 - **Completion webhook.** Go1 sends `enrollment.complete` notifications to the plugin. The plugin examines each notification. Then it records the completion of the related SCORM activity in Totara.
 - **"Add course" and "add activity" workflows.** You can make a course from a Go1 learning object manually. You can also add a learning object as an activity to a course.
-- **Settings tabs.** The settings page has these tabs: General, Content sync, Retired content, Content access and Webhook.
+- **Settings tabs.** The settings page has these tabs: General, Content sync, Retired content, Content access, Webhook and Migration.
+- **Migration from the core plugin.** The Migration tab moves the Go1 activities of the core plugin to this plugin, and disables the core plugin. It can also move the data back to the core plugin.
 
 For the full list of changes from the core plugin, refer to [CHANGELOG.md](CHANGELOG.md).
 
@@ -69,7 +71,7 @@ For the full list of changes from the core plugin, refer to [CHANGELOG.md](CHANG
 
 3. Purge the caches.
 
-The plugin does not upgrade from the core plugin `contentmarketplace_goone`. The install does not copy settings or data from the core plugin.
+The plugin does not upgrade from the core plugin `contentmarketplace_goone`. The install does not copy settings or data from the core plugin. To move the Go1 activities of the core plugin to this plugin, use the **Migration** tab after the configuration. The migration does not copy the settings.
 
 ## Configuration
 
@@ -81,6 +83,7 @@ The plugin does not upgrade from the core plugin `contentmarketplace_goone`. The
    - The shortname strategy.
 3. On the **Webhook** tab, create the webhook. Go1 then sends completions to Totara.
 4. On the **Retired content** tab, you can set the actions for courses that use retired or removed Go1 content. This step is optional.
+5. If the site has courses from the core plugin, go to the **Migration** tab. Click the button to migrate the data and disable the core plugin. The next cron run does the migration.
 
 To curate content, a user must have the `contentmarketplace/goone2:curatecontent` capability. By default, the Manager archetype has this capability.
 

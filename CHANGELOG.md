@@ -53,10 +53,17 @@ Compatible Totara versions: Totara 20.0 and later.
   - If manual creation is disabled, the "Add courses from Go1" workflow opens the curation page.
   - The default is disabled for new sites and upgraded sites.
   - Manual creation uses the same completion defaults as the sync.
+- **Migration from the core plugin.**
+  - The General tab shows a warning if some Go1 data belongs to the core plugin, or if the core plugin is enabled. The warning has a link to the new Migration tab.
+  - The Migration tab shows the data that is not migrated. A button starts the migration. An ad-hoc task (`migrate_task`) moves the learning objects, the course module source rows and the SCORM package file sources to this plugin. Then it disables the core plugin.
+  - When all data belongs to this plugin, the button moves the data back to the core plugin and disables this plugin. It does not enable the core plugin. This action has two confirmation steps: a dialog and a confirmation page.
+  - When this plugin is disabled, its settings page opens Manage content marketplaces and shows the migration status there.
+  - The tab shows the status of the migration: pending, complete or failed.
+  - If the core plugin is disabled, a restored activity from an old core Go1 backup belongs to this plugin.
 
 ## Changed functionality
 
-- **Settings page.** It is now an admin page with these tabs: General, Content sync, Retired content, Content access and Webhook. The General tab shows the Client ID.
+- **Settings page.** It is now an admin page with these tabs: General, Content sync, Retired content, Content access, Webhook and Migration. The General tab shows the Client ID.
 - **Setup wizard.**
   - The account step is removed.
   - Content access is a multi-select list of collections. The default is "custom".
