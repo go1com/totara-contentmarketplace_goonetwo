@@ -433,11 +433,11 @@ class webhook {
         $log = new \stdClass();
         $log->message = $error . "\n" . $request;
         $log->timecreated = time();
-        $db->insert_record('marketplace_goonetwo_webhook_logs', $log);
+        $db->insert_record('marketplace_goonetwo_webhook_log', $log);
 
         // Prune old logs.
         $time = time() - 30 * 86400;
-        $db->execute("DELETE FROM {marketplace_goonetwo_webhook_logs} WHERE timecreated < :time", ['time' => $time]);
+        $db->execute("DELETE FROM {marketplace_goonetwo_webhook_log} WHERE timecreated < :time", ['time' => $time]);
     }
 
 }

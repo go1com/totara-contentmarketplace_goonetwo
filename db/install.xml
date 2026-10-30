@@ -33,7 +33,7 @@
       </KEYS>
     </TABLE>
 
-    <TABLE NAME="marketplace_goonetwo_webhook_logs" COMMENT="Webhook Logs">
+    <TABLE NAME="marketplace_goonetwo_webhook_log" COMMENT="Webhook Logs">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="message" TYPE="text" NOTNULL="true" SEQUENCE="false"/>

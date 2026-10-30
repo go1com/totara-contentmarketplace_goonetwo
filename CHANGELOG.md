@@ -101,7 +101,7 @@ Compatible Totara versions: Totara 20.0 and later.
 
 - New tables:
   - `marketplace_goonetwo_user_map`: the Totara user and the related Go1 user. One row for each Totara user.
-  - `marketplace_goonetwo_webhook_logs`.
+  - `marketplace_goonetwo_webhook_log`.
 - `marketplace_goonetwo_learning_object`: new columns `retired_time`, `retired_actioned`, `removed_time` and `removed_actioned`.
 
 ## New config keys

@@ -118,7 +118,7 @@ class contentmarketplace_goonetwo_webhook_test extends \core_phpunit\testcase {
         webhook::process_payload('this is not json');
         webhook::process_payload('{"something": "without an event type"}');
 
-        $logs = $DB->get_records('marketplace_goonetwo_webhook_logs');
+        $logs = $DB->get_records('marketplace_goonetwo_webhook_log');
         self::assertCount(2, $logs);
         foreach ($logs as $log) {
             self::assertStringContainsString('Malformed webhook payload.', $log->message);
@@ -130,7 +130,7 @@ class contentmarketplace_goonetwo_webhook_test extends \core_phpunit\testcase {
 
         webhook::process_payload('{"event_type": "user.updated"}');
 
-        $log = $DB->get_record('marketplace_goonetwo_webhook_logs', []);
+        $log = $DB->get_record('marketplace_goonetwo_webhook_log', []);
         self::assertNotEmpty($log);
         self::assertStringContainsString('Unhandled webhook event type: user.updated', $log->message);
     }
