@@ -57,7 +57,7 @@ Compatible Totara versions: Totara 20.0 and later.
   - Manual creation uses the same completion defaults as the sync.
 - **Migration from the core plugin.**
   - The General tab shows a warning if some Go1 data belongs to the core plugin, or if the core plugin is enabled. The warning has a link to the new Migration tab.
-  - The Migration tab shows the data that is not migrated. A button starts the migration. An ad-hoc task (`migrate_task`) moves the learning objects, the course module source rows and the SCORM package file sources to this plugin. Then it disables the core plugin.
+  - The Migration tab shows the data that is not migrated. A button starts the migration. An ad-hoc task (`migrate_task`) moves the learning objects, the course module source rows and the SCORM package file sources to this plugin. Then it disables the core plugin. If there is no data to migrate, the button disables the core plugin immediately, with no task.
   - When all data belongs to this plugin, the button moves the data back to the core plugin and disables this plugin. It does not enable the core plugin. This action has two confirmation steps: a dialog and a confirmation page.
   - When this plugin is disabled, its settings page opens Manage content marketplaces and shows the migration status there.
   - The tab shows the status of the migration: pending, complete or failed.

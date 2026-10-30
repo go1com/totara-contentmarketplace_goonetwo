@@ -22,9 +22,11 @@
  */
 
 // Queues the Go1 migration task and returns to the Migration settings tab.
+// When there is no data to migrate, it disables the core Go1 plugin immediately, with no task.
 
 use contentmarketplace_goonetwo\migration;
 use contentmarketplace_goonetwo\task\migrate_task;
+use totara_contentmarketplace\plugininfo\contentmarketplace;
 
 require_once(dirname(dirname(dirname(dirname(dirname(__FILE__))))) . '/config.php');
 
@@ -42,6 +44,12 @@ $actions = migration::get_actions();
 
 if ($actions === null || get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS) === migration::STATUS_PENDING) {
     redirect($return_url);
+}
+
+// No data to migrate: only the core plugin must be disabled, which needs no ad-hoc task.
+if (!$actions['migrate']) {
+    contentmarketplace::plugin($actions['disable'])->disable();
+    redirect($return_url, get_string('migration_coregoonedisabled', 'contentmarketplace_goonetwo'), null, \core\output\notification::NOTIFY_SUCCESS);
 }
 
 // Second confirmation step of the migration back to the core plugin. The Migration tab button shows the first step.

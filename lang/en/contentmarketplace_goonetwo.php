@@ -156,6 +156,7 @@ $string['migration_button_migrate'] = 'Migrate data';
 $string['migration_button_migrate_disable'] = 'Migrate data and disable core plugin';
 $string['migration_button_reverse'] = 'Migrate to core Go1 and disable Go1 v2';
 $string['migration_completed'] = 'The migration is complete.';
+$string['migration_coregoonedisabled'] = 'The core Go1 content marketplace is disabled.';
 $string['migration_coregooneenabled'] = 'The core Go1 content marketplace is enabled. On a production site, use only one Go1 plugin.';
 $string['migration_coregoonenotinstalled'] = 'All Go1 data belongs to Go1 v2. The core Go1 content marketplace is not installed, thus you cannot migrate the data to it.';
 $string['migration_failed'] = 'The migration failed. Refer to the cron log for more information.';
