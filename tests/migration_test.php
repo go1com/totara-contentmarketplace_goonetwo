@@ -97,7 +97,32 @@ class contentmarketplace_goonetwo_migration_test extends testcase {
             ['learning_objects' => 0, 'course_module_sources' => 1, 'courses' => 1, 'files' => 1, 'orphan_files' => 0],
             migration::get_unmigrated_counts('goone', 'goonetwo')
         );
+        // The task sets this status after a migration back to the core plugin.
+        set_config(migration::CONFIG_STATUS, migration::STATUS_REVERTED, 'contentmarketplace_goonetwo');
         $this->assertTrue(migration::has_unmigrated_core_data());
+    }
+
+    public function test_completed_status_skips_the_table_check(): void {
+        // No core data: the check sets the completed status.
+        $this->assertFalse(migration::has_unmigrated_core_data());
+        $this->assertSame(migration::STATUS_COMPLETED, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
+
+        // With the completed status and a disabled core plugin, the tables are not examined.
+        $this->create_go1_module('goone', 111);
+        $this->assertFalse(migration::has_unmigrated_core_data());
+
+        // With an enabled core plugin, the tables are examined.
+        contentmarketplace::plugin('goone')->enable();
+        $this->assertTrue(migration::has_unmigrated_core_data());
+        $this->assertSame(migration::STATUS_COMPLETED, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
+    }
+
+    public function test_check_keeps_pending_and_reverted_status(): void {
+        foreach ([migration::STATUS_PENDING, migration::STATUS_REVERTED] as $status) {
+            set_config(migration::CONFIG_STATUS, $status, 'contentmarketplace_goonetwo');
+            $this->assertFalse(migration::has_unmigrated_core_data());
+            $this->assertSame($status, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
+        }
     }
 
     public function test_second_migration_changes_nothing(): void {
@@ -138,8 +163,10 @@ class contentmarketplace_goonetwo_migration_test extends testcase {
         $this->assertSame(['from' => 'goone', 'to' => 'goonetwo', 'migrate' => true, 'disable' => 'goone'], $actions);
         $this->assertSame('migration_button_migrate_disable', migration::get_button_string_key($actions));
 
-        // Unmigrated data and the core plugin is disabled.
+        // Unmigrated data and the core plugin is disabled. The first check above set the completed status,
+        // which would skip the table check, so it is removed.
         contentmarketplace::plugin('goone')->disable();
+        unset_config(migration::CONFIG_STATUS, 'contentmarketplace_goonetwo');
         $actions = migration::get_actions();
         $this->assertSame(['from' => 'goone', 'to' => 'goonetwo', 'migrate' => true, 'disable' => null], $actions);
         $this->assertSame('migration_button_migrate', migration::get_button_string_key($actions));
@@ -166,7 +193,8 @@ class contentmarketplace_goonetwo_migration_test extends testcase {
         $this->assert_module_belongs_to($cm, 'goone', 444);
         $this->assertFalse(contentmarketplace::plugin('goonetwo')->is_enabled());
         $this->assertFalse(migration::is_core_goone_enabled());
-        $this->assertSame(migration::STATUS_COMPLETED, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
+        $this->assertSame(migration::STATUS_REVERTED, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
+        $this->assertSame('migration_completed', get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS_LANG));
     }
 
     public function test_task_failure(): void {
@@ -224,7 +252,18 @@ class contentmarketplace_goonetwo_migration_test extends testcase {
             migration::pop_status_message()
         );
         $this->assertNull(migration::pop_status_message());
+        // The message is removed, the completed status stays.
         $this->assertFalse(get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS_LANG));
+        $this->assertSame(migration::STATUS_COMPLETED, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
+
+        set_config(migration::CONFIG_STATUS, migration::STATUS_REVERTED, 'contentmarketplace_goonetwo');
+        set_config(migration::CONFIG_STATUS_LANG, 'migration_completed', 'contentmarketplace_goonetwo');
+        $this->assertSame(
+            [get_string('migration_completed', 'contentmarketplace_goonetwo'), \core\output\notification::NOTIFY_SUCCESS],
+            migration::pop_status_message()
+        );
+        $this->assertNull(migration::pop_status_message());
+        $this->assertSame(migration::STATUS_REVERTED, get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
 
         set_config(migration::CONFIG_STATUS, migration::STATUS_FAILED, 'contentmarketplace_goonetwo');
         set_config(migration::CONFIG_STATUS_LANG, 'migration_failed', 'contentmarketplace_goonetwo');
@@ -233,6 +272,8 @@ class contentmarketplace_goonetwo_migration_test extends testcase {
             migration::pop_status_message()
         );
         $this->assertNull(migration::pop_status_message());
+        // The failed status is removed with its message.
+        $this->assertFalse(get_config('contentmarketplace_goonetwo', migration::CONFIG_STATUS));
     }
 
     public function test_general_tab_warning(): void {
@@ -244,7 +285,9 @@ class contentmarketplace_goonetwo_migration_test extends testcase {
         $this->create_go1_module('goone', 111);
         $this->assert_warning('warning:coregoonemigrateenabled', 'coregoonemigrateanddisable');
 
+        // The first check above set the completed status, which would skip the table check, so it is removed.
         contentmarketplace::plugin('goone')->disable();
+        unset_config(migration::CONFIG_STATUS, 'contentmarketplace_goonetwo');
         $this->assert_warning('warning:coregoonemigrate', 'coregoonemigrate');
     }
 

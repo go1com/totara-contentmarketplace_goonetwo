@@ -60,7 +60,8 @@ Compatible Totara versions: Totara 20.0 and later.
   - The Migration tab shows the data that is not migrated. A button starts the migration. An ad-hoc task (`migrate_task`) moves the learning objects, the course module source rows and the SCORM package file sources to this plugin. Then it disables the core plugin. If there is no data to migrate, the button disables the core plugin immediately, with no task.
   - When all data belongs to this plugin, the button moves the data back to the core plugin and disables this plugin. It does not enable the core plugin. This action has two confirmation steps: a dialog and a confirmation page.
   - When this plugin is disabled, its settings page opens Manage content marketplaces and shows the migration status there.
-  - The tab shows the status of the migration: pending, complete or failed.
+  - The tab shows the status of the migration: pending, complete or failed. The setting `migration_pending` keeps the status `completed` after a migration to this plugin, and `reverted` after a migration back to the core plugin, until the next migration in the other direction.
+  - With the status `completed` and a disabled core plugin, the tabs do not examine the tables for core data. When the tables have no core data, the status changes to `completed`.
   - If the core plugin is disabled, a restored activity from an old core Go1 backup belongs to this plugin.
 
 ## Changed functionality

@@ -52,7 +52,7 @@ class migrate_task extends adhoc_task {
                 contentmarketplace::plugin($actions['disable'])->disable();
             }
 
-            $status = migration::STATUS_COMPLETED;
+            $status = ($actions['to'] ?? '') === migration::CORE ? migration::STATUS_REVERTED : migration::STATUS_COMPLETED;
             $status_lang = 'migration_completed';
         } catch (\Throwable $e) {
             mtrace('Go1 migration failed: ' . $e->getMessage());

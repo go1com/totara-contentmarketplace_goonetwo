@@ -56,8 +56,16 @@ class migration {
     /** Config setting with the lang string key of the migration status message. */
     const CONFIG_STATUS_LANG = 'migration_pending_lang';
 
+    /** A migration task is queued. */
     const STATUS_PENDING = 'pending';
+
+    /** All Go1 data belongs to this plugin. The status stays until the next migration back to the core plugin. */
     const STATUS_COMPLETED = 'completed';
+
+    /** The data was migrated back to the core plugin. The status stays until the next migration to this plugin. */
+    const STATUS_REVERTED = 'reverted';
+
+    /** The last migration task failed. The status is cleared when its message shows. */
     const STATUS_FAILED = 'failed';
 
     /**
@@ -82,18 +90,31 @@ class migration {
     /**
      * Returns true when some Go1 data belongs to the core Go1 plugin.
      *
+     * With the completed status, the tables are not examined, because a disabled core plugin cannot make new data.
+     * When the tables are examined and have no core data, the status changes to completed, unless a migration
+     * is pending or the data was migrated back to the core plugin.
+     *
      * @return bool
      */
     public static function has_unmigrated_core_data(): bool {
-        if (!self::is_core_goone_installed()) {
+        $status = get_config('contentmarketplace_goonetwo', self::CONFIG_STATUS);
+        if ($status === self::STATUS_COMPLETED && !self::is_core_goone_enabled()) {
             return false;
         }
 
-        $counts = self::get_unmigrated_counts(self::CORE, self::V2);
-        return $counts['learning_objects'] > 0
-            || $counts['course_module_sources'] > 0
-            || $counts['files'] > 0
-            || $counts['orphan_files'] > 0;
+        $unmigrated = false;
+        if (self::is_core_goone_installed()) {
+            $counts = self::get_unmigrated_counts(self::CORE, self::V2);
+            $unmigrated = $counts['learning_objects'] > 0
+                || $counts['course_module_sources'] > 0
+                || $counts['files'] > 0
+                || $counts['orphan_files'] > 0;
+        }
+
+        if (!$unmigrated && !in_array($status, [self::STATUS_PENDING, self::STATUS_REVERTED, self::STATUS_COMPLETED], true)) {
+            set_config(self::CONFIG_STATUS, self::STATUS_COMPLETED, 'contentmarketplace_goonetwo');
+        }
+        return $unmigrated;
     }
 
     /**
@@ -154,23 +175,28 @@ class migration {
     }
 
     /**
-     * Returns the migration status message. A completed or failed status is cleared, so that its message shows one time only.
+     * Returns the migration status message.
      *
-     * @return array|null [message, notification type], or null when there is no status
+     * The message of a pending migration stays. Any other message is cleared, so that it shows one time only.
+     * A failed status is cleared with its message. A completed or reverted status stays.
+     *
+     * @return array|null [message, notification type], or null when there is no message
      */
     public static function pop_status_message(): ?array {
         $status = get_config('contentmarketplace_goonetwo', self::CONFIG_STATUS);
-        if (!in_array($status, [self::STATUS_PENDING, self::STATUS_COMPLETED, self::STATUS_FAILED], true)) {
+        $status_lang = get_config('contentmarketplace_goonetwo', self::CONFIG_STATUS_LANG);
+        if ($status_lang === false) {
             return null;
         }
 
-        $status_lang = get_config('contentmarketplace_goonetwo', self::CONFIG_STATUS_LANG);
         if ($status !== self::STATUS_PENDING) {
-            unset_config(self::CONFIG_STATUS, 'contentmarketplace_goonetwo');
             unset_config(self::CONFIG_STATUS_LANG, 'contentmarketplace_goonetwo');
         }
+        if ($status === self::STATUS_FAILED) {
+            unset_config(self::CONFIG_STATUS, 'contentmarketplace_goonetwo');
+        }
 
-        if ($status_lang === false || !get_string_manager()->string_exists($status_lang, 'contentmarketplace_goonetwo')) {
+        if (!get_string_manager()->string_exists($status_lang, 'contentmarketplace_goonetwo')) {
             return null;
         }
         return [
