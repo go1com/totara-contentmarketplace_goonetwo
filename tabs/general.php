@@ -41,8 +41,8 @@ $form = new general_settings_form([
 $formdata = $form->get_data();
 
 if ($formdata) {
-    $config->set('create_course_manual', (int) $formdata->create_course_manual);
-    $config->set('debug_requests', (int) $formdata->debug_requests);
+    $config->set_and_log('create_course_manual', (int) $formdata->create_course_manual);
+    $config->set_and_log('debug_requests', (int) $formdata->debug_requests);
 
     redirect(
         new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'general']),

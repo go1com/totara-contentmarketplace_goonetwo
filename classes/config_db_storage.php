@@ -44,6 +44,25 @@ final class config_db_storage extends config_storage {
     }
 
     /**
+     * Set a value that an admin changed, and log the change in config_log, the same as an admin setting.
+     * Nothing is written when the value does not change.
+     *
+     * @param string $name
+     * @param mixed $value
+     */
+    public function set_and_log(string $name, $value): void {
+        $oldvalue = get_config('contentmarketplace_goonetwo', $name);
+        $oldvalue = ($oldvalue === false) ? null : $oldvalue;
+        $value = is_null($value) ? null : (string) $value;
+        if ($oldvalue === $value) {
+            return;
+        }
+
+        $this->set($name, $value);
+        add_to_config_log($name, $oldvalue, $value, 'contentmarketplace_goonetwo');
+    }
+
+    /**
      * @param config_session_storage $config
      */
     public function copy($config) {

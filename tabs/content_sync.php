@@ -52,22 +52,22 @@ $data = $form->get_data();
 
 if ($data) {
     $create_courses = isset($data->create_courses) ? (int)$data->create_courses : '';
-    $config->set('create_courses', $create_courses);
+    $config->set_and_log('create_courses', $create_courses);
 
     $course_category = isset($data->course_category) ? (int)$data->course_category : '';
-    $config->set('course_category', $course_category);
+    $config->set_and_log('course_category', $course_category);
 
     $course_type = isset($data->course_type) ? (string)$data->course_type : '';
-    $config->set('course_type', $course_type);
+    $config->set_and_log('course_type', $course_type);
 
     $course_shortname = isset($data->course_shortname) ? (string)$data->course_shortname : '';
-    $config->set('course_shortname', $course_shortname);
+    $config->set_and_log('course_shortname', $course_shortname);
 
     $sync_collections = !empty($data->sync_collections) ? implode(',', $data->sync_collections) : '';
-    $config->set('sync_collections', $sync_collections);
+    $config->set_and_log('sync_collections', $sync_collections);
 
     $content_regions = !empty($data->content_regions) ? implode(',', $data->content_regions) : '';
-    $config->set('content_regions', $content_regions);
+    $config->set_and_log('content_regions', $content_regions);
 
     redirect(
         new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'content_sync']),

@@ -43,7 +43,7 @@ $form = new content_access_settings_form([
 $data = $form->get_data();
 if ($data) {
     $content_settings_creators = (!empty($data->content_settings_creators)) ? implode(',', $data->content_settings_creators) : '';
-    $config->set('content_settings_creators', $content_settings_creators);
+    $config->set_and_log('content_settings_creators', $content_settings_creators);
     redirect(
         new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'content_access']),
         get_string('settings_saved', 'contentmarketplace_goonetwo'),

@@ -72,6 +72,7 @@ Compatible Totara versions: Totara 20.0 and later.
 ## Changed functionality
 
 - **Settings page.** It is now an admin page with these tabs: General, Content sync, Retired content, Content access, Webhook and Migration. The General tab shows the Client ID.
+- **Settings log.** The settings tabs and the content access step of the setup wizard log each changed setting in the "Config changes" report, the same as admin settings. The plugin does not log the values that it sets automatically, such as the OAuth tokens.
 - **Setup wizard.**
   - The account step is removed.
   - Content access is a multi-select list of collections. The default is "custom".

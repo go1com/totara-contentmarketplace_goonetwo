@@ -59,22 +59,22 @@ $form = new retired_content_settings_form([
 $data = $form->get_data();
 if ($data) {
     $retired_content_process = isset($data->retired_content_process) ? (int)$data->retired_content_process : '0';
-    $config->set('retired_content_process', $retired_content_process);
+    $config->set_and_log('retired_content_process', $retired_content_process);
 
     $retired_content_location = isset($data->retired_content_location) ? $data->retired_content_location : '';
-    $config->set('retired_content_location', $retired_content_location);
+    $config->set_and_log('retired_content_location', $retired_content_location);
 
     $retired_content_retired_actions = !empty($data->retired_content_retired_actions) ? implode(',', $data->retired_content_retired_actions) : '';
-    $config->set('retired_content_retired_actions', $retired_content_retired_actions);
+    $config->set_and_log('retired_content_retired_actions', $retired_content_retired_actions);
 
     $retired_content_removed_actions = !empty($data->retired_content_removed_actions) ? implode(',', $data->retired_content_removed_actions) : '';
-    $config->set('retired_content_removed_actions', $retired_content_removed_actions);
+    $config->set_and_log('retired_content_removed_actions', $retired_content_removed_actions);
 
     $retired_content_actions_move_category = isset($data->retired_content_actions_move_category) ? (int)$data->retired_content_actions_move_category : '0';
-    $config->set('retired_content_actions_move_category', $retired_content_actions_move_category);
+    $config->set_and_log('retired_content_actions_move_category', $retired_content_actions_move_category);
 
     $dateformat = isset($data->retired_content_dateformat) ? trim($data->retired_content_dateformat) : $dateformat_default;
-    $config->set('retired_content_dateformat', $dateformat);
+    $config->set_and_log('retired_content_dateformat', $dateformat);
 
     redirect(
         new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'retired_content']),

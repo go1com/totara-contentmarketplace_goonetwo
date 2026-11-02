@@ -229,8 +229,9 @@ final class contentmarketplace extends \totara_contentmarketplace\local\contentm
      */
     public static function save_content_settings_data(\stdClass $data) {
         $content_settings_creators = (!empty($data->creators)) ? implode(',', $data->creators) : '';
-        set_config('content_settings_creators', $content_settings_creators, 'contentmarketplace_goonetwo');
-        set_config('pay_per_seat', $data->pay_per_seat, 'contentmarketplace_goonetwo');
+        $config = new config_db_storage();
+        $config->set_and_log('content_settings_creators', $content_settings_creators);
+        $config->set_and_log('pay_per_seat', $data->pay_per_seat);
     }
 
 
