@@ -23,6 +23,7 @@
 
 use contentmarketplace_goonetwo\invalid_token_exception;
 use contentmarketplace_goonetwo\rest_client;
+use contentmarketplace_goonetwo\rest_client_response_exception;
 use contentmarketplace_goonetwo\rest_client_timeout_exception;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -64,6 +65,30 @@ class contentmarketplace_goonetwo_rest_client_test extends \core_phpunit\testcas
         $this->expectExceptionMessage("Unexpected response from GO1 API. Received 500 No route found for: GET /example (Called URL https://api.host/endpoint/function)");
         $client = new rest_client("https://api.host/endpoint", $curl);
         $client->get("function");
+    }
+
+    public function test_400_with_message_array() {
+        $curl = $this->createMock(\curl::class);
+        $curl->method('post')->willReturn('{"message":["url must be a URL address"],"error":"Bad Request","statusCode":400}');
+        $curl->method('get_info')->willReturn([
+            'url' => 'https://api.host/endpoint/function',
+            'http_code' => 400,
+            'content_type' => 'application/json; charset=utf-8'
+        ]);
+        $curl->errno = CURLE_OK;
+
+        $client = new rest_client("https://api.host/endpoint", $curl);
+        try {
+            $client->post("function", []);
+            $this->fail('Expected rest_client_response_exception');
+        } catch (rest_client_response_exception $e) {
+            $this->assertSame('url must be a URL address', $e->get_go1_message());
+            $this->assertSame(400, $e->get_http_code());
+            $this->assertSame(
+                'Unexpected response from GO1 API. Received 400 url must be a URL address (Called URL https://api.host/endpoint/function)',
+                $e->getMessage()
+            );
+        }
     }
 
     public function test_401() {

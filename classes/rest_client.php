@@ -234,13 +234,22 @@ class rest_client {
         } else {
             $message = "Unexpected response from GO1 API. Received " . $info['http_code'];
             $body = (string) $response;
+            $go1_message = '';
             if (self::is_content_type_json((string) $info['content_type'])) {
                 $data = json_decode($body);
-                if (json_last_error() == 0 && isset($data->message) && is_string($data->message)) {
+                if (json_last_error() == 0 && isset($data->message)) {
+                    // Go1 sends the message as a string, or as an array of strings for validation errors.
+                    if (is_string($data->message)) {
+                        $go1_message = $data->message;
+                    } else if (is_array($data->message)) {
+                        $go1_message = implode('; ', array_filter($data->message, 'is_string'));
+                    }
+                }
+                if ($go1_message !== '') {
                     if (isset($data->error_code) && is_scalar($data->error_code)) {
-                        $body = $data->message . " ({$data->error_code})";
+                        $body = $go1_message . " ({$data->error_code})";
                     } else {
-                        $body = $data->message;
+                        $body = $go1_message;
                     }
                 }
             }
@@ -248,7 +257,7 @@ class rest_client {
                 $message .= ' ' . self::shorten_error_body($body);
             }
             $message .= " (Called URL $url)";
-            throw new \Exception($message);
+            throw new rest_client_response_exception($message, (int) $info['http_code'], $go1_message);
         }
     }
 
