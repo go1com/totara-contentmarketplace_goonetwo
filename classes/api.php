@@ -409,9 +409,9 @@ final class api {
 
 
     /**
-     * Get the webhook, previously created by the integration.
+     * Get all webhooks of the Go1 portal.
      *
-     * @return bool|object first webhook found or false
+     * @return bool|object Response with the total number of webhooks and the webhooks in "hits", or false
      */
     public function get_webhooks(): bool|object {
         $data = $this->client->get('webhooks');

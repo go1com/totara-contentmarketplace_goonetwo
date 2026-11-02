@@ -43,7 +43,19 @@ class webhook {
     const WEBHOOK_TOLERANCE_SECONDS = 600;
 
     /**
-     * Get Webhook from Go1.
+     * Event types that the webhook of this site must send.
+     */
+    const EVENT_TYPES = ['enrollment.complete'];
+
+    /**
+     * Problem codes returned by check_webhook().
+     */
+    const PROBLEM_INACTIVE = 'inactive';
+    const PROBLEM_SECRET_KEY = 'secret_key';
+    const PROBLEM_EVENT_TYPES = 'event_types';
+
+    /**
+     * Get the Go1 webhook that sends events to this site.
      *
      * @param $api
      *
@@ -51,10 +63,23 @@ class webhook {
      */
     public static function get_webhook($api): bool|object {
         $data = $api->get_webhooks();
-        if (empty($data->total)) {
-            return false;
+        foreach ($data->hits ?? [] as $webhook) {
+            if (self::is_site_webhook($webhook)) {
+                return $webhook;
+            }
         }
-        return $data->hits[0];
+        return false;
+    }
+
+    /**
+     * Check whether a Go1 webhook sends events to this site.
+     *
+     * @param object $webhook Webhook as returned by Go1.
+     *
+     * @return bool
+     */
+    private static function is_site_webhook(object $webhook): bool {
+        return isset($webhook->url, $webhook->id) && (string) $webhook->url === self::get_webhook_url();
     }
 
 
@@ -110,7 +135,7 @@ class webhook {
 
 
     /**
-     * Update existing webhook with the standard params for this site.
+     * Update existing webhook with the standard params for this site, and set it to active.
      *
      * @param string $id
      * @param mixed $api
@@ -119,6 +144,8 @@ class webhook {
      */
     public static function update_webhook(string $id, $api): void {
         $params = self::get_webhook_params();
+        // The create request cannot set the status, thus only the update sets it.
+        $params->status = 'active';
         $api->update_webhook($id, $params);
     }
 
@@ -133,7 +160,7 @@ class webhook {
         $params->name = "Totara LMS integration webhook";
         $params->url = self::get_webhook_url();
         $params->secret_key = self::get_webhook_secret_key();
-        $params->event_types = ["enrollment.complete"];
+        $params->event_types = self::EVENT_TYPES;
 
         return $params;
     }
@@ -169,7 +196,7 @@ class webhook {
             $data = $api->get_webhooks();
             $deactivated = false;
             foreach ($data->hits ?? [] as $webhook) {
-                if (isset($webhook->url, $webhook->id) && (string) $webhook->url === self::get_webhook_url()) {
+                if (self::is_site_webhook($webhook)) {
                     $api->update_webhook((string) $webhook->id, ['status' => 'inactive']);
                     $deactivated = true;
                 }
@@ -183,36 +210,30 @@ class webhook {
 
 
     /**
-     * Check whether an existing Go1 webhook matches the settings held by this site.
+     * Check the settings of an existing Go1 webhook against the settings of this site.
      *
      * @param object $webhook Webhook as returned by Go1.
      *
-     * @return bool True when the webhook is in sync with this site's settings.
+     * @return string[] PROBLEM_* codes, empty when the webhook is correct.
      */
-    public static function is_synchronised(object $webhook): bool {
-        $secret_key = get_config('contentmarketplace_goonetwo', 'webhook_secret_key');
-        if (empty($secret_key)) {
-            return false;
+    public static function check_webhook(object $webhook): array {
+        $problems = [];
+
+        if (!isset($webhook->status) || (string) $webhook->status !== 'active') {
+            $problems[] = self::PROBLEM_INACTIVE;
         }
 
-        if (!isset($webhook->secret_key) || !hash_equals($secret_key, (string) $webhook->secret_key)) {
-            return false;
-        }
-
-        $params = self::get_webhook_params();
-
-        if (!isset($webhook->url) || (string) $webhook->url !== $params->url) {
-            return false;
+        $secret_key = (string) get_config('contentmarketplace_goonetwo', 'webhook_secret_key');
+        if ($secret_key === '' || !isset($webhook->secret_key) || !hash_equals($secret_key, (string) $webhook->secret_key)) {
+            $problems[] = self::PROBLEM_SECRET_KEY;
         }
 
         $event_types = isset($webhook->event_types) ? (array) $webhook->event_types : [];
-        foreach ($params->event_types as $event_type) {
-            if (!in_array($event_type, $event_types, true)) {
-                return false;
-            }
+        if (array_diff(self::EVENT_TYPES, $event_types)) {
+            $problems[] = self::PROBLEM_EVENT_TYPES;
         }
 
-        return true;
+        return $problems;
     }
 
 

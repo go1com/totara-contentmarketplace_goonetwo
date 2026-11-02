@@ -77,7 +77,10 @@ if ($webhook_exists) {
     $data->webhook_data = json_encode($webhook, JSON_PRETTY_PRINT);
     $data->webhook_data = preg_replace('/\"secret_key\"\: \"[^"]+\"/', '"secret_key": "***********"', $data->webhook_data);
     $data->update_webhook_url = new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php');
-    $data->webhook_out_of_sync = !webhook::is_synchronised($webhook);
+    $data->webhook_problems = array_map(
+        fn(string $problem) => get_string('webhook_problem_' . $problem, 'contentmarketplace_goonetwo'),
+        webhook::check_webhook($webhook)
+    );
 } else {
     $data->create_webhook_url = new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php');
 }

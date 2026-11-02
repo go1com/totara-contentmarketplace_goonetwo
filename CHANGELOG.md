@@ -49,7 +49,7 @@ Compatible Totara versions: Totara 20.0 and later.
   - The plugin uses different methods to find the Totara user for the Go1 user.
   - The plugin records the completion of the related SCORM activities.
   - If an error occurs, the plugin writes it to a new log table. It does not send an HTTP error.
-  - The admin tab shows the webhook. It finds differences in the webhook configuration. It can create or update the webhook.
+  - The admin tab shows the webhook of this site. The Go1 portal can also have webhooks of other sites, which the tab ignores. The tab shows each problem of the webhook: inactive, incorrect secret key, or a missing event type. It can create or update the webhook. The update also makes the webhook active.
 - **Add an activity to a course.** New `create_marketplace_activity` workflow and `activitycreate.php` page with a confirmation step. The install and the upgrade enable this workflow.
 - **Manual course creation setting.**
   - If manual creation is disabled, the "Add courses from Go1" workflow opens the curation page.

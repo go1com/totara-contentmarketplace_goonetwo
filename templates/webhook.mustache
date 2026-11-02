@@ -29,9 +29,17 @@
     <br />
     <pre>{{ webhook_data }}</pre>
     <br />
-    {{#webhook_out_of_sync}}
-        <div class="alert alert-warning">{{#str}}webhook_out_of_sync, contentmarketplace_goonetwo{{/str}}</div>
-    {{/webhook_out_of_sync}}
+    {{#webhook_problems.0}}
+        <div class="alert alert-warning">
+            {{#str}}webhook_incorrect, contentmarketplace_goonetwo{{/str}}
+            <ul>
+                {{#webhook_problems}}
+                    <li>{{.}}</li>
+                {{/webhook_problems}}
+            </ul>
+            {{#str}}webhook_fix, contentmarketplace_goonetwo{{/str}}
+        </div>
+    {{/webhook_problems.0}}
     <div class="singlebutton">
         <form method="post" action="{{update_webhook_url}}" id="go1updatewebhook">
             <div>

@@ -188,51 +188,81 @@ class contentmarketplace_goonetwo_webhook_test extends \core_phpunit\testcase {
         $webhook->url = $params->url;
         $webhook->secret_key = $params->secret_key;
         $webhook->event_types = $params->event_types;
+        $webhook->status = 'active';
 
         return $webhook;
     }
 
-    public function test_is_synchronised_with_matching_webhook(): void {
-        self::assertTrue(webhook::is_synchronised($this->make_matching_webhook()));
+    public function test_check_webhook_with_matching_webhook(): void {
+        self::assertSame([], webhook::check_webhook($this->make_matching_webhook()));
     }
 
-    public function test_is_synchronised_with_empty_secret_key(): void {
+    public function test_check_webhook_with_empty_secret_key(): void {
         $webhook = $this->make_matching_webhook();
         unset_config('webhook_secret_key', 'contentmarketplace_goonetwo');
 
-        self::assertFalse(webhook::is_synchronised($webhook));
+        self::assertSame(['secret_key'], webhook::check_webhook($webhook));
     }
 
-    public function test_is_synchronised_with_mismatched_secret_key(): void {
+    public function test_check_webhook_with_mismatched_secret_key(): void {
         $webhook = $this->make_matching_webhook();
         $webhook->secret_key = 'some-other-secret';
 
-        self::assertFalse(webhook::is_synchronised($webhook));
+        self::assertSame(['secret_key'], webhook::check_webhook($webhook));
     }
 
-    public function test_is_synchronised_with_mismatched_url(): void {
+    public function test_check_webhook_with_inactive_webhook(): void {
         $webhook = $this->make_matching_webhook();
-        $webhook->url = 'https://example.com/payload.php';
+        $webhook->status = 'inactive';
 
-        self::assertFalse(webhook::is_synchronised($webhook));
+        self::assertSame(['inactive'], webhook::check_webhook($webhook));
     }
 
-    public function test_is_synchronised_with_missing_event_type(): void {
+    public function test_get_webhook_returns_only_the_webhook_of_this_site(): void {
+        global $CFG;
+
+        $api = generator::instance()->get_mock_api();
+
+        // The GET /webhooks fixture has a webhook for this site and one for a staging site.
+        self::assertSame('site-webhook', webhook::get_webhook($api)->id);
+
+        $CFG->wwwroot = 'https://other.example.com';
+        self::assertFalse(webhook::get_webhook($api));
+    }
+
+    public function test_update_webhook_sets_status_to_active(): void {
+        $api = generator::instance()->get_mock_api();
+        mock_curl::$requests = [];
+
+        webhook::update_webhook('site-webhook', $api);
+
+        self::assertCount(1, mock_curl::$requests);
+        self::assertSame('PATCH', mock_curl::$requests[0]['method']);
+        self::assertStringEndsWith('/webhooks/site-webhook', mock_curl::$requests[0]['url']);
+        $body = json_decode(mock_curl::$requests[0]['body'], true);
+        self::assertSame('active', $body['status']);
+        self::assertSame(
+            'https://www.example.com/moodle/totara/contentmarketplace/contentmarketplaces/goonetwo/payload.php',
+            $body['url']
+        );
+    }
+
+    public function test_check_webhook_with_missing_event_type(): void {
         $webhook = $this->make_matching_webhook();
         $webhook->event_types = ['enrollment.create'];
 
-        self::assertFalse(webhook::is_synchronised($webhook));
+        self::assertSame(['event_types'], webhook::check_webhook($webhook));
     }
 
-    public function test_is_synchronised_with_additional_event_type(): void {
+    public function test_check_webhook_with_additional_event_type(): void {
         $webhook = $this->make_matching_webhook();
         $webhook->event_types = ['enrollment.create', 'enrollment.complete'];
 
-        self::assertTrue(webhook::is_synchronised($webhook));
+        self::assertSame([], webhook::check_webhook($webhook));
     }
 
-    public function test_is_synchronised_with_missing_fields(): void {
-        self::assertFalse(webhook::is_synchronised(new \stdClass()));
+    public function test_check_webhook_with_missing_fields(): void {
+        self::assertSame(['inactive', 'secret_key', 'event_types'], webhook::check_webhook(new \stdClass()));
     }
 
     public function test_deactivate_site_webhook_changes_only_this_site(): void {
