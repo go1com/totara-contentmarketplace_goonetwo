@@ -76,7 +76,12 @@ if ($data) {
     $dateformat = isset($data->retired_content_dateformat) ? trim($data->retired_content_dateformat) : $dateformat_default;
     $config->set('retired_content_dateformat', $dateformat);
 
-    \core\notification::success(get_string('settings_saved', 'contentmarketplace_goonetwo'));
+    redirect(
+        new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'retired_content']),
+        get_string('settings_saved', 'contentmarketplace_goonetwo'),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
 }
 
 echo $form->render();

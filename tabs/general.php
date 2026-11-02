@@ -44,7 +44,12 @@ if ($formdata) {
     $config->set('create_course_manual', (int) $formdata->create_course_manual);
     $config->set('debug_requests', (int) $formdata->debug_requests);
 
-    \core\notification::success(get_string('settings_saved', 'contentmarketplace_goonetwo'));
+    redirect(
+        new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'general']),
+        get_string('settings_saved', 'contentmarketplace_goonetwo'),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
 }
 
 $core_goone_migration_warning = helper::get_core_goone_migration_warning();

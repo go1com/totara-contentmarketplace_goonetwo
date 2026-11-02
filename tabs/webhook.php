@@ -41,49 +41,70 @@ if (empty($oauth_client_id)) {
 $api = new api();
 
 $allow_accounts_same_email_warning = helper::get_allow_accounts_same_email_warning();
-if ($allow_accounts_same_email_warning !== null) {
-    $action = '';
-}
 
-switch ($action) {
-    case 'create':
-        require_sesskey();
-        $webhook = webhook::get_webhook($api);
-        if ($webhook === false) {
-            webhook::create_webhook($api);
-        }
-        break;
-    case 'update':
-        require_sesskey();
-        $webhook = webhook::get_webhook($api);
-        if ($webhook !== false) {
-            webhook::update_webhook($webhook->id, $api);
-        }
-        break;
-    default:
-        break;
+if ($action !== '') {
+    require_sesskey();
+    $webhook = webhook::get_webhook($api);
 
+    // The warning blocks the actions that make the webhook active. Disable stays available.
+    if ($allow_accounts_same_email_warning === null || $action === 'disable') {
+        switch ($action) {
+            case 'create':
+                if ($webhook === false) {
+                    webhook::create_webhook($api);
+                }
+                break;
+            case 'fix':
+                if ($webhook !== false) {
+                    webhook::update_webhook($webhook->id, $api);
+                }
+                break;
+            case 'disable':
+                if ($webhook !== false) {
+                    webhook::disable_webhook($webhook->id, $api);
+                }
+                break;
+        }
+    }
+
+    redirect(new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'webhook']));
 }
 
 $webhook = webhook::get_webhook($api);
 $webhook_exists = ($webhook !== false);
 
 $data = new \stdClass();
-$data->sesskey = sesskey();
 $data->webhook_exists = $webhook_exists;
 $data->allow_accounts_same_email_warning = $allow_accounts_same_email_warning;
-$data->webhook_disabled = ($allow_accounts_same_email_warning !== null);
+$data->webhook_problems = [];
 if ($webhook_exists) {
     $data->webhook_data = json_encode($webhook, JSON_PRETTY_PRINT);
     $data->webhook_data = preg_replace('/\"secret_key\"\: \"[^"]+\"/', '"secret_key": "***********"', $data->webhook_data);
-    $data->update_webhook_url = new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php');
     $data->webhook_problems = array_map(
         fn(string $problem) => get_string('webhook_problem_' . $problem, 'contentmarketplace_goonetwo'),
         webhook::check_webhook($webhook)
     );
-} else {
-    $data->create_webhook_url = new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php');
 }
+
+if (!$webhook_exists) {
+    $button_action = 'create';
+} elseif ($data->webhook_problems) {
+    $button_action = 'fix';
+} else {
+    $button_action = 'disable';
+}
+$button = new single_button(
+    new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'webhook', 'action' => $button_action]),
+    get_string('webhook_' . $button_action, 'contentmarketplace_goonetwo'),
+    'post',
+    true
+);
+if ($button_action === 'disable') {
+    $button->add_confirm_action(get_string('webhook_disable_confirm', 'contentmarketplace_goonetwo'));
+} else {
+    $button->disabled = ($allow_accounts_same_email_warning !== null);
+}
+$data->webhook_button = $OUTPUT->render($button);
 
 echo $OUTPUT->render_from_template('contentmarketplace_goonetwo/webhook', $data);
 

@@ -64,22 +64,11 @@ class webhook {
     public static function get_webhook($api): bool|object {
         $data = $api->get_webhooks();
         foreach ($data->hits ?? [] as $webhook) {
-            if (self::is_site_webhook($webhook)) {
+            if (isset($webhook->url, $webhook->id) && (string) $webhook->url === self::get_webhook_url()) {
                 return $webhook;
             }
         }
         return false;
-    }
-
-    /**
-     * Check whether a Go1 webhook sends events to this site.
-     *
-     * @param object $webhook Webhook as returned by Go1.
-     *
-     * @return bool
-     */
-    private static function is_site_webhook(object $webhook): bool {
-        return isset($webhook->url, $webhook->id) && (string) $webhook->url === self::get_webhook_url();
     }
 
 
@@ -177,14 +166,25 @@ class webhook {
     }
 
     /**
-     * Deactivate the Go1 webhooks that send events to this site. Used when the plugin is uninstalled.
+     * Set a webhook to inactive. The Go1 API cannot delete a webhook.
      *
-     * The Go1 API cannot delete a webhook, but it can set its status to inactive.
+     * @param string $id
+     * @param mixed $api
+     *
+     * @return void
+     */
+    public static function disable_webhook(string $id, $api): void {
+        $api->update_webhook($id, ['status' => 'inactive']);
+    }
+
+    /**
+     * Deactivate the Go1 webhook of this site. Used when the plugin is uninstalled.
+     *
      * Webhooks of other sites in the same Go1 portal do not change. An error does not stop the caller.
      *
      * @param api|null $api API instance, created internally when not supplied
      *
-     * @return bool True when at least one webhook was deactivated
+     * @return bool True when the webhook was deactivated
      */
     public static function deactivate_site_webhook(?api $api = null): bool {
         if (empty(get_config('contentmarketplace_goonetwo', 'oauth_client_id'))) {
@@ -193,15 +193,12 @@ class webhook {
 
         try {
             $api = $api ?? new api();
-            $data = $api->get_webhooks();
-            $deactivated = false;
-            foreach ($data->hits ?? [] as $webhook) {
-                if (self::is_site_webhook($webhook)) {
-                    $api->update_webhook((string) $webhook->id, ['status' => 'inactive']);
-                    $deactivated = true;
-                }
+            $webhook = self::get_webhook($api);
+            if ($webhook === false) {
+                return false;
             }
-            return $deactivated;
+            self::disable_webhook((string) $webhook->id, $api);
+            return true;
         } catch (\Throwable $e) {
             debugging('Could not deactivate the Go1 webhook: ' . $e->getMessage(), DEBUG_DEVELOPER);
             return false;

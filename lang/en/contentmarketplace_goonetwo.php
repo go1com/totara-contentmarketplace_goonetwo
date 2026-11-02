@@ -237,13 +237,15 @@ $string['warningenablemarketplace:title'] = 'Enable Go1 content';
 
 $string['webhook'] = 'Webhook';
 $string['webhook_already_created'] = 'Webhook has been created:';
-$string['webhook_create'] = 'Create Webhook';
-$string['webhook_fix'] = 'To fix the webhook, click "Update Webhook".';
+$string['webhook_create'] = 'Create webhook';
+$string['webhook_disable'] = 'Disable webhook';
+$string['webhook_disable_confirm'] = 'When the webhook is disabled, Go1 does not send completions to Totara. Do you want to disable the webhook?';
+$string['webhook_fix'] = 'Fix webhook';
+$string['webhook_fix_desc'] = 'To fix the webhook, click "Fix webhook".';
 $string['webhook_incorrect'] = '<strong>Note:</strong> The webhook has these problems:';
 $string['webhook_problem_event_types'] = 'The webhook does not send the "enrollment.complete" event. Totara does not get the completions from Go1.';
 $string['webhook_problem_inactive'] = 'The webhook is inactive. Go1 does not send events to Totara.';
 $string['webhook_problem_secret_key'] = 'The secret key of the webhook is not the same as the secret key in Totara. Totara refuses the events from Go1.';
-$string['webhook_update'] = 'Update Webhook';
 $string['webhook_desc'] = 'Webhook is a way for Totara to receive and act upon events that occur in the Go1 system.
     When enabled, the webhook will subscribe to the following Go1 event: <code>enrollment.complete</code>.
     This will act as a redundancy in case Totara for some reason doesn\'t receive completion directly

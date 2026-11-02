@@ -37,30 +37,9 @@
                     <li>{{.}}</li>
                 {{/webhook_problems}}
             </ul>
-            {{#str}}webhook_fix, contentmarketplace_goonetwo{{/str}}
+            {{#str}}webhook_fix_desc, contentmarketplace_goonetwo{{/str}}
         </div>
     {{/webhook_problems.0}}
-    <div class="singlebutton">
-        <form method="post" action="{{update_webhook_url}}" id="go1updatewebhook">
-            <div>
-                <input type="submit" value="{{#str}}webhook_update, contentmarketplace_goonetwo{{/str}}"{{#webhook_disabled}} disabled{{/webhook_disabled}} />
-                <input type="hidden" name="tab" value="webhook" />
-                <input type="hidden" name="action" value="update" />
-                <input type="hidden" name="sesskey" value="{{sesskey}}" />
-            </div>
-        </form>
-    </div>
 {{/webhook_exists}}
 
-{{^webhook_exists}}
-<div class="singlebutton">
-    <form method="post" action="{{create_webhook_url}}" id="go1createwebhook">
-        <div>
-            <input type="submit" value="{{#str}}webhook_create, contentmarketplace_goonetwo{{/str}}"{{#webhook_disabled}} disabled{{/webhook_disabled}} />
-            <input type="hidden" name="tab" value="webhook" />
-            <input type="hidden" name="action" value="create" />
-            <input type="hidden" name="sesskey" value="{{sesskey}}" />
-        </div>
-    </form>
-</div>
-{{/webhook_exists}}
+{{{webhook_button}}}

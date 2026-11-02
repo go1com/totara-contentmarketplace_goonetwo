@@ -69,7 +69,12 @@ if ($data) {
     $content_regions = !empty($data->content_regions) ? implode(',', $data->content_regions) : '';
     $config->set('content_regions', $content_regions);
 
-    \core\notification::success(get_string('settings_saved', 'contentmarketplace_goonetwo'));
+    redirect(
+        new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/config.php', ['tab' => 'content_sync']),
+        get_string('settings_saved', 'contentmarketplace_goonetwo'),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
 }
 
 echo $form->render();

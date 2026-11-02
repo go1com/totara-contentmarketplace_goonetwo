@@ -68,10 +68,13 @@ if (!in_array($tab, $pages) || !is_file($file)) {
     redirect($basepage);
 }
 
+// The tab runs before the page header, so that it can redirect after it processes a POST.
+ob_start();
+include($file);
+$tab_html = ob_get_clean();
+
 echo $OUTPUT->header();
 echo $OUTPUT->heading(new lang_string('goonetwosettings', 'contentmarketplace_goonetwo'));
 echo $OUTPUT->tabtree($tabs, $tab);
-
-include($file);
-
+echo $tab_html;
 echo $OUTPUT->footer();
