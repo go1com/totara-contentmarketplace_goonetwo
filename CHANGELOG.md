@@ -29,7 +29,7 @@ Compatible Totara versions: Totara 20.0 and later.
   - The plugin gives the account the Content administrator role.
   - The "Sync content" button syncs the custom collection through AJAX. Only the scheduled task syncs the Free and Subscribed collections.
 - **Content sync** (new `sync_learning_objects` sync action).
-  - The core marketplace scheduled task `\totara_contentmarketplace\task\sync_task` runs the sync. The "Sync content" button also runs it.
+  - The core marketplace scheduled task `\totara_contentmarketplace\task\sync_task` runs the sync for all the selected collections. The "Sync content" button runs the sync for the custom collection only. It works only if the custom collection is selected for sync.
   - The sync gets the published learning objects from the selected collections. A region relevance filter is optional. The sync then makes the courses automatically.
   - You can configure the course category, the course type (single activity or multi activity) and the shortname strategy.
   - Each course gets these items:
