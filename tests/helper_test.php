@@ -110,6 +110,28 @@ class contentmarketplace_goonetwo_helper_test extends testcase {
         self::assertSame('goone_dup_3', helper::deduplicate_course_shortname('goone_dup'));
     }
 
+    public static function data_make_course_shortname_from_title(): array {
+        return [
+            'short title' => ['Responding to Seizures', 'responding_to_seizures_29271'],
+            'punctuation removed' => ['Fire Safety: Basics (2024) - Part #1!', 'fire_safety_basics_2024_part_29271'],
+            'spaces collapsed and trimmed' => ['  Two   spaces  ', 'two_spaces_29271'],
+            'word that crosses the limit is kept' => ['Workplace health and responsibility training', 'workplace_health_and_responsibility_29271'],
+            'next word after the limit is dropped' => ['abcdefghij abcdefghij abc defgh', 'abcdefghij_abcdefghij_abc_29271'],
+            'underscore at the limit, next word dropped' => ['abcdefghij abcdefghij ab defgh', 'abcdefghij_abcdefghij_ab_29271'],
+            'next word starts at the limit is kept' => ['abcdefghij abcdefghij a defgh', 'abcdefghij_abcdefghij_a_defgh_29271'],
+            'unicode letters kept' => ['Café Safety – Größe 2', 'café_safety_größe_2_29271'],
+            'no letters or digits' => ['?!- --', '29271'],
+            'other whitespace separates words' => ["Fire\u{00A0}Safety\tFirst\nAid", 'fire_safety_first_aid_29271'],
+            'long last word cut at the hard limit' => ['abcdefghij ' . str_repeat('x', 50), 'abcdefghij_' . str_repeat('x', 34) . '_29271'],
+            'long first word cut at the hard limit' => [str_repeat('y', 100) . ' end', str_repeat('y', 45) . '_29271'],
+        ];
+    }
+
+    #[DataProvider('data_make_course_shortname_from_title')]
+    public function test_make_course_shortname_from_title(string $title, string $expected): void {
+        self::assertSame($expected, helper::make_course_shortname_from_title($title, '29271'));
+    }
+
     public function test_generate_topics_escapes_names(): void {
         $hit = (object) [
             'topics' => (object) [

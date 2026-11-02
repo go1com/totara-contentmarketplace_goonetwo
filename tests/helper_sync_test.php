@@ -143,8 +143,8 @@ class contentmarketplace_goonetwo_helper_sync_test extends testcase {
         $course = builder::table('course')->where('fullname', 'Responding to Seizures')->one();
         self::assertNotNull($course);
         self::assertNotEquals('singleactivity', $course->format);
-        // Shortname derives from the title rather than the learning object id.
-        self::assertSame('Responding to Seizures', $course->shortname);
+        // Shortname derives from the title and the learning object id.
+        self::assertSame('responding_to_seizures_29271', $course->shortname);
 
         // No single-activity completion criteria for multi-activity courses.
         self::assertSame(0, builder::table('course_completion_criteria')->where('course', $course->id)->count());

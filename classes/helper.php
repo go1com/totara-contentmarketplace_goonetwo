@@ -45,6 +45,12 @@ class helper {
     /** Value of the create_course_manual setting: the course creation flow redirects to the Go1 content curation page. */
     const CREATE_COURSE_MANUAL_DISABLED = 0;
 
+    /** Length of the title part of a course shortname. The last word is not cut, so the title part can be longer. */
+    const SHORTNAME_TITLE_LENGTH = 25;
+
+    /** Number of characters that the last word can add after SHORTNAME_TITLE_LENGTH. After this, the word is cut. */
+    const SHORTNAME_TITLE_OVERFLOW = 20;
+
     /** @var config_storage  */
     public static $config;
 
@@ -234,6 +240,39 @@ class helper {
         }
 
         return $module;
+    }
+
+
+    /**
+     * Make a course shortname from the title of a learning object.
+     *
+     * The title is changed to lowercase. All whitespace, such as tabs and non-breaking spaces, becomes a space.
+     * Only letters, digits and spaces stay, and the spaces become underscores.
+     * The words are kept until the text is SHORTNAME_TITLE_LENGTH characters long. A word that crosses this limit
+     * is kept in full, but the text is cut at SHORTNAME_TITLE_LENGTH + SHORTNAME_TITLE_OVERFLOW characters.
+     * Then an underscore and the learning object id are added.
+     *
+     * @param string $title
+     * @param string $loid
+     *
+     * @return string
+     */
+    public static function make_course_shortname_from_title(string $title, string $loid): string {
+        $title = preg_replace('/\s+/u', ' ', \core_text::strtolower($title));
+        $title = preg_replace('/[^\p{L}\p{N} ]+/u', '', $title);
+        $words = preg_split('/ +/', $title, -1, PREG_SPLIT_NO_EMPTY);
+
+        $shortname = '';
+        foreach ($words as $word) {
+            // The next word starts after the limit, so the cut does not go through a word.
+            if ($shortname !== '' && \core_text::strlen($shortname) + 1 >= self::SHORTNAME_TITLE_LENGTH) {
+                break;
+            }
+            $shortname .= ($shortname === '' ? '' : '_') . $word;
+        }
+        $shortname = \core_text::substr($shortname, 0, self::SHORTNAME_TITLE_LENGTH + self::SHORTNAME_TITLE_OVERFLOW);
+
+        return ($shortname === '') ? $loid : $shortname . '_' . $loid;
     }
 
 
@@ -1007,7 +1046,7 @@ class helper {
             $shortname = 'goone_' . $hit->lo_id;
         } else {
             // 'fullname' or undefined
-            $shortname = clean_param(substr($hit->core->title, 0, 200), !empty($CFG->formatstringstriptags) ? PARAM_TEXT : PARAM_CLEANHTML);
+            $shortname = self::make_course_shortname_from_title($hit->core->title, $hit->lo_id);
         }
         $shortname = self::deduplicate_course_shortname($shortname);
         $title = clean_param($hit->core->title, !empty($CFG->formatstringstriptags) ? PARAM_TEXT : PARAM_CLEANHTML);
