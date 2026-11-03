@@ -45,6 +45,10 @@
     text-transform: uppercase;
 }
 
+.tcm-goonetwo-webhook-log-link {
+    margin-top: 20px;
+}
+
 @media (max-width: 768px) {
     .tcm-goonetwo-search-description {
         height: auto;

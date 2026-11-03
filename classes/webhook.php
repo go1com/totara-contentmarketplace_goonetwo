@@ -245,7 +245,7 @@ class webhook {
 
         $error = self::verify_signature($request, $header, self::get_webhook_secret_key());
         if ($error !== '') {
-            self::log_error($error, $header . "\n" . $request);
+            self::add_to_log([], $header . "\n" . $request, $error);
             return;
         }
 
@@ -308,7 +308,7 @@ class webhook {
     public static function process_payload(string $request): void {
         $postjson = json_decode($request);
         if (!is_object($postjson) || empty($postjson->event_type)) {
-            self::log_error('Malformed webhook payload.', $request);
+            self::add_to_log([], $request, 'Malformed webhook payload.');
             return;
         }
         switch ($postjson->event_type) {
@@ -317,7 +317,7 @@ class webhook {
                 break;
             default:
                 // Only subscribed event types are processed, anything else is logged.
-                self::log_error('Unhandled webhook event type: ' . $postjson->event_type, $request);
+                self::add_to_log([], $request, 'Unhandled webhook event type: ' . $postjson->event_type);
                 break;
         }
     }
@@ -327,7 +327,7 @@ class webhook {
      * Process an "enrollment.complete" webhook payload.
      *
      * @param \stdClass $postjson Decoded payload
-     * @param string $request Raw request body (for error logging)
+     * @param string $request Raw request body (for logging)
      * @param api|null $api API instance, created internally when not supplied
      *
      * @return void
@@ -338,17 +338,29 @@ class webhook {
 
         try {
             $enrolinfo = $api->get_enrolment($postjson->data->id);
-            if (empty($enrolinfo->pass)) {
-                return;
-            }
 
             $go1_userid = $enrolinfo->user_account_id;
             $lo_id = $postjson->data->lo_id;
+
+            $result = [
+                'enrollment_id' => $postjson->data->id,
+                'go1_userid' => $go1_userid,
+                'cm_ids' => [],
+            ];
+
+            if (empty($enrolinfo->pass)) {
+                self::add_to_log($result, $request, 'Webhook event processed successfully');
+                return;
+            }
 
             $user = self::get_lms_user($go1_userid, $api);
             if (!$user) {
                throw new \Exception('User not found: '. $enrolinfo->user_account_id);
             }
+            $result['go1_username'] = $user->go1_username;
+            $result['go1_email'] = $user->go1_email;
+            $result['user_id'] = $user->id;
+
             $sql = "SELECT s.id, s.course
                 FROM {scorm} s
                 INNER JOIN {modules} m on m.name = 'scorm'
@@ -385,17 +397,22 @@ class webhook {
                     $cm->completion = COMPLETION_TRACKING_MANUAL; // In-memory only: Force update on update_state()
                     $newstate = COMPLETION_COMPLETE;
                     $completion->update_state($cm, $newstate, $user->id);
+                    $result['cm_ids'][] = ['courseid' => (int) $scorm->course, 'cmid' => (int) $cm->id];
                 }
             }
+
+            self::add_to_log($result, $request, 'Webhook event processed successfully');
         } catch (\Throwable $e) {
             // The webhook endpoint must always fail soft into the log, never with a 500.
-            self::log_error($e->getMessage(), $request);
+            self::add_to_log([], $request, $e->getMessage());
         }
     }
 
 
     /**
      * Get Totara user record given Go1 user ID.
+     *
+     * The returned record also has go1_username (Go1 external_user_id, empty when not set) and go1_email.
      *
      * @param string|int $gooneuserid
      * @param api|null $api API instance, created internally when not supplied
@@ -410,10 +427,11 @@ class webhook {
         $email = $userinfofromgo->user->email;
         $firstname = $userinfofromgo->user->given_name;
         $lastname = $userinfofromgo->user->family_name;
-        $username = isset($userinfofromgo->custom_fields->external_user_id) ? $userinfofromgo->custom_fields->external_user_id : '';
-        if (empty($username) && isset($userinfofromgo->standard_fields->external_user_id)) {
-            $username = $userinfofromgo->standard_fields->external_user_id;
+        $external_user_id = isset($userinfofromgo->custom_fields->external_user_id) ? $userinfofromgo->custom_fields->external_user_id : '';
+        if (empty($external_user_id) && isset($userinfofromgo->standard_fields->external_user_id)) {
+            $external_user_id = $userinfofromgo->standard_fields->external_user_id;
         }
+        $username = $external_user_id;
 
         $active = array('deleted' => 0, 'suspended' => 0);
 
@@ -454,6 +472,8 @@ class webhook {
         }
 
         if ($user) {
+            $user->go1_username = (string) $external_user_id;
+            $user->go1_email = (string) $email;
             return $user;
         } else {
             return false;
@@ -485,12 +505,33 @@ class webhook {
     }
 
 
-    public static function log_error(string $error, string $request): void {
+    /**
+     * Add an entry to the webhook log, and prune old entries.
+     *
+     * An empty $result records an error. A non-empty $result records a success with the data in it:
+     * enrollment_id, go1_userid, go1_username, go1_email, user_id, and cm_ids as a list of
+     * ['courseid' => courseid, 'cmid' => cmid] pairs, which is stored as JSON.
+     *
+     * @param array $result Data of the processed event, empty for an error
+     * @param string $request Raw request
+     * @param string $message
+     *
+     * @return void
+     */
+    public static function add_to_log(array $result, string $request, string $message): void {
         $db = builder::get_db();
 
         // Insert log entry.
         $log = new \stdClass();
-        $log->message = $error . "\n" . $request;
+        $log->result = empty($result) ? 0 : 1;
+        $log->enrollment_id = $result['enrollment_id'] ?? null;
+        $log->go1_userid = $result['go1_userid'] ?? null;
+        $log->go1_username = $result['go1_username'] ?? null;
+        $log->go1_email = $result['go1_email'] ?? null;
+        $log->user_id = $result['user_id'] ?? null;
+        $log->cm_ids = isset($result['cm_ids']) ? json_encode($result['cm_ids']) : null;
+        $log->message = $message;
+        $log->request = $request;
         $log->timecreated = time();
         $db->insert_record('marketplace_goonetwo_webhook_log', $log);
 

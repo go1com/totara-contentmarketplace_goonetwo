@@ -116,6 +116,7 @@ if ($button_action === 'disable') {
     $button->disabled = ($allow_accounts_same_email_warning !== null);
 }
 $data->webhook_button = $OUTPUT->render($button);
+$data->webhook_log_url = (new moodle_url('/totara/contentmarketplace/contentmarketplaces/goonetwo/webhook_log.php'))->out(false);
 
 echo $OUTPUT->render_from_template('contentmarketplace_goonetwo/webhook', $data);
 

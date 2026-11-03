@@ -103,8 +103,18 @@ class contentmarketplace_goonetwo_webhook_completion_test extends testcase {
         self::assertNotNull($completion);
         self::assertContains((int) $completion->completionstate, [COMPLETION_COMPLETE, COMPLETION_COMPLETE_PASS]);
 
-        // No webhook errors were logged.
-        self::assertSame(0, builder::table('marketplace_goonetwo_webhook_log')->count());
+        // One success entry with the data of the event was logged.
+        $log = builder::table('marketplace_goonetwo_webhook_log')->one();
+        self::assertSame(1, builder::table('marketplace_goonetwo_webhook_log')->count());
+        self::assertEquals(1, $log->result);
+        self::assertEquals(9001, $log->enrollment_id);
+        self::assertEquals(501, $log->go1_userid);
+        self::assertSame('', $log->go1_username);
+        self::assertSame('learner501@example.com', $log->go1_email);
+        self::assertEquals($user->id, $log->user_id);
+        self::assertSame([['courseid' => (int) $course->id, 'cmid' => (int) $cm->id]], json_decode($log->cm_ids, true));
+        self::assertSame('Webhook event processed successfully', $log->message);
+        self::assertSame('{}', $log->request);
     }
 
     public function test_not_passed_enrolment_is_ignored(): void {
@@ -122,6 +132,11 @@ class contentmarketplace_goonetwo_webhook_completion_test extends testcase {
                 ->where('userid', $user->id)
                 ->one()
         );
+
+        // A not-passed enrolment is logged as a success with no completed activities.
+        $log = builder::table('marketplace_goonetwo_webhook_log')->one();
+        self::assertEquals(1, $log->result);
+        self::assertSame('[]', $log->cm_ids);
     }
 
     public function test_unenrolled_user_is_skipped(): void {
@@ -139,7 +154,12 @@ class contentmarketplace_goonetwo_webhook_completion_test extends testcase {
                 ->where('userid', $user->id)
                 ->one()
         );
-        self::assertSame(0, builder::table('marketplace_goonetwo_webhook_log')->count());
+
+        // The event is logged as a success with no completed activities.
+        $log = builder::table('marketplace_goonetwo_webhook_log')->one();
+        self::assertEquals(1, $log->result);
+        self::assertEquals($user->id, $log->user_id);
+        self::assertSame('[]', $log->cm_ids);
     }
 
     public function test_enrolment_api_error_is_logged_not_thrown(): void {
@@ -151,7 +171,8 @@ class contentmarketplace_goonetwo_webhook_completion_test extends testcase {
 
         $log = builder::table('marketplace_goonetwo_webhook_log')->one();
         self::assertNotNull($log);
-        self::assertStringContainsString('{"raw":"payload"}', $log->message);
+        self::assertEquals(0, $log->result);
+        self::assertSame('{"raw":"payload"}', $log->request);
     }
 
     public function test_unknown_learning_object_logs_error(): void {
@@ -164,7 +185,7 @@ class contentmarketplace_goonetwo_webhook_completion_test extends testcase {
         $log = builder::table('marketplace_goonetwo_webhook_log')->one();
         self::assertNotNull($log);
         self::assertStringContainsString('SCORMs not found by lo_id: 29271', $log->message);
-        self::assertStringContainsString('{"raw":"payload"}', $log->message);
+        self::assertSame('{"raw":"payload"}', $log->request);
     }
 
     public function test_unmatchable_user_logs_error(): void {
@@ -293,14 +314,14 @@ class contentmarketplace_goonetwo_webhook_completion_test extends testcase {
         self::assertFalse(webhook::get_lms_user(501, $api));
     }
 
-    public function test_log_error_inserts_and_prunes(): void {
+    public function test_add_to_log_inserts_and_prunes(): void {
         // An old entry beyond the 30 day retention window.
         builder::table('marketplace_goonetwo_webhook_log')->insert([
             'message' => 'ancient entry',
             'timecreated' => time() - 31 * DAYSECS,
         ]);
 
-        webhook::log_error('fresh problem', '{"payload":1}');
+        webhook::add_to_log([], '{"payload":1}', 'fresh problem');
 
         $messages = builder::table('marketplace_goonetwo_webhook_log')->get()->pluck('message');
         self::assertCount(1, $messages);
