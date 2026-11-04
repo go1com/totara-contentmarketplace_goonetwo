@@ -51,6 +51,9 @@ class helper {
     /** Number of characters that the last word can add after SHORTNAME_TITLE_LENGTH. After this, the word is cut. */
     const SHORTNAME_TITLE_OVERFLOW = 20;
 
+    /** Maximum size in bytes of an image that the plugin downloads from Go1. */
+    const IMAGE_MAX_SIZE = 20 * 1024 * 1024;
+
     /** @var config_storage  */
     public static $config;
 
@@ -672,20 +675,19 @@ class helper {
             self::$config = new config_db_storage();
         }
 
-        if (($content_type = self::validate_image_url($imageurl)) === false) {
+        if (($download = self::download_image($imageurl)) === false) {
             return false;
         }
+        $str = $download['data'];
 
-        switch ($content_type) {
-            // SVG - download as-is
+        switch ($download['content_type']) {
+            // SVG - use as-is
             case 'image/svg':
             case 'image/svg+xml':
-                $str = download_file_content($imageurl);
                 break;
 
-            // Everything else (raster formats) - download and convert to SVG
+            // Everything else (raster formats) - convert to SVG
             default:
-                $str = download_file_content($imageurl);
                 $image = imagecreatefromstring($str);
                 if (empty($image)) {
                     return false;
@@ -854,14 +856,16 @@ class helper {
 
 
     /**
-     * Validate the HTTP response headers of an image URL.
+     * Validate the HTTP response of an image download.
      *
-     * @param array $headers Headers as returned by get_headers($url, true)
+     * @param int $http_code HTTP status code of the response
+     * @param string $content_type Value of the Content-Type header, empty when the response has no such header
+     * @param int $size Size of the downloaded data in bytes
      *
      * @return string|false Lowercased media type on success, false when the response is not
-     *                      a 200, not an allowed image type, or larger than 20 MB
+     *                      a 200, not an allowed image type, or larger than IMAGE_MAX_SIZE
      */
-    public static function validate_image_headers(array $headers): string|false {
+    public static function validate_image_response(int $http_code, string $content_type, int $size): string|false {
         $allowed_mime_types = [
             'image/jpeg',
             'image/png',
@@ -872,31 +876,18 @@ class helper {
             'image/svg+xml'
         ];
 
-        if (!isset($headers[0]) || strpos($headers[0], '200') === false) {
+        if ($http_code !== 200) {
             return false;
         }
 
-        // Header names are case-insensitive, normalise them before reading.
-        $headers = array_change_key_case($headers, CASE_LOWER);
-
-        if (!isset($headers['content-type'])) {
-            return false;
-        }
-        $content_type = is_array($headers['content-type']) ? reset($headers['content-type']) : $headers['content-type'];
         // Parameters such as "; charset=utf-8" are not part of the media type.
         $content_type = strtolower(trim(explode(';', $content_type)[0]));
         if (!in_array($content_type, $allowed_mime_types)) {
             return false;
         }
 
-        // Check content length (max 20 MB)
-        if (isset($headers['content-length'])) {
-            $content_length = is_array($headers['content-length'])
-                ? end($headers['content-length'])
-                : $headers['content-length'];
-            if ((int) $content_length > 20 * 1024 * 1024) {
-                return false;
-            }
+        if ($size > self::IMAGE_MAX_SIZE) {
+            return false;
         }
 
         return $content_type;
@@ -904,31 +895,40 @@ class helper {
 
 
     /**
-     * Validate that the provided URL contains a valid and reasonably sized image.
+     * Download an image one time and validate it.
      *
-     * @param string $url
+     * The download uses the Totara curl class, thus the site curl security settings apply to the URL and to each redirect.
      *
-     * @return bool|string - false on fail to validate, content-type on success
+     * @param string $url HTTPS URL of the image
+     *
+     * @return array|false ['content_type' => lowercased media type, 'data' => image data],
+     *                     or false when the URL or the image is not valid
      */
-    public static function validate_image_url(string $url): bool|string {
-        // Validate URL format
-        if (!filter_var($url, FILTER_VALIDATE_URL)) {
+    public static function download_image(string $url): array|false {
+        // Go1 keeps the images on a CDN that uses HTTPS.
+        if (!filter_var($url, FILTER_VALIDATE_URL) || strtolower((string) parse_url($url, PHP_URL_SCHEME)) !== 'https') {
             return false;
         }
 
-        // Use get_headers to check response and content type
-        $headers = @get_headers($url, true);
-        if ($headers === false) {
+        $curl = new \curl();
+        $image_data = $curl->get($url, null, [
+            'CURLOPT_TIMEOUT' => 30,
+            'CURLOPT_CONNECTTIMEOUT' => 10,
+            'CURLOPT_MAXREDIRS' => 5,
+            // Stops the download early when the server sends a larger Content-Length.
+            'CURLOPT_MAXFILESIZE' => self::IMAGE_MAX_SIZE,
+        ]);
+        if ($curl->get_errno() || !is_string($image_data)) {
             return false;
         }
-        $content_type = self::validate_image_headers($headers);
+
+        $info = $curl->get_info();
+        $content_type = self::validate_image_response(
+            (int) ($info['http_code'] ?? 0),
+            (string) ($info['content_type'] ?? ''),
+            strlen($image_data)
+        );
         if ($content_type === false) {
-            return false;
-        }
-
-        // Retrieve the image data
-        $image_data = download_file_content($url);
-        if ($image_data === false) {
             return false;
         }
 
@@ -949,7 +949,7 @@ class helper {
             if ($xml === false) {
                 return false;
             }
-            return $content_type;
+            return ['content_type' => $content_type, 'data' => $image_data];
         }
 
         // Check image size - valid and at least 20 px each dimension
@@ -965,7 +965,7 @@ class helper {
             return false;
         }
 
-        return $content_type;
+        return ['content_type' => $content_type, 'data' => $image_data];
     }
 
 
@@ -1108,13 +1108,11 @@ class helper {
      * @return void
      */
     public static function add_course_image_from_url(int $courseid, string $url): void {
-        if (($content_type = self::validate_image_url($url)) === false) {
+        if (($download = self::download_image($url)) === false) {
             return;
         }
-        $str = download_file_content($url);
-        if (empty($str)) {
-            return;
-        }
+        $content_type = $download['content_type'];
+        $str = $download['data'];
         $fs = get_file_storage();
         $context = \context_course::instance($courseid);
 

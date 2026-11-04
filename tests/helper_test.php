@@ -249,49 +249,21 @@ class contentmarketplace_goonetwo_helper_test extends testcase {
         self::assertStringContainsString('Acme <b>Learning</b>', $html);
     }
 
-    #[DataProvider('image_headers_provider')]
-    public function test_validate_image_headers(array $headers, string|false $expected): void {
-        self::assertSame($expected, helper::validate_image_headers($headers));
+    #[DataProvider('image_response_provider')]
+    public function test_validate_image_response(int $http_code, string $content_type, int $size, string|false $expected): void {
+        self::assertSame($expected, helper::validate_image_response($http_code, $content_type, $size));
     }
 
-    public static function image_headers_provider(): array {
+    public static function image_response_provider(): array {
         return [
-            'standard header case' => [
-                ['HTTP/1.1 200 OK', 'Content-Type' => 'image/png'],
-                'image/png',
-            ],
-            'lowercase header names' => [
-                ['HTTP/1.1 200 OK', 'content-type' => 'image/jpeg', 'content-length' => '1024'],
-                'image/jpeg',
-            ],
-            'uppercase header names' => [
-                ['HTTP/1.1 200 OK', 'CONTENT-TYPE' => 'image/gif'],
-                'image/gif',
-            ],
-            'media type with charset parameter' => [
-                ['HTTP/1.1 200 OK', 'Content-Type' => 'image/svg+xml; charset=utf-8'],
-                'image/svg+xml',
-            ],
-            'array valued content type' => [
-                ['HTTP/1.1 200 OK', 'Content-Type' => ['image/webp', 'image/webp']],
-                'image/webp',
-            ],
-            'non-200 response' => [
-                ['HTTP/1.1 404 Not Found', 'Content-Type' => 'image/png'],
-                false,
-            ],
-            'missing content type' => [
-                ['HTTP/1.1 200 OK', 'Content-Length' => '1024'],
-                false,
-            ],
-            'disallowed media type' => [
-                ['HTTP/1.1 200 OK', 'Content-Type' => 'text/html'],
-                false,
-            ],
-            'oversize content length' => [
-                ['HTTP/1.1 200 OK', 'Content-Type' => 'image/png', 'content-length' => (string) (21 * 1024 * 1024)],
-                false,
-            ],
+            'png' => [200, 'image/png', 1024, 'image/png'],
+            'uppercase media type' => [200, 'IMAGE/GIF', 1024, 'image/gif'],
+            'media type with charset parameter' => [200, 'image/svg+xml; charset=utf-8', 1024, 'image/svg+xml'],
+            'size at the limit' => [200, 'image/jpeg', 20 * 1024 * 1024, 'image/jpeg'],
+            'non-200 response' => [404, 'image/png', 1024, false],
+            'missing content type' => [200, '', 1024, false],
+            'disallowed media type' => [200, 'text/html', 1024, false],
+            'oversize data' => [200, 'image/png', 20 * 1024 * 1024 + 1, false],
         ];
     }
 
