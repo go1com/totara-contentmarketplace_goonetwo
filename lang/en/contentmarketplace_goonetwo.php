@@ -225,6 +225,7 @@ $string['syncing'] = 'Syncing...';
 $string['task_prune_webhook_log'] = 'Remove old Go1 webhook log entries';
 $string['unknownlanguage'] = 'Unknown';
 $string['userdataitemuser_map'] = 'Go1 user account mapping';
+$string['userdataitemwebhook_log'] = 'Go1 webhook log entries';
 $string['warning:allowaccountssameemail'] = 'Webhook cannot update completions if multiple user accounts share the same email address. Uncheck {$a} to use the webhook.';
 $string['warning:coregooneenabled'] = 'The core Go1 content marketplace is enabled. This plugin replaces it. Disable the core plugin. {$a}';
 $string['warning:coregoonemigrate'] = 'Some data from the core Go1 content marketplace is not migrated. {$a}';
