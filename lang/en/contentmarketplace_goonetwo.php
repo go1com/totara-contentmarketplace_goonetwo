@@ -222,6 +222,7 @@ $string['sort:relevance'] = 'Ranking / most relevant';
 $string['sort:title'] = 'Alphabetical (A to Z)';
 $string['synccontent'] = 'Sync custom library';
 $string['syncing'] = 'Syncing...';
+$string['task_prune_webhook_log'] = 'Remove old Go1 webhook log entries';
 $string['unknownlanguage'] = 'Unknown';
 $string['userdataitemuser_map'] = 'Go1 user account mapping';
 $string['warning:allowaccountssameemail'] = 'Webhook cannot update completions if multiple user accounts share the same email address. Uncheck {$a} to use the webhook.';

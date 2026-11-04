@@ -245,7 +245,8 @@ class webhook {
 
         $error = self::verify_signature($request, $header, self::get_webhook_secret_key());
         if ($error !== '') {
-            self::add_to_log([], $header . "\n" . $request, $error);
+            // Anyone can send a request to the endpoint, thus the log keeps only the error message.
+            self::add_to_log([], null, $error);
             return;
         }
 
@@ -506,19 +507,19 @@ class webhook {
 
 
     /**
-     * Add an entry to the webhook log, and prune old entries.
+     * Add an entry to the webhook log. The scheduled task prune_webhook_log_task removes old entries.
      *
      * An empty $result records an error. A non-empty $result records a success with the data in it:
      * enrollment_id, go1_userid, go1_username, go1_email, user_id, and cm_ids as a list of
      * ['courseid' => courseid, 'cmid' => cmid] pairs, which is stored as JSON.
      *
      * @param array $result Data of the processed event, empty for an error
-     * @param string $request Raw request
+     * @param string|null $request Raw request, null when the log must not keep it
      * @param string $message
      *
      * @return void
      */
-    public static function add_to_log(array $result, string $request, string $message): void {
+    public static function add_to_log(array $result, ?string $request, string $message): void {
         $db = builder::get_db();
 
         // Insert log entry.
@@ -534,10 +535,6 @@ class webhook {
         $log->request = $request;
         $log->timecreated = time();
         $db->insert_record('marketplace_goonetwo_webhook_log', $log);
-
-        // Prune old logs.
-        $time = time() - 30 * 86400;
-        $db->execute("DELETE FROM {marketplace_goonetwo_webhook_log} WHERE timecreated < :time", ['time' => $time]);
     }
 
 }

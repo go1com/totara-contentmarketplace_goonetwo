@@ -62,5 +62,16 @@ function xmldb_contentmarketplace_goonetwo_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026110300, 'contentmarketplace', 'goonetwo');
     }
 
+    if ($oldversion < 2026110400) {
+        // Add the index that the scheduled task prune_webhook_log_task uses.
+        $table = new xmldb_table('marketplace_goonetwo_webhook_log');
+        $index = new xmldb_index('timecreated', XMLDB_INDEX_NOTUNIQUE, ['timecreated']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+
+        upgrade_plugin_savepoint(true, 2026110400, 'contentmarketplace', 'goonetwo');
+    }
+
     return true;
 }

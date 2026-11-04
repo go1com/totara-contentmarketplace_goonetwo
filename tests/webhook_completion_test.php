@@ -314,8 +314,8 @@ class contentmarketplace_goonetwo_webhook_completion_test extends testcase {
         self::assertFalse(webhook::get_lms_user(501, $api));
     }
 
-    public function test_add_to_log_inserts_and_prunes(): void {
-        // An old entry beyond the 30 day retention window.
+    public function test_add_to_log_inserts_and_does_not_prune(): void {
+        // An old entry beyond the 30 day retention window. Only the scheduled task removes it.
         builder::table('marketplace_goonetwo_webhook_log')->insert([
             'message' => 'ancient entry',
             'timecreated' => time() - 31 * DAYSECS,
@@ -323,8 +323,7 @@ class contentmarketplace_goonetwo_webhook_completion_test extends testcase {
 
         webhook::add_to_log([], '{"payload":1}', 'fresh problem');
 
-        $messages = builder::table('marketplace_goonetwo_webhook_log')->get()->pluck('message');
-        self::assertCount(1, $messages);
-        self::assertStringContainsString('fresh problem', $messages[0]);
+        $messages = builder::table('marketplace_goonetwo_webhook_log')->order_by('id')->get()->pluck('message');
+        self::assertSame(['ancient entry', 'fresh problem'], $messages);
     }
 }

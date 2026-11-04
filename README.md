@@ -30,12 +30,13 @@ Main parts:
 | `classes/sync_action/sync_learning_objects.php` | Content sync. Gets learning objects from the selected collections and makes courses. |
 | `classes/helper.php` | Course creation, completion defaults and retired content process. |
 | `classes/webhook.php`, `payload.php` | Webhook subscription. Endpoint that receives `enrollment.complete` events. |
+| `classes/task/prune_webhook_log_task.php`, `webhook_log.php` | Webhook log report. A daily scheduled task removes entries that are older than 30 days. |
 | `classes/migration.php`, `classes/task/migrate_task.php`, `migrate.php` | Migration of Go1 data between the core plugin and this plugin. |
 | `classes/embed.php`, `curate.php` | Go1 Content Hub in Totara, for content curation. |
 | `classes/workflow/`, `coursecreate.php`, `activitycreate.php` | "Add course" and "add activity" workflows. |
 | `classes/controllers/`, `tabs/`, `settings.php`, `setup.php` | Admin settings page with tabs, and setup wizard. |
 | `classes/learning_object/`, `classes/model/`, `classes/entity/` | Learning object model, ORM entities and repositories. |
-| `db/` | Capabilities, caches, hooks, install schema and install steps. |
+| `db/` | Capabilities, caches, hooks, scheduled tasks, install schema, install steps and upgrade steps. |
 | `amd/`, `templates/`, `styles.css`, `pix/` | Frontend assets and Mustache templates. |
 | `lang/en/` | Language strings. |
 | `tests/` | PHPUnit tests for the API client, OAuth, search, sync, webhook, embed, install schema and manual course creation. |

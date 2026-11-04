@@ -117,6 +117,22 @@ class contentmarketplace_goonetwo_webhook_test extends \core_phpunit\testcase {
         self::assertSame('Go1 signature timestamp outside the accepted tolerance.', webhook::verify_signature('{}', 't=notanumber,v1=abc', 'shhh-secret'));
     }
 
+    public function test_process_request_with_bad_signature_logs_message_only(): void {
+        global $DB;
+
+        $_SERVER['HTTP_GO1_SIGNATURE'] = 't=' . time() . ',v1=not-the-signature';
+        try {
+            webhook::process_request();
+        } finally {
+            unset($_SERVER['HTTP_GO1_SIGNATURE']);
+        }
+
+        $log = $DB->get_record('marketplace_goonetwo_webhook_log', [], '*', MUST_EXIST);
+        self::assertEquals(0, $log->result);
+        self::assertSame('Failed to verify signature.', $log->message);
+        self::assertNull($log->request);
+    }
+
     public function test_process_payload_logs_malformed_payloads(): void {
         global $DB;
 
