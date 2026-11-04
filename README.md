@@ -30,7 +30,7 @@ Main parts:
 | `classes/sync_action/sync_learning_objects.php` | Content sync. Gets learning objects from the selected collections and makes courses. |
 | `classes/helper.php` | Course creation, completion defaults and retired content process. |
 | `classes/webhook.php`, `payload.php` | Webhook subscription. Endpoint that receives `enrollment.complete` events. |
-| `classes/task/prune_webhook_log_task.php`, `webhook_log.php` | Webhook log report. A daily scheduled task removes entries that are older than 30 days. |
+| `classes/task/prune_webhook_log_task.php`, `webhook_log.php` | Webhook log report. A daily scheduled task removes old entries. The retention period is a setting on the Webhook tab (default 30 days). |
 | `classes/migration.php`, `classes/task/migrate_task.php`, `migrate.php` | Migration of Go1 data between the core plugin and this plugin. |
 | `classes/embed.php`, `curate.php` | Go1 Content Hub in Totara, for content curation. |
 | `classes/workflow/`, `coursecreate.php`, `activitycreate.php` | "Add course" and "add activity" workflows. |

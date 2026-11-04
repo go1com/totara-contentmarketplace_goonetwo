@@ -50,7 +50,7 @@ Compatible Totara versions: Totara 20.0 and later.
   - The plugin records the completion of the related SCORM activities.
   - If an error occurs, the plugin writes it to a new log table. It does not send an HTTP error.
   - If the signature is not correct, the log keeps only the error message. It does not keep the request, because anyone can send a request to the endpoint.
-  - A new scheduled task (`prune_webhook_log_task`) removes log entries that are older than 30 days. It runs one time each day.
+  - A new scheduled task (`prune_webhook_log_task`) removes old log entries. It runs one time each day. The "Webhook log retention (days)" setting on the Webhook tab gives the retention period, from 1 to 365 days (default 30).
   - The admin tab shows the webhook of this site. The Go1 portal can also have webhooks of other sites, which the tab ignores. The tab shows each problem of the webhook: inactive, incorrect secret key, or a missing event type. The tab shows one button: "Create webhook" if there is no webhook, "Fix webhook" if the webhook has a problem, or "Disable webhook" if the webhook is correct. "Fix webhook" also makes the webhook active. "Disable webhook" asks for confirmation, then sets the webhook to inactive, because the Go1 API cannot delete a webhook. If Go1 does not accept an action, the tab shows the error message from Go1.
 - **Add an activity to a course.** New `create_marketplace_activity` workflow and `activitycreate.php` page with a confirmation step. The install and the upgrade enable this workflow.
 - **Manual course creation setting.**
@@ -115,4 +115,4 @@ Compatible Totara versions: Totara 20.0 and later.
 
 ## New config keys
 
-`create_course_manual`, `create_courses`, `course_category`, `course_type`, `course_shortname`, `sync_collections`, `content_regions`, `retired_content_process`, `retired_content_location`, `retired_content_retired_actions`, `retired_content_removed_actions`, `retired_content_actions_move_category`, `retired_content_dateformat`, `webhook_secret_key`, `last_synced_new_content`.
+`create_course_manual`, `create_courses`, `course_category`, `course_type`, `course_shortname`, `sync_collections`, `content_regions`, `retired_content_process`, `retired_content_location`, `retired_content_retired_actions`, `retired_content_removed_actions`, `retired_content_actions_move_category`, `retired_content_dateformat`, `webhook_secret_key`, `webhook_log_retention_days`, `last_synced_new_content`.

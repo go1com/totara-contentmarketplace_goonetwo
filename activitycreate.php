@@ -71,11 +71,15 @@ require_login();
 $db = builder::get_db();
 
 $course_id = $db->get_field('course_sections', 'course', ['id' => $section], MUST_EXIST);
+$sectionno = $db->get_field('course_sections', 'section', ['id' => $section], MUST_EXIST);
 $course = $db->get_record('course', ['id' => $course_id], '*', MUST_EXIST);
 $context = context_course::instance($course_id);
 $PAGE->set_context($context);
 
-require_capability('mod/scorm:addinstance', $context);
+// The same checks as the core "Add an activity" page: moodle/course:manageactivities, mod/scorm:addinstance,
+// and SCORM is enabled and allowed in the course.
+require_once($CFG->dirroot . '/course/modlib.php');
+can_add_moduleinfo($course, 'scorm', $sectionno);
 
 // Check marketplaces are enabled.
 \totara_contentmarketplace\local::require_contentmarketplace();
@@ -123,7 +127,6 @@ require_sesskey();
 
 $descriptionhtml = clean_text($learningobject->core->description);
 $learning_object_model = learning_object::load_by_external_id($id, $api);
-$sectionno = $db->get_field('course_sections', 'section', ['id' => $section], MUST_EXIST);
 $packagefile = helper::fetch_scorm_package($title, $id, $api);
 helper::add_scorm_module($course, $title, $packagefile, $descriptionhtml, $learningobject->playback_behavior->assessable, $sectionno, $learning_object_model);
 

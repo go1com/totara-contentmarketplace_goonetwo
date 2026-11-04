@@ -45,6 +45,10 @@
     text-transform: uppercase;
 }
 
+.tcm-goonetwo-webhook-settings {
+    padding-top: 20px;
+}
+
 .tcm-goonetwo-webhook-log-link {
     margin-top: 20px;
 }

@@ -30,13 +30,15 @@ use core\task\scheduled_task;
 
 /**
  * Removes the webhook log entries that are older than the retention period.
+ *
+ * The setting webhook_log_retention_days on the Webhook tab gives the retention period.
  */
 class prune_webhook_log_task extends scheduled_task {
 
     /**
-     * Number of days that the webhook log keeps an entry.
+     * Number of days that the webhook log keeps an entry when the setting has no valid value.
      */
-    const RETENTION_DAYS = 30;
+    const RETENTION_DAYS_DEFAULT = 30;
 
     /**
      * @return string
@@ -49,8 +51,13 @@ class prune_webhook_log_task extends scheduled_task {
      * @return void
      */
     public function execute() {
+        $retention_days = (int) get_config('contentmarketplace_goonetwo', 'webhook_log_retention_days');
+        if ($retention_days < 1) {
+            $retention_days = self::RETENTION_DAYS_DEFAULT;
+        }
+
         builder::table('marketplace_goonetwo_webhook_log')
-            ->where('timecreated', '<', time() - self::RETENTION_DAYS * DAYSECS)
+            ->where('timecreated', '<', time() - $retention_days * DAYSECS)
             ->delete();
     }
 
