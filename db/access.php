@@ -25,6 +25,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $capabilities = array(
     'contentmarketplace/goonetwo:curatecontent' => array(
+        // The capability gives the Go1 Content administrator role, and it starts the content sync.
+        'riskbitmask' => RISK_CONFIG,
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => array(

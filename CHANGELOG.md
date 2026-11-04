@@ -102,7 +102,7 @@ Compatible Totara versions: Totara 20.0 and later.
 
 ## New capability
 
-- `contentmarketplace/goonetwo:curatecontent` (system context, write). The Manager archetype has this capability. A user must have this capability for these items:
+- `contentmarketplace/goonetwo:curatecontent` (system context, write, `RISK_CONFIG`). The Manager archetype has this capability. A user must have this capability for these items:
   - The curation page.
   - The "Manage available content" button (manual course creation).
 

@@ -28,8 +28,8 @@ use contentmarketplace_goonetwo\oauth;
 use contentmarketplace_goonetwo\config_session_storage;
 
 $code = required_param('code', PARAM_RAW);
-$client_id = optional_param('client_id', '', PARAM_RAW);
-$client_secret = optional_param('client_secret', '', PARAM_RAW);
+$client_id = optional_param('client_id', '', PARAM_ALPHANUMEXT);
+$client_secret = optional_param('client_secret', '', PARAM_ALPHANUMEXT);
 $state = optional_param('state', '', PARAM_RAW);
 
 $context = context_system::instance();

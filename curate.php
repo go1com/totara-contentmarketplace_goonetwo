@@ -79,7 +79,7 @@ try {
     echo "<br />";
     echo $OUTPUT->heading(get_string('error:missing_scope_header', 'contentmarketplace_goonetwo'), 4);
     $client_id = get_config('contentmarketplace_goonetwo', 'oauth_client_id');
-    echo get_string('error:missing_scope', 'contentmarketplace_goonetwo', $client_id);
+    echo get_string('error:missing_scope', 'contentmarketplace_goonetwo', s($client_id));
     $data = new \stdClass();
     $data->oauth_authorize_url = oauth::get_authorize_url(contentmarketplace::oauth_redirect_uri(), contentmarketplace::oauth_user_state())->out(false);
     $data->label = get_string('complete_connection', 'contentmarketplace_goonetwo');
