@@ -1164,7 +1164,7 @@ class helper {
         $param_provider = clean_param($hit->provider->name, !empty($CFG->formatstringstriptags) ? PARAM_TEXT : PARAM_CLEANHTML);
         $param_type = clean_param($hit->core->type, PARAM_CLEANHTML);
         $param_type = mb_strtoupper(mb_substr($param_type, 0, 1)) . mb_substr($param_type, 1); // Capitalise 1st letter.
-        $param_duration = self::generate_duration(clean_param($hit->relevance->duration, PARAM_INT));
+        $param_duration = self::generate_duration(clean_param($hit->relevance->duration ?? 0, PARAM_INT));
         $param_description = clean_text($hit->core->description);
         $param_learning_outcomes = self::generate_learning_outcomes($hit);
         $param_skills_covered = self::generate_skills_covered($hit);
