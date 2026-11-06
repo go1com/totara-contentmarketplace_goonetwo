@@ -57,20 +57,12 @@ For the full list of changes from the core plugin, refer to [CHANGELOG.md](CHANG
 
 ## Manual installation
 
-1. Clone this repository into the `goonetwo` directory. Use the branch for the Totara version of the site:
-
-   ```bash
-   cd /path/to/totara/server/totara/contentmarketplace/contentmarketplaces
-   git clone -b TOTARA_20_STABLE <repository-url> goonetwo
-   ```
-
+1. Clone this repository, or download a release and uncompress the archive, into the `goonetwo` directory.
 2. Do the Totara upgrade. Use Site administration or the CLI:
 
    ```bash
    php server/admin/cli/upgrade.php
    ```
-
-3. Purge the caches.
 
 The plugin does not upgrade from the core plugin `contentmarketplace_goone`. The install does not copy settings or data from the core plugin. To move the Go1 activities of the core plugin to this plugin, use the **Migration** tab after the configuration. The migration does not copy the settings.
 
@@ -87,13 +79,14 @@ The plugin does not upgrade from the core plugin `contentmarketplace_goone`. The
 5. If the site has courses from the core plugin, go to the **Migration** tab. Click the button to migrate the data and disable the core plugin. The next cron run does the migration.
 
 To curate content, a user must have the `contentmarketplace/goonetwo:curatecontent` capability. By default, the Manager archetype has this capability.
+6. Go to **Site administration > Content Marketplace > Manage content marketplaces**. Disable the core Go1 plugin.
 
 ## Data migration
 
 Each Go1 activity belongs to one content marketplace plugin. The core plugin and Go1 v2 keep this link in three places: the learning object table of the plugin, the course module source table of the content marketplace, and the source of the SCORM package file. The **Migration** tab moves these links from one plugin to the other. It does not change the courses, the SCORM activities or the completions. It does not copy the settings of the plugin.
 
 - **To Go1 v2.** The Migration tab shows the number of items that belong to the core plugin. The site administrator clicks the button to migrate the data. An ad-hoc task does the migration at the next cron run, then it disables the core plugin. If there is no data to migrate, the button disables the core plugin immediately.
-- **Back to the core plugin.** When all the data belongs to Go1 v2, the button moves the data back to the core plugin and disables Go1 v2. The site administrator must confirm this two times. The migration does not enable the core plugin. After the migration, set up and enable the core plugin in **Manage content marketplaces**.
+- **Back to the core plugin.** When all the data belongs to Go1 v2, the button moves the data back to the core plugin and disables Go1 v2. The site administrator must confirm this two times. The migration does not enable the core plugin. After the migration, disable Go1 v.2, then set up and enable the core plugin in **Manage content marketplaces**.
 - **Status.** The tab shows the status of the migration: pending, complete or failed. If the migration fails, the task rolls back all its changes.
 - **Restored activities.** If the core plugin is disabled, an activity that is restored from an old core Go1 backup belongs to Go1 v2.
 
@@ -105,7 +98,7 @@ The OAuth client asks Go1 for these scopes:
 lo.read lo.write enrollment.read portal.read portal.write user.read user.write user.login webhook.read webhook.write
 ```
 
-If Go1 does not give a scope, the plugin shows an error. The error tells the site administrator to speak to Go1 support. After Go1 support adds the missing scope, click "Set up" again. This authorises the integration with all the scopes.
+If Go1 does not give all the requested scopes, the plugin shows an error. The error tells the site administrator to speak to Go1 support. After Go1 support adds the missing scope, click "Set up" again. This authorises the integration with all the necessary scopes.
 
 ## Uninstallation
 
