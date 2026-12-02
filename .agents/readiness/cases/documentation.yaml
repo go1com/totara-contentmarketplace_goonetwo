@@ -1,0 +1,41 @@
+schema_version: 1
+cases:
+  documentation:
+    documents:
+      - path: AGENTS.md
+        required_checks:
+          - id: service-ownership
+            claim: The guide maps supported plugin behavior to the source and test paths that own it.
+            component: guides
+            quality_area: architecture
+          - id: available-checks
+            claim: Runtime and check guidance distinguishes repository-declared commands from host Totara prerequisites.
+            component: sensors
+            quality_area: functional_behavior
+          - id: safe-recovery
+            claim: The guide describes bounded failure recovery and preserves the authority boundary around secrets, live systems, and migrations.
+            component: steering_loop
+            quality_area: security
+        sampling_requirements: []
+      - path: REVIEW.md
+        required_checks:
+          - id: review-boundaries
+            claim: Blocking review rules protect webhook authentication and transactional course creation using linked source and test evidence.
+            component: guides
+            quality_area: security
+          - id: guidance-routing
+            claim: The guidance index points to existing relevant files and describes linked cases and the draft verification skill as selectively loaded guidance.
+            component: steering_loop
+            quality_area: maintainability
+        sampling_requirements: []
+      - path: README.md
+        required_checks:
+          - id: documented-service-map
+            claim: The service description, supported Totara version, and listed implementation paths match tracked source.
+            component: guides
+            quality_area: maintainability
+          - id: test-and-setup-limits
+            claim: Installation and test guidance does not imply that migrations, live calls, or a plugin-local test command are safe verification steps.
+            component: sensors
+            quality_area: functional_behavior
+        sampling_requirements: []

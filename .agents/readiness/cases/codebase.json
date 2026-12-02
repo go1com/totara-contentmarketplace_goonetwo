@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "suite": "totara-contentmarketplace-goonetwo-codebase-readiness",
+  "version": 1,
+  "service": {
+    "name": "totara-contentmarketplace_goonetwo",
+    "repository": "go1com/totara-contentmarketplace_goonetwo"
+  },
+  "hard_gates": [
+    {
+      "id": "webhook-signature-boundary",
+      "quality_area": "security",
+      "description": "The public completion webhook must validate the bounded raw request body and Go1 signature before processing an event payload.",
+      "pass": "payload.php delegates POST requests to process_request(), which enforces the body-size limit and calls process_payload() only after verify_signature() succeeds; tracked tests reject missing, malformed, wrong-secret, tampered, and stale signatures.",
+      "fail": "A request path processes a completion payload without successful signature validation, or tracked tests show an invalid signature is accepted.",
+      "unverified": "The active endpoint, signature-before-processing order, or invalid-signature test evidence cannot be decided from tracked files."
+    }
+  ],
+  "cases": [
+    {
+      "id": "completion-webhook-flow",
+      "component": "guides",
+      "quality_area": "architecture",
+      "task": "Trace a POST completion event from the plugin endpoint through signature verification and completion processing to the linked SCORM activity and Totara user.",
+      "required_evidence": [
+        "endpoint and POST handling",
+        "signature verification before payload processing",
+        "learning-object and user mapping boundary",
+        "independent tests for successful and ignored or failed completion cases"
+      ],
+      "evidence_hints": [
+        "payload.php",
+        "classes/webhook.php",
+        "tests/webhook_test.php",
+        "tests/webhook_completion_test.php"
+      ]
+    },
+    {
+      "id": "webhook-signature-sensor",
+      "component": "sensors",
+      "quality_area": "security",
+      "task": "Locate the focused regression checks for valid and invalid Go1 webhook signatures and determine what boundary they cover.",
+      "required_evidence": [
+        "signature input and timestamp checks",
+        "valid signature assertion",
+        "wrong-secret or tampered-body rejection assertion",
+        "stale timestamp rejection assertion",
+        "limit that the signature unit checks do not exercise the live endpoint"
+      ],
+      "evidence_hints": [
+        "classes/webhook.php",
+        "tests/webhook_test.php",
+        "payload.php"
+      ]
+    },
+    {
+      "id": "course-creation-rollback",
+      "component": "sensors",
+      "quality_area": "functional_behavior",
+      "task": "Trace a learning object through course and SCORM creation, then inspect the failure tests for package download and database rollback.",
+      "required_evidence": [
+        "course-creation transaction boundary",
+        "SCORM package and course-module source writes",
+        "test asserting failed creation leaves no partial course or SCORM records",
+        "test asserting package download failure creates no course"
+      ],
+      "evidence_hints": [
+        "classes/helper.php",
+        "classes/sync_action/sync_learning_objects.php",
+        "tests/helper_sync_test.php",
+        "classes/testing/generator.php"
+      ]
+    },
+    {
+      "id": "sync-failure-recovery",
+      "component": "steering_loop",
+      "quality_area": "maintainability",
+      "task": "Trace how scheduled sync reports collection failures, preserves the last-synced marker, releases its lock, and identifies the nearest focused regression tests and host runtime prerequisite.",
+      "required_evidence": [
+        "visible sync failure diagnostic",
+        "no last-synced update after failure",
+        "lock release on failed invocation",
+        "focused failure and recovery test cases",
+        "Totara host requirement and absence of a plugin-local PHPUnit command"
+      ],
+      "evidence_hints": [
+        "classes/sync_action/sync_learning_objects.php",
+        "tests/sync_learning_objects_test.php",
+        "README.md",
+        "AGENTS.md"
+      ]
+    }
+  ]
+}

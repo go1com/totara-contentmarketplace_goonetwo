@@ -1,0 +1,33 @@
+schema_version: 2
+profile_version: 1
+service:
+  name: totara-contentmarketplace_goonetwo
+  repository: go1com/totara-contentmarketplace_goonetwo
+gates:
+  documentation:
+    suite: totara-contentmarketplace-goonetwo-documentation-readiness
+    documents:
+      - path: AGENTS.md
+        expected_load_behavior: automatic
+        required: true
+        behavior_cases: true
+      - path: REVIEW.md
+        expected_load_behavior: explicit
+        required: true
+        behavior_cases: true
+      - path: README.md
+        expected_load_behavior: explicit
+        required: true
+        behavior_cases: false
+    evidence_focus:
+      - supported Totara version and documented installation context
+      - ownership of API, search, sync, course creation, and webhook behavior
+      - existing PHPUnit tests and their host Totara runtime prerequisites
+      - webhook authentication and transaction rollback boundaries
+      - failure diagnostics and safe focused recovery
+      - review guidance index and the actual load behavior of linked files
+    case_files:
+      - .agents/readiness/cases/documentation.yaml
+  codebase:
+    suite: totara-contentmarketplace-goonetwo-codebase-readiness
+    profile: .agents/readiness/cases/codebase.json
