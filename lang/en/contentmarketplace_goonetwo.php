@@ -1,8 +1,8 @@
 <?php
-/*
- * This file is part of Totara Learn
+/**
+ * This file is part of Totara Core
  *
- * Copyright (C) 2018 onwards Totara Learning Solutions LTD
+ * Copyright (C) 2026 onwards Totara Learning Solutions LTD
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,7 +18,6 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  * @author Kirill Astashov <kirill.astashov@androgogic.com>
- * @author Sergey Vidusov <sergey.vidusov@androgogic.com>
  * @package contentmarketplace_goonetwo
  */
 

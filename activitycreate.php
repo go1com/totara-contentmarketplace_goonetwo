@@ -1,6 +1,8 @@
 <?php
 /**
- * This file is part of Totara Learn
+ * This file is part of Totara Core
+ *
+ * Copyright (C) 2026 onwards Totara Learning Solutions LTD
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -15,10 +17,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @package    contentmarketplace_goonetwo
- * @copyright  2026 onwards Androgogic Pty Ltd
- * @author     Kirill Astashov <kirill.astashov@androgogic.com>
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @author Kirill Astashov <kirill.astashov@androgogic.com>
+ * @package contentmarketplace_goonetwo
  */
 
 require('../../../../config.php');
