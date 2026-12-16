@@ -1,6 +1,6 @@
 # Go1 content marketplace plugin (contentmarketplace_goonetwo) changelog
 
-`contentmarketplace_goonetwo` is the uplifted core plugin `contentmarketplace_goone` with a new name. The changes below are relative to the core plugin in Totara 20.0.0. The text uses the new names (`contentmarketplace_goonetwo`, `marketplace_goonetwo_*`, `contentmarketplace/goonetwo:curatecontent`). The plugin has no upgrade steps. Where the text mentions an upgrade step, a new install gets the same result.
+`contentmarketplace_goonetwo` is the uplifted core plugin `contentmarketplace_goone` with a new name. The changes below are relative to the core plugin in Totara 20.0.0. The text uses the new names (`contentmarketplace_goonetwo`, `marketplace_goonetwo_*`, `contentmarketplace/goonetwo:curatecontent`). The upgrade steps in `db/upgrade.php` are only for sites that upgrade from a release candidate (rc) build of 2.0.0. A new install does not use them. Where the text mentions an upgrade step, a new install gets the same result.
 
 The technical name has no digits. Some core content marketplace pages clean the plugin name with `PARAM_ALPHA` or `PARAM_ALPHAEXT`, which remove digits. A name with a digit would then change into a different plugin name.
 
