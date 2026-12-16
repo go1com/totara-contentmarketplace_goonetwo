@@ -1,8 +1,8 @@
 <?php
-/*
- * This file is part of Totara Learn
+/**
+ * This file is part of Totara Core
  *
- * Copyright (C) 2018 onwards Totara Learning Solutions LTD
+ * Copyright (C) 2026 onwards Totara Learning Solutions LTD
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,14 +17,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
- * @author Sergey Vidusov <sergey.vidusov@androgogic.com>
- * @author Kirill Astashov <kirill.astashov@androgogic.com
+ * @author Kirill Astashov <kirill.astashov@androgogic.com>
  * @package contentmarketplace_goonetwo
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'contentmarketplace_goonetwo';
-$plugin->version   = 2026110600;
+$plugin->version   = 2026121600;
 $plugin->requires  = 2026011500;                    // Requires Totara 20
-$plugin->release = 'v2.0.0-rc.3';
+$plugin->release = 'v2.0.0';
