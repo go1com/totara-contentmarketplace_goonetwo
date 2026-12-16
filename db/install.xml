@@ -8,10 +8,10 @@
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="external_id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The learning object ID of the Go1 course"/>
-        <FIELD NAME="retired_time" TYPE="int" LENGTH="10" NOTNULL="false" COMMENT="Date/time the LO is due for decommission"/>
-        <FIELD NAME="retired_actioned" TYPE="char" LENGTH="255" NOTNULL="false" COMMENT="Comma delimited list of actions undertaken when LO was retired (marked for decommission)"/>
-        <FIELD NAME="removed_time" TYPE="int" LENGTH="10" NOTNULL="false" COMMENT="Date/time the LO is due for removal"/>
-        <FIELD NAME="removed_actioned" TYPE="char" LENGTH="255" NOTNULL="false" COMMENT="Comma delimited list of actions undertaken when LO was removed"/>
+        <FIELD NAME="retired_time" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Date/time the LO is due for decommission"/>
+        <FIELD NAME="retired_actioned" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Comma delimited list of actions undertaken when LO was retired (marked for decommission)"/>
+        <FIELD NAME="removed_time" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Date/time the LO is due for removal"/>
+        <FIELD NAME="removed_actioned" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" COMMENT="Comma delimited list of actions undertaken when LO was removed"/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
